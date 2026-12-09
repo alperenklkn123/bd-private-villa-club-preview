@@ -1,0 +1,103 @@
+import { useState } from 'react'
+import { Link } from '../router'
+import { useLang } from '../i18n/LangContext'
+import { packages } from '../data/packages'
+import { PageHero, SectionHead } from '../components/Blocks'
+import { IconCalendar, IconInfo } from '../components/Icons'
+
+export function HowItWorks() {
+  const { t } = useLang()
+  const [openFaq, setOpenFaq] = useState<number | null>(0)
+
+  return (
+    <>
+      <PageHero eyebrow={t.how.eyebrow} title={t.how.title} text={t.how.intro} />
+
+      <section className="section section-tight">
+        <div className="container">
+          <ol className="steps steps-timeline">
+            {t.how.steps.map((s, i) => (
+              <li key={s.title} className="step">
+                <span className="step-num">{i + 1}</span>
+                <div>
+                  <h2 className="h-card">{s.title}</h2>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section-cream">
+        <div className="container two-col">
+          <div>
+            <SectionHead title={t.how.rightsTitle} text={t.how.rightsText} />
+            <div className="rights-years">
+              {packages.map((p) => (
+                <div key={p.id} className={`rights-row pkg-accent-${p.id}`}>
+                  <span className="rights-name">{p.name}</span>
+                  <span className="rights-dots" aria-label={t.common.weeks(p.weeksPerYear * p.termYears)}>
+                    {Array.from({ length: p.termYears }, (_, y) => (
+                      <span key={y} className="rights-year">
+                        {Array.from({ length: p.weeksPerYear }, (_, w) => (
+                          <i key={w} />
+                        ))}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="rights-total">{t.common.perYear(p.weeksPerYear)}</span>
+                </div>
+              ))}
+            </div>
+            <p className="notice notice-quiet">
+              <IconInfo width={16} height={16} /> {t.how.rightsOpen}
+            </p>
+          </div>
+          <div>
+            <SectionHead title={t.how.reserveTitle} text={t.how.reserveText} />
+            <div className="reserve-flow">
+              {t.member.wizard.steps.map((s, i) => (
+                <span key={s} className="reserve-chip">
+                  <b>{i + 1}</b> {s}
+                </span>
+              ))}
+            </div>
+            <Link to="/uye" className="btn btn-dark">
+              <IconCalendar width={18} height={18} /> {t.member.loginBtn}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container narrow">
+          <SectionHead title={t.how.faqTitle} align="center" />
+          <div className="faq">
+            {t.how.faq.map((f, i) => {
+              const open = openFaq === i
+              return (
+                <div key={f.q} className={`faq-item ${open ? 'open' : ''}`}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={`faq-${i}`}
+                      onClick={() => setOpenFaq(open ? null : i)}
+                    >
+                      {f.q}
+                      <span className="faq-sign" aria-hidden="true">{open ? '−' : '+'}</span>
+                    </button>
+                  </h3>
+                  <div id={`faq-${i}`} className="faq-a" hidden={!open}>
+                    <p>{f.a}</p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

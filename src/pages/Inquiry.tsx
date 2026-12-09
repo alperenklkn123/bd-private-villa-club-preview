@@ -1,0 +1,139 @@
+import { useState, type FormEvent, type ReactNode } from 'react'
+import { useLang } from '../i18n/LangContext'
+import { useQuery } from '../router'
+import { packages, type PackageId } from '../data/packages'
+import { PageHero } from '../components/Blocks'
+import { IconCheck, IconInfo } from '../components/Icons'
+
+type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
+
+/**
+ * Demo enquiry form. Nothing is sent or stored: on submit the fields are
+ * validated, cleared and a clearly labelled demo confirmation is shown.
+ */
+export function Inquiry() {
+  const { t } = useLang()
+  const query = useQuery()
+  const preset = query.get('paket')
+  const villa = query.get('villa')
+  const initialPkg = packages.some((p) => p.id === preset) ? (preset as PackageId) : ''
+
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    pkg: initialPkg as PackageId | '',
+    message: villa ? `Villa ${villa}` : '',
+    consent: false,
+  })
+  const [errors, setErrors] = useState<Errors>({})
+  const [done, setDone] = useState(false)
+
+  const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => {
+    setForm((f) => ({ ...f, [k]: v }))
+    setErrors((e) => ({ ...e, [k]: undefined }))
+  }
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    const errs: Errors = {}
+    if (!form.name.trim()) errs.name = t.inquiry.required
+    if (!form.phone.trim()) errs.phone = t.inquiry.required
+    if (!form.email.trim()) errs.email = t.inquiry.required
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = t.inquiry.invalidEmail
+    if (!form.consent) errs.consent = t.inquiry.consentRequired
+    setErrors(errs)
+    if (Object.keys(errs).length) {
+      const first = Object.keys(errs)[0]
+      document.getElementById(`f-${first}`)?.focus()
+      return
+    }
+    // Demo: intentionally no network request and no storage.
+    setForm({ name: '', phone: '', email: '', pkg: '', message: '', consent: false })
+    setDone(true)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <>
+      <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={t.inquiry.intro} />
+      <section className="section section-tight">
+        <div className="container inquiry-layout">
+          {done ? (
+            <div className="success-card" role="status">
+              <span className="success-icon"><IconCheck width={28} height={28} /></span>
+              <span className="badge badge-demo">{t.common.demoBadge}</span>
+              <h2 className="h-sub">{t.inquiry.successTitle}</h2>
+              <p>{t.inquiry.successText}</p>
+              <button type="button" className="btn btn-dark" onClick={() => setDone(false)}>
+                {t.inquiry.again}
+              </button>
+            </div>
+          ) : (
+            <form className="form-card" onSubmit={submit} noValidate>
+              <p className="notice">
+                <IconInfo width={16} height={16} /> {t.inquiry.demoNotice}
+              </p>
+              <Field id="name" label={t.inquiry.name} error={errors.name}>
+                <input id="f-name" autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} />
+              </Field>
+              <div className="form-row">
+                <Field id="phone" label={t.inquiry.phone} error={errors.phone}>
+                  <input id="f-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'e-phone' : undefined} />
+                </Field>
+                <Field id="email" label={t.inquiry.email} error={errors.email}>
+                  <input id="f-email" type="email" autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'e-email' : undefined} />
+                </Field>
+              </div>
+              <fieldset className="field">
+                <legend className="field-label">{t.inquiry.pkg}</legend>
+                <div className="choice-row">
+                  {packages.map((p) => (
+                    <label key={p.id} className={`choice pkg-accent-${p.id} ${form.pkg === p.id ? 'checked' : ''}`}>
+                      <input type="radio" name="pkg" value={p.id} checked={form.pkg === p.id} onChange={() => set('pkg', p.id)} />
+                      <span>{p.name}</span>
+                      <small>{t.common.perYear(p.weeksPerYear)}</small>
+                    </label>
+                  ))}
+                  <label className={`choice ${form.pkg === '' ? 'checked' : ''}`}>
+                    <input type="radio" name="pkg" value="" checked={form.pkg === ''} onChange={() => set('pkg', '')} />
+                    <span>{t.inquiry.pkgAny}</span>
+                  </label>
+                </div>
+              </fieldset>
+              <Field id="message" label={t.inquiry.message}>
+                <textarea id="f-message" rows={3} value={form.message} onChange={(e) => set('message', e.target.value)} />
+              </Field>
+              <div className="field">
+                <label className="check">
+                  <input id="f-consent" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} aria-describedby={errors.consent ? 'e-consent' : undefined} />
+                  <span>{t.inquiry.consent}</span>
+                </label>
+                {errors.consent && <p className="field-error" id="e-consent">{errors.consent}</p>}
+              </div>
+              <button type="submit" className="btn btn-gold btn-block">{t.inquiry.submit}</button>
+            </form>
+          )}
+
+          <aside className="inquiry-aside">
+            <h2 className="h-sub">{t.inquiry.contactTitle}</h2>
+            <p>{t.inquiry.contactPending}</p>
+            <hr />
+            <p className="aside-brand">{t.brand.name}</p>
+            <p className="aside-slogan">{t.brand.slogan}</p>
+          </aside>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+  return (
+    <div className="field">
+      <label className="field-label" htmlFor={`f-${id}`}>{label}</label>
+      {children}
+      {error && <p className="field-error" id={`e-${id}`}>{error}</p>}
+    </div>
+  )
+}
