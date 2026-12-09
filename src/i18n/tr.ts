@@ -1,0 +1,357 @@
+export const tr = {
+  meta: { locale: 'tr' },
+  brand: {
+    name: 'BD PRIVATE VILLA CLUB',
+    sub: 'PRIVATE HOLIDAY MEMBERSHIP',
+    slogan: 'Villanız. Tatiliniz. Kulübünüz.',
+    tempLogo: 'Geçici yazı logosu',
+  },
+  common: {
+    demoBadge: 'Demo',
+    notFound: 'Sayfa bulunamadı.',
+    pending: 'Bilgi bekleniyor',
+    tbd: 'Belirlenecek',
+    learnMore: 'İncele',
+    requestInfo: 'Bilgi Talep Et',
+    viewPackages: 'Paketleri İncele',
+    back: 'Geri',
+    next: 'Devam',
+    close: 'Kapat',
+    prev: 'Önceki',
+    nextImg: 'Sonraki',
+    priceCta: 'Üyelik ücretleri ve ödeme planı için bilgi alın',
+    weeks: (n: number) => `${n} hafta`,
+    perYear: (n: number) => `Her yıl ${n} hafta`,
+    weeksPerYearUnit: (_n: number) => 'hafta / yıl',
+    years: (n: number) => `${n} yıl`,
+    villaName: (id: string) => `Villa ${id}`,
+  },
+  nav: {
+    home: 'Ana Sayfa',
+    villas: 'Villalarımız',
+    packages: 'Üyelik Paketleri',
+    how: 'Nasıl Çalışır?',
+    inquiry: 'Bilgi Talebi',
+    member: 'Üye Girişi',
+    memberPanel: 'Üye Paneli',
+    menu: 'Menü',
+    closeMenu: 'Menüyü kapat',
+    language: 'Dil',
+  },
+  media: {
+    pending: 'Fotoğraf seçimi bekleniyor',
+    videoPending: 'Drone videosu seçimi bekleniyor',
+    source: 'Kaynak dosya',
+    galleryPending: (n: number) =>
+      `${n} aday fotoğraf belirlendi; seçim ve web için hazırlama bekleniyor.`,
+  },
+  home: {
+    heroEyebrow: 'Kalkan · Türkiye',
+    heroTitle: 'Villanız. Tatiliniz.\nKulübünüz.',
+    heroText:
+      'Beş yıl boyunca, her yıl özel villalarda ayrılmış tatil haftalarınız. Günlük kiralama değil — size ait bir kulüp üyeliği.',
+    discover: 'Keşfet',
+    introEyebrow: 'Kulüp',
+    introTitle: 'Tatil, bir üyelik ayrıcalığı olarak',
+    pillars: [
+      {
+        title: 'Beş yıllık üyelik',
+        text: 'Tek bir başvuruyla beş yıl boyunca her yıl kullanabileceğiniz tatil haftaları.',
+      },
+      {
+        title: 'Her yıl 1–3 hafta',
+        text: 'Silver, Gold veya Premium: yıllık kullanım hakkınızı paketinizle belirleyin.',
+      },
+      {
+        title: 'Kiralama değil, kulüp',
+        text: 'Otel ya da günlük kiralama modeli yok. Üyelere ayrılmış özel villalar.',
+      },
+    ],
+    villasEyebrow: 'Koleksiyon',
+    villasTitle: "Kalkan'da beş özel villa",
+    villasText: 'Kulübün ilk koleksiyonu Kalkan’daki 101–105 numaralı villalardan oluşur.',
+    allVillas: 'Tüm villalar',
+    packagesEyebrow: 'Üyelik',
+    packagesTitle: 'Size uygun üyelik',
+    compareAll: 'Karşılaştırmayı gör',
+    howEyebrow: 'Süreç',
+    howTitle: 'Dört adımda üyelik',
+    howMore: 'Ayrıntılı anlatım',
+    visionEyebrow: 'Vizyon',
+    visionTitle: 'Kalkan’dan başlayan bir kulüp',
+    visionText:
+      'Bugün Kalkan’dayız. Kulübün hedefi, ileride yeni ülke ve bölgeleri sisteme eklemek.',
+    visionNow: 'Şimdi',
+    visionLater: 'Gelecekte planlanıyor',
+    visionNote:
+      'Gelecek destinasyonlar planlama aşamasındadır; şu an rezervasyona açık değildir.',
+    ctaTitle: 'Kulübü daha yakından tanıyın',
+    ctaText:
+      'Paketler, ödeme seçenekleri ve kullanım koşulları hakkında bilgi alın. Satın alma zorunluluğu yoktur.',
+  },
+  destinations: {
+    kalkan: 'Kalkan, Türkiye',
+    greece: 'Yunanistan',
+    spain: 'İspanya',
+    dubai: 'Dubai',
+  },
+  villas: {
+    eyebrow: 'Kalkan, Türkiye',
+    title: 'Villalarımız',
+    intro:
+      'Kulüp üyelerine ayrılmış beş özel villa. Her villanın ayrıntılı bilgileri ve fotoğrafları yakında eklenecek.',
+    bedrooms: 'Yatak odası',
+    bathrooms: 'Banyo',
+    capacity: 'Kişi kapasitesi',
+    pool: 'Özel havuz',
+    view: 'Deniz manzarası',
+    yes: 'Var',
+    no: 'Yok',
+    location: 'Konum',
+    locationText:
+      'Kalkan, Antalya’nın Kaş ilçesine bağlı, Akdeniz kıyısında bir sahil kasabasıdır. Villanın kesin konumu üyelere ayrıca bildirilir.',
+    mapPending: 'Harita, villanın onaylı konum bilgisiyle eklenecek.',
+    aboutTitle: 'Villa hakkında',
+    aboutText: (id: string) =>
+      `Villa ${id}, BD Private Villa Club’ın Kalkan koleksiyonunun bir parçasıdır. Villanın ayrıntılı tanıtımı, oda düzeni ve olanakları gerçek bilgilerle eklenecektir.`,
+    sampleText: 'Örnek metin',
+    featuresTitle: 'Özellikler',
+    featuresPending:
+      'Villa özellikleri yakında listelenecektir.',
+    usageTitle: 'Üyelikle kullanım',
+    usageText:
+      'Bu villa, kulüp üyelerinin yıllık tatil haklarıyla talep edebileceği villalardandır. Paketlere göre kullanım koşulları üyelik sözleşmesiyle belirlenir.',
+    usageCtaMember: 'Üye olarak hafta talep et',
+    usageCtaInfo: 'Bu villa için bilgi al',
+    gallery: 'Galeri',
+    openGallery: 'Galeriyi aç',
+    otherVillas: 'Diğer villalar',
+    notFound: 'Villa bulunamadı.',
+    photoN: (i: number, n: number) => `Fotoğraf ${i} / ${n}`,
+  },
+  packages: {
+    eyebrow: 'Üyelik',
+    title: 'Üyelik Paketleri',
+    intro:
+      'Üç paket, aynı beş yıllık üyelik. Fark, her yıl kullanabileceğiniz tatil haftası sayısındadır.',
+    perYearLabel: 'Yıllık kullanım',
+    totalLabel: 'Beş yılda toplam',
+    termLabel: 'Üyelik süresi',
+    planLabel: 'Ödeme seçenekleri',
+    tagline: {
+      silver: 'Her yıl bir haftalık özel villa tatili.',
+      gold: 'Yılda iki hafta; yaz ve farklı bir dönem için.',
+      premium: 'Yılda üç hafta; kulübün en kapsamlı üyeliği.',
+    },
+    plansTitle: 'Ödeme seçenekleri',
+    plansIntro:
+      'Üyelik, giriş/ön ödeme ile başlar. Kalan tutar peşin ya da taksitle ödenebilir.',
+    plans: {
+      upfront: { label: 'Peşin', text: 'Üyelik bedelinin tek seferde ödenmesi.' },
+      m24: { label: '24 ay', text: 'Giriş ödemesi sonrası 24 aylık taksit planı.' },
+      m36: { label: '36 ay', text: 'Giriş ödemesi sonrası 36 aylık taksit planı.' },
+    },
+    plansPriceNote: 'Tutarlar ve taksit planı için bizimle iletişime geçin.',
+    compareTitle: 'Paket karşılaştırması',
+    rows: {
+      perYear: 'Yıllık kullanım',
+      total: 'Beş yılda toplam',
+      term: 'Üyelik süresi',
+      plans: 'Peşin / 24 ay / 36 ay',
+      villas: 'Kalkan villalarına erişim',
+      priority: 'Rezervasyon önceliği',
+      future: 'Yeni destinasyonlara erişim',
+    },
+    available: 'Mevcut',
+    legal:
+      'Fiyat güvencesi, kullanım dönemleri, rezervasyon ve devir koşulları üyelik sözleşmesiyle belirlenir.',
+    choose: (name: string) => `${name} için bilgi al`,
+  },
+  how: {
+    eyebrow: 'Süreç',
+    title: 'Üyelik Nasıl Çalışır?',
+    intro:
+      'Bilgi talebinden ilk tatilinize kadar üyeliğin nasıl işlediğini adım adım anlatıyoruz.',
+    steps: [
+      {
+        title: 'Bilgi talebi',
+        text: 'Formu doldurun; ekibimiz paketler, ödeme seçenekleri ve koşullar hakkında sizinle iletişime geçsin.',
+      },
+      {
+        title: 'Paket ve ödeme planı',
+        text: 'Silver, Gold veya Premium paketinizi ve peşin, 24 ay ya da 36 ay ödeme seçeneğinizi belirleyin.',
+      },
+      {
+        title: 'Üyeliğin başlaması',
+        text: 'Sözleşme ve giriş ödemesinin ardından beş yıllık üyeliğiniz başlar ve üye panelinize erişirsiniz.',
+      },
+      {
+        title: 'Her yıl hafta talebi',
+        text: 'Üye panelinden villa ve tarih seçerek talep oluşturun. Ekibimiz uygunluğu teyit eder.',
+      },
+    ],
+    rightsTitle: 'Beş yıllık haklarınız',
+    rightsText:
+      'Paketinize göre her kullanım yılında 1, 2 veya 3 hafta hakkınız olur. Haklar yıllık olarak tanımlanır.',
+    rightsOpen:
+      'Kullanılmayan haftaların devri, iptal ve hak devri kuralları üyelik sözleşmesiyle belirlenir.',
+    reserveTitle: 'Rezervasyon süreci',
+    reserveText:
+      'Rezervasyonlar talep usulüyle alınır. Talebiniz ekip tarafından değerlendirilir ve sonuç size bildirilir. Talep oluşturmak, rezervasyonun onaylandığı anlamına gelmez.',
+    faqTitle: 'Sık sorulan sorular',
+    faq: [
+      {
+        q: 'Günlük villa kiralaması yapıyor musunuz?',
+        a: 'Hayır. BD Private Villa Club bir üyelik modelidir; villalar kulüp üyelerinin yıllık tatil haklarıyla kullanılır.',
+      },
+      {
+        q: 'Bilgi talebi satın alma zorunluluğu getirir mi?',
+        a: 'Hayır. Bilgi talebi yalnızca sizinle iletişime geçmemiz içindir.',
+      },
+      {
+        q: 'Üyelik ücretleri ne kadar?',
+        a: 'Üyelik ücretleri ve ödeme planı için bilgi talep formunu kullanabilirsiniz.',
+      },
+      {
+        q: 'Başka ülkelerde tatil yapabilecek miyim?',
+        a: 'Kulübün hedefi yeni destinasyonlar eklemektir. Şu an yalnızca Kalkan villaları kullanıma açıktır; yeni destinasyonların koşulları açıklandığında paylaşılacaktır.',
+      },
+    ],
+  },
+  inquiry: {
+    eyebrow: 'Bilgi Talebi',
+    title: 'Kulübü tanıyın',
+    intro:
+      'Bilgilerinizi bırakın; paketler, ödeme seçenekleri ve kullanım koşulları hakkında sizinle iletişime geçelim. Satın alma zorunluluğu yoktur.',
+    name: 'Ad Soyad',
+    phone: 'Telefon',
+    email: 'E-posta',
+    pkg: 'İlgilendiğiniz paket',
+    pkgAny: 'Henüz karar vermedim',
+    message: 'Mesajınız (isteğe bağlı)',
+    consent:
+      'Kişisel verilerimin bilgi talebim kapsamında işlenmesini kabul ediyorum.',
+    submit: 'Bilgi Talebini Gönder',
+    demoNotice:
+      'Demo: Bu form hiçbir yere veri göndermez ve girdiğiniz bilgileri saklamaz.',
+    successTitle: 'Demo talep örneği oluşturuldu',
+    successText:
+      'Bu bir demodur; bilgileriniz hiçbir yere gönderilmedi ve kaydedilmedi. Gerçek sitede ekibimiz bu noktada sizinle iletişime geçer.',
+    again: 'Formu yeniden göster',
+    required: 'Bu alan gerekli',
+    invalidEmail: 'Geçerli bir e-posta girin',
+    consentRequired: 'Devam etmek için onay gerekli',
+    contactTitle: 'İletişim',
+    contactPending:
+      'Telefon, WhatsApp ve e-posta bilgileri yakında eklenecek. Şimdilik bu formu kullanabilirsiniz.',
+  },
+  footer: {
+    contactPending: 'İletişim bilgileri yakında. Bilgi talebi formunu kullanabilirsiniz.',
+    demo: 'Bu site müşteri sunumu için hazırlanmış bir demodur. Gösterilen üyelik, talep ve takvim bilgileri örnektir.',
+    rights: 'BD Private Villa Club',
+  },
+  member: {
+    banner:
+      'Demo görünüm — gerçek hesap veya rezervasyon oluşturulmaz. Tüm veriler örnektir ve yalnızca bu tarayıcıda tutulur.',
+    loginEyebrow: 'Üye Paneli',
+    loginTitle: 'Demo üyeliği keşfedin',
+    loginText:
+      'Üye panelinde kalan tatil haklarınızı görür, villa ve tarih seçerek rezervasyon talebi oluşturursunuz. Bu demoda giriş için şifre gerekmez.',
+    loginBtn: 'Demo üyeliği keşfet',
+    loginNote:
+      'Gerçek sistemde giriş, üyeliğinize tanımlı güvenli hesapla yapılacaktır.',
+    loginBullets: [
+      'Örnek Gold üyelik',
+      'Kalan tatil hakkı',
+      'Rezervasyon talebi oluşturma',
+      'Talepleri görüntüleme ve iptal',
+    ],
+    nav: {
+      overview: 'Genel Bakış',
+      request: 'Yeni Talep',
+      requests: 'Taleplerim',
+      signOut: 'Çıkış',
+    },
+    greeting: 'Hoş geldiniz',
+    demoMemberName: 'Demo Üye',
+    memberNo: 'Üye No',
+    term: 'Üyelik dönemi',
+    usageYear: 'Kullanım yılı',
+    yearOf: (i: number, n: number) => `Yıl ${i} / ${n}`,
+    rightsTitle: 'Bu yılki tatil hakkınız',
+    remaining: 'Kalan',
+    remainingWeeks: (n: number) => (n === 0 ? 'Hak kalmadı' : `${n} hafta`),
+    annual: 'Yıllık hak',
+    confirmedLbl: 'Onaylanan',
+    pendingLbl: 'Onay bekleyen',
+    remainingLbl: 'Kalan',
+    rightsNote:
+      'Kalan hak yalnızca bu kullanım yılı için gösterilir. Önceki yıllardan devreden hak varsayılmaz; devir koşulları sözleşmeyle belirlenir.',
+    timelineTitle: 'Üyelik yılları',
+    yearDone: 'Tamamlandı',
+    yearCurrent: 'Aktif yıl',
+    yearUpcoming: 'Başlamadı',
+    upcomingTitle: 'Yaklaşan konaklama',
+    noUpcoming: 'Onaylanmış yaklaşan konaklamanız yok.',
+    newRequest: 'Yeni rezervasyon talebi',
+    noRightsLeft:
+      'Bu kullanım yılı için kullanılabilir hakkınız kalmadı. Bekleyen bir talebi iptal ederseniz hak yeniden kullanılabilir olur.',
+    resetDemo: 'Demo verisini sıfırla',
+    status: {
+      pending: 'Onay bekliyor',
+      confirmed: 'Onaylandı',
+      alternative: 'Alternatif tarih önerildi',
+      cancelled: 'İptal edildi',
+    },
+    statusHelp: {
+      pending: 'Ekip uygunluğu değerlendiriyor. Bu hafta hakkınızdan ayrıldı.',
+      confirmed: 'Bu hafta yıllık hakkınızdan düşüldü.',
+      alternative: 'Ekip farklı bir tarih önerdi. Hakkınızdan düşülmedi.',
+      cancelled: 'Talep iptal edildi. Hak iade edildi.',
+    },
+    wizard: {
+      title: 'Rezervasyon talebi',
+      steps: ['Villa', 'Tarih', 'Misafirler', 'Özet'],
+      chooseVilla: 'Villa seçin',
+      chooseDate: 'Giriş tarihini seçin',
+      dateHelp: (n: number, year: number) =>
+        `Seçtiğiniz giriş gününden itibaren ${n} gecelik konaklama oluşturulur. ${year} kullanım yılı için tarih seçebilirsiniz.`,
+      calendarNote:
+        'Takvim yalnızca kendi taleplerinizle çakışmayı gösterir. Villanın gerçek müsaitliği ekip tarafından teyit edilir.',
+      yourBooking: 'Mevcut talebiniz',
+      selected: 'Seçilen konaklama',
+      checkIn: 'Giriş',
+      checkOut: 'Çıkış',
+      nights: (n: number) => `${n} gece`,
+      guests: 'Misafirler',
+      adults: 'Yetişkin',
+      children: 'Çocuk',
+      capacityNote: 'Villa kapasitesi gerçek bilgilerle teyit edilecektir.',
+      note: 'Özel istek (isteğe bağlı)',
+      notePh: 'Örneğin: havaalanı transferi, bebek yatağı…',
+      summary: 'Talep özeti',
+      rightsUse:
+        'Talep onaylanırsa bu konaklama yıllık hakkınızdan 1 hafta olarak düşülür. Onay sürecinde hafta hakkınızdan ayrılır.',
+      submit: 'Talebi oluştur (demo)',
+      successTitle: 'Demo talep örneği oluşturuldu',
+      successText:
+        'Bu bir demodur; gerçek rezervasyon oluşturulmadı ve hiçbir yere gönderilmedi. Gerçek sistemde talebiniz ekip tarafından değerlendirilir.',
+      viewRequests: 'Taleplerime git',
+      overlap: 'Bu tarihler mevcut talebinizle çakışıyor.',
+      outOfYear: 'Bu tarih kullanım yılının dışında.',
+      prevMonth: 'Önceki ay',
+      nextMonth: 'Sonraki ay',
+    },
+    requests: {
+      title: 'Taleplerim',
+      empty: 'Henüz talebiniz yok.',
+      created: 'Oluşturulma',
+      cancel: 'Talebi iptal et',
+      cancelConfirm: 'Bu talep iptal edilsin mi? (Demo)',
+      yes: 'Evet, iptal et',
+      no: 'Vazgeç',
+    },
+  },
+}
+
+export type Dict = typeof tr
