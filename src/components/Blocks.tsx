@@ -1,0 +1,105 @@
+import type { ReactNode } from 'react'
+import { Link } from '../router'
+import { useLang } from '../i18n/LangContext'
+import { villaCover } from '../data/media'
+import type { Villa } from '../data/villas'
+import type { MembershipPackage } from '../data/packages'
+import { MediaFrame } from './MediaFrame'
+import { IconArrow, IconBath, IconBed, IconCheck, IconGuests } from './Icons'
+
+export function SectionHead({
+  eyebrow,
+  title,
+  text,
+  align = 'left',
+  light,
+}: {
+  eyebrow?: string
+  title: string
+  text?: string
+  align?: 'left' | 'center'
+  light?: boolean
+}) {
+  return (
+    <div className={`section-head align-${align} ${light ? 'on-dark' : ''}`} data-reveal>
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h2 className="h-section">{title}</h2>
+      {text && <p className="lead">{text}</p>}
+    </div>
+  )
+}
+
+export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+  return (
+    <section className="page-hero">
+      <div className="container" data-reveal>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="h-page">{title}</h1>
+        {text && <p className="lead">{text}</p>}
+      </div>
+    </section>
+  )
+}
+
+export function Spec({ icon, label, value }: { icon: ReactNode; label: string; value: number | null }) {
+  const { t } = useLang()
+  return (
+    <div className="spec">
+      {icon}
+      <span className="spec-value">{value ?? '—'}</span>
+      <span className="spec-label">
+        {label}
+        {value === null && <em className="spec-pending">{t.common.pending}</em>}
+      </span>
+    </div>
+  )
+}
+
+export function VillaCard({ villa, index = 0 }: { villa: Villa; index?: number }) {
+  const { t } = useLang()
+  const name = t.common.villaName(villa.id)
+  return (
+    <Link to={`/villalar/${villa.id}`} className="villa-card" data-reveal>
+      <MediaFrame item={villaCover(villa.id)} label={name} tone={index} className="ratio-4x5" />
+      <div className="villa-card-body">
+        <p className="eyebrow eyebrow-sm">{t.destinations.kalkan}</p>
+        <h3 className="h-card">{name}</h3>
+        <ul className="villa-card-specs">
+          <li><IconBed width={16} height={16} /> {villa.bedrooms ?? '—'}</li>
+          <li><IconBath width={16} height={16} /> {villa.bathrooms ?? '—'}</li>
+          <li><IconGuests width={16} height={16} /> {villa.capacity ?? '—'}</li>
+        </ul>
+        <span className="villa-card-more">
+          {t.common.learnMore} <IconArrow width={16} height={16} />
+        </span>
+      </div>
+    </Link>
+  )
+}
+
+export function PackageCard({ pkg, detailed }: { pkg: MembershipPackage; detailed?: boolean }) {
+  const { t } = useLang()
+  return (
+    <article className={`pkg-card pkg-${pkg.id}`} data-reveal>
+      <div className="pkg-top">
+        <p className="pkg-tier">{pkg.name}</p>
+        <p className="pkg-weeks">
+          <span className="pkg-num">{pkg.weeksPerYear}</span>
+          <span className="pkg-unit">{t.common.weeksPerYearUnit(pkg.weeksPerYear)}</span>
+        </p>
+        <p className="pkg-tagline">{t.packages.tagline[pkg.id]}</p>
+      </div>
+      <ul className="pkg-list">
+        <li><IconCheck width={16} height={16} /> {t.packages.termLabel}: {t.common.years(pkg.termYears)}</li>
+        <li><IconCheck width={16} height={16} /> {t.packages.totalLabel}: {t.common.weeks(pkg.weeksPerYear * pkg.termYears)}</li>
+        {detailed && (
+          <li><IconCheck width={16} height={16} /> {t.packages.planLabel}: {t.packages.rows.plans}</li>
+        )}
+      </ul>
+      <p className="pkg-price">{t.common.priceCta}</p>
+      <Link to={`/bilgi-talebi?paket=${pkg.id}`} className={`btn btn-block ${pkg.id === 'silver' ? 'btn-dark' : 'btn-gold'}`}>
+        {t.packages.choose(pkg.name)}
+      </Link>
+    </article>
+  )
+}
