@@ -6,7 +6,8 @@ import { getVilla, villas } from '../data/villas'
 import { readyCount, villaMedia } from '../data/media'
 import { MediaFrame } from '../components/MediaFrame'
 import { Lightbox } from '../components/Lightbox'
-import { Spec, VillaCard } from '../components/Blocks'
+import { Spec } from '../components/Blocks'
+import { VillaRail } from '../components/VillaRail'
 import { IconBack, IconBath, IconBed, IconCamera, IconGuests, IconInfo, IconPin, IconPool, IconSea } from '../components/Icons'
 import { NotFound } from './NotFound'
 
@@ -117,12 +118,8 @@ export function VillaDetail({ id }: { id: string }) {
       <section className="section section-cream">
         <div className="container">
           <h2 className="h-section">{t.villas.otherVillas}</h2>
-          <div className="villa-grid villa-grid-3">
-            {others.map((v, i) => (
-              <VillaCard key={v.id} villa={v} index={i + 1} />
-            ))}
-          </div>
         </div>
+        <VillaRail villas={others} />
       </section>
 
       {lightbox !== null && media.length > 0 && (

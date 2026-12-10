@@ -52,42 +52,76 @@ function useRoute(): { title: string; node: ReactNode } {
   return { title: '404', node: <NotFound /> }
 }
 
+const AUTO_REVEAL = [
+  '.page-hero .container > *',
+  '.steps-timeline > li',
+  '.faq > *',
+  '.segmented',
+  '.plan-panel',
+  '.compare-wrap',
+  '.mobile-compare',
+  '.rights-row',
+  '.detail-main > *',
+  '.form-card',
+  '.inquiry-aside',
+  '.section .h-section',
+].join(',')
+
 export default function App() {
   const path = usePath()
   const { t } = useLang()
   const { title, node } = useRoute()
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [path])
 
   useEffect(() => {
     document.title = title ? `${title} · BD Private Villa Club` : `BD Private Villa Club — ${t.brand.slogan}`
   }, [title, t])
 
-  // Reveal content as it enters the viewport. This is intentionally progressive:
-  // without JS, or with reduced motion enabled, every section remains visible.
+  // Reveal content as it enters the viewport (fade + rise, images unveil).
+  // Without JS every section stays visible. With reduced motion the reveal is
+  // a plain fade: no movement, no scaling.
   useEffect(() => {
     const root = document.documentElement
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      root.classList.remove('motion-ready')
-      return
-    }
     root.classList.add('motion-ready')
-    const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach((target) => target.classList.add('is-visible'))
-      return
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
+
+    const seen = new WeakSet<Element>()
+    const observer = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            entry.target.classList.add('is-visible')
+            observer?.unobserve(entry.target)
+          })
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
+      : null
+
+    const scan = () => {
+      // Inner pages: tag their main blocks without touching every page file.
+      document.querySelectorAll<HTMLElement>(AUTO_REVEAL).forEach((el) => {
+        if (!el.hasAttribute('data-reveal') && !el.parentElement?.closest('[data-reveal]')) el.setAttribute('data-reveal', '')
       })
-    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' })
-    targets.forEach((target) => observer.observe(target))
-    return () => observer.disconnect()
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+        if (seen.has(el)) return
+        seen.add(el)
+        // Siblings that appear together come in one after another.
+        const siblings = [...(el.parentElement?.children ?? [])].filter((c) => c.hasAttribute('data-reveal'))
+        if (siblings.length > 1) el.style.setProperty('--reveal-i', String(Math.min(siblings.indexOf(el), 5)))
+        if (observer) observer.observe(el)
+        else el.classList.add('is-visible')
+      })
+    }
+    scan()
+    // Content that renders later (wizard steps, language switch) is picked up too.
+    const mutations = new MutationObserver(scan)
+    const main = document.getElementById('main') ?? document.body
+    mutations.observe(main, { childList: true, subtree: true })
+    return () => {
+      observer?.disconnect()
+      mutations.disconnect()
+    }
   }, [path])
 
   return (

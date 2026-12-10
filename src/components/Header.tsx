@@ -67,7 +67,7 @@ export function Header() {
   const memberTo = signedIn ? '/uye/panel' : '/uye'
 
   return (
-    <header className={`site-header ${overHero ? 'is-transparent' : 'is-solid'} ${showAnnounce ? 'has-announce' : ''}`}>
+    <header className={`site-header ${overHero ? 'is-transparent' : 'is-solid'} ${showAnnounce ? 'has-announce' : ''} ${open ? 'menu-open' : ''}`}>
       {showAnnounce && <AnnouncementBar />}
       <div className="header-inner">
         <Logo />
