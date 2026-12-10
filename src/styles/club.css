@@ -1140,3 +1140,50 @@ html {
     scale: none !important;
   }
 }
+
+/* ======================================================================
+   Phones: stacked sections (classes set by useStackedSections)
+   Each section pins after it is read; the next slides over it like a card,
+   and falls away again on the way back up.
+   ====================================================================== */
+@media (max-width: 899px) {
+  .stack-on main {
+    background: #0f1011;
+    /* keep the area under the fixed header white on inner pages */
+    background-clip: content-box;
+  }
+
+  :where(.stack-on main > section) {
+    background-color: var(--white);
+  }
+
+  .stack-on main > section {
+    position: sticky !important;
+    top: var(--stick-top, 0px);
+    transform-origin: 50% var(--origin-y, 50vh);
+    scale: calc(1 - var(--cover, 0) * 0.07);
+  }
+
+  /* Dim the covered card with a dark veil (not transparency, which would let
+     the cards further down the stack show through) */
+  .stack-on main > section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    background: #0f1011;
+    opacity: calc(var(--cover, 0) * 0.6);
+    pointer-events: none;
+  }
+
+  .stack-on main > section + section {
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -18px 40px -22px rgba(15, 16, 17, 0.5);
+    overflow: clip;
+  }
+
+  /* Reduced motion: keep the stacking (it follows the finger), drop the shrink */
+  .stack-calm main > section {
+    scale: none;
+  }
+}

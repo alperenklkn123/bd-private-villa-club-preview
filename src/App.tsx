@@ -4,6 +4,7 @@ import { useLang } from './i18n/LangContext'
 import { useMember } from './member/MemberContext'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
+import { useStackedSections } from './lib/useStackedSections'
 import { Home } from './pages/Home'
 import { Villas } from './pages/Villas'
 import { VillaDetail } from './pages/VillaDetail'
@@ -71,6 +72,7 @@ export default function App() {
   const path = usePath()
   const { t } = useLang()
   const { title, node } = useRoute()
+  useStackedSections(path)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
