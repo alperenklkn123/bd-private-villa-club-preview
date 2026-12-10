@@ -1,0 +1,271 @@
+/*
+ * CLUB DESIGN LAYER — Inspirato-style layout in the client's palette.
+ * Loaded after index.css; overrides shared components and styles the home page.
+ * Spec: docs/superpowers/specs/2026-12-10-inspirato-tarzi-ana-sayfa-design.md
+ */
+
+:root {
+  --announce-h: 38px;
+  --ink-soft: rgba(28, 29, 31, 0.72);
+}
+
+/* ---------- Type helpers ---------- */
+.display {
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+}
+
+.display em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin: 0 0 18px;
+}
+
+.label.on-dark {
+  color: var(--gold-light);
+}
+
+/* ---------- Buttons: pills everywhere ---------- */
+.btn {
+  border-radius: 999px;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-pill {
+  min-height: 48px;
+  padding: 0 30px;
+}
+
+.btn-pill.btn-sm {
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: 11px;
+}
+
+.btn-ink {
+  background: var(--anthracite);
+  color: var(--white);
+}
+
+.btn-ink:hover:not(:disabled) {
+  background: var(--smoke);
+}
+
+.btn-white {
+  background: var(--white);
+  color: var(--anthracite);
+}
+
+.btn-white:hover:not(:disabled) {
+  background: var(--cream);
+}
+
+.btn-line {
+  background: transparent;
+  border-color: var(--anthracite);
+  color: var(--anthracite);
+}
+
+.btn-line:hover:not(:disabled) {
+  background: var(--anthracite);
+  color: var(--white);
+}
+
+/* ---------- Announcement strip ---------- */
+.announce {
+  height: var(--announce-h);
+  background: var(--anthracite);
+  color: var(--on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--gutter);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.announce-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.announce-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold-light);
+}
+
+.announce-link:hover .announce-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 559px) {
+  .announce-link > span:first-child,
+  .announce-sep {
+    display: none;
+  }
+}
+
+/* ---------- Header ---------- */
+.site-header.has-announce {
+  height: calc(var(--header-h) + var(--announce-h));
+}
+
+.site-header .header-inner {
+  height: var(--header-h);
+}
+
+.site-header.is-transparent {
+  background: linear-gradient(to bottom, rgba(18, 19, 20, 0.45), rgba(18, 19, 20, 0));
+}
+
+.site-header.is-solid {
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--anthracite);
+  border-bottom-color: var(--line);
+}
+
+.main-nav {
+  gap: 34px;
+}
+
+.main-nav a {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.main-nav a,
+.main-nav a:hover,
+.main-nav a.active {
+  border-bottom-color: transparent;
+}
+
+.header-actions {
+  gap: 18px;
+}
+
+.header-member {
+  color: inherit;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+
+.header-member:hover {
+  opacity: 1;
+}
+
+.is-transparent .header-cta {
+  background: var(--white);
+  color: var(--anthracite);
+}
+
+.is-solid .header-cta {
+  background: var(--anthracite);
+  color: var(--white);
+}
+
+.is-transparent .lang-switch button.active {
+  background: var(--white);
+  color: var(--anthracite);
+}
+
+/* Solid (white) header: dark text */
+.is-solid .logo {
+  color: var(--anthracite);
+}
+
+.is-solid .logo-mark {
+  color: var(--gold-ink);
+}
+
+.is-solid .logo-sub {
+  color: var(--gold-ink);
+}
+
+.is-solid .main-nav a {
+  color: var(--ink-soft);
+}
+
+.is-solid .main-nav a:hover,
+.is-solid .main-nav a.active {
+  color: var(--anthracite);
+}
+
+.is-solid .main-nav a::after {
+  background: var(--gold);
+}
+
+.is-solid .lang-switch {
+  border-color: var(--line);
+}
+
+.is-solid .lang-switch button {
+  color: var(--ink-soft);
+}
+
+.is-solid .lang-switch button.active {
+  background: var(--anthracite);
+  color: var(--white);
+}
+
+.is-solid .menu-toggle {
+  color: var(--anthracite);
+}
+
+/* Mobile menu: white sheet */
+.mobile-menu {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.mobile-menu nav a {
+  font-weight: 300;
+  color: var(--anthracite);
+  border-bottom-color: var(--line);
+}
+
+.mobile-menu nav a.active {
+  color: var(--gold-ink);
+}
+
+.mobile-menu .lang-switch {
+  border-color: var(--line);
+}
+
+.mobile-menu .lang-switch button {
+  color: var(--ink-soft);
+}
+
+.mobile-menu .lang-switch button.active {
+  background: var(--anthracite);
+  color: var(--white);
+}

@@ -8,6 +8,10 @@ export const en: Dict = {
     slogan: 'Your Villa. Your Holiday. Your Club.',
     tempLogo: 'Temporary wordmark',
   },
+  announce: {
+    text: 'The club’s first collection is in Kalkan',
+    cta: 'Explore memberships',
+  },
   common: {
     demoBadge: 'Demo',
     notFound: 'Page not found.',
@@ -34,6 +38,7 @@ export const en: Dict = {
     packages: 'Memberships',
     how: 'How It Works',
     inquiry: 'Enquire',
+    inquiryShort: 'Enquire',
     member: 'Member Login',
     memberPanel: 'Member Area',
     menu: 'Menu',

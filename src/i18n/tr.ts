@@ -6,6 +6,10 @@ export const tr = {
     slogan: 'Villanız. Tatiliniz. Kulübünüz.',
     tempLogo: 'Geçici yazı logosu',
   },
+  announce: {
+    text: 'Kulübün ilk koleksiyonu Kalkan’da',
+    cta: 'Paketleri inceleyin',
+  },
   common: {
     demoBadge: 'Demo',
     notFound: 'Sayfa bulunamadı.',
@@ -32,6 +36,7 @@ export const tr = {
     packages: 'Üyelik Paketleri',
     how: 'Nasıl Çalışır?',
     inquiry: 'Bilgi Talebi',
+    inquiryShort: 'Bilgi Al',
     member: 'Üye Girişi',
     memberPanel: 'Üye Paneli',
     menu: 'Menü',
