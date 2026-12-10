@@ -3,9 +3,10 @@ import { Link, usePath } from '../router'
 import { useLang, type Lang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
 import { Logo } from './Logo'
+import { AnnouncementBar } from './AnnouncementBar'
 import { IconClose, IconMenu } from './Icons'
 
-function LangSwitch({ className = '' }: { className?: string }) {
+export function LangSwitch({ className = '' }: { className?: string }) {
   const { t, lang, setLang } = useLang()
   return (
     <div className={`lang-switch ${className}`} role="group" aria-label={t.nav.language}>
@@ -38,6 +39,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
 
   const overHero = path === '/' && !scrolled && !open
+  const showAnnounce = path === '/' && !scrolled && !open
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -65,7 +67,8 @@ export function Header() {
   const memberTo = signedIn ? '/uye/panel' : '/uye'
 
   return (
-    <header className={`site-header ${overHero ? 'is-transparent' : 'is-solid'}`}>
+    <header className={`site-header ${overHero ? 'is-transparent' : 'is-solid'} ${showAnnounce ? 'has-announce' : ''}`}>
+      {showAnnounce && <AnnouncementBar />}
       <div className="header-inner">
         <Logo />
         <nav className="main-nav" aria-label={t.nav.menu}>
@@ -77,8 +80,11 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <LangSwitch className="desktop-only" />
-          <Link to={memberTo} className="btn btn-outline-light btn-sm desktop-only">
+          <Link to={memberTo} className="header-member desktop-only">
             {signedIn ? t.nav.memberPanel : t.nav.member}
+          </Link>
+          <Link to="/bilgi-talebi" className="btn btn-pill btn-sm header-cta desktop-only">
+            {t.nav.inquiryShort}
           </Link>
           <button
             type="button"
@@ -103,7 +109,7 @@ export function Header() {
           ))}
         </nav>
         <div className="mobile-menu-foot">
-          <Link to={memberTo} className="btn btn-gold btn-block">
+          <Link to={memberTo} className="btn btn-pill btn-ink btn-block">
             {signedIn ? t.nav.memberPanel : t.nav.member}
           </Link>
           <LangSwitch />

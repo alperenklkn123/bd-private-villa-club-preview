@@ -6,6 +6,10 @@ export const tr = {
     slogan: 'Villanız. Tatiliniz. Kulübünüz.',
     tempLogo: 'Geçici yazı logosu',
   },
+  announce: {
+    text: 'Kulübün ilk koleksiyonu Kalkan’da',
+    cta: 'Paketleri inceleyin',
+  },
   common: {
     demoBadge: 'Demo',
     notFound: 'Sayfa bulunamadı.',
@@ -32,6 +36,7 @@ export const tr = {
     packages: 'Üyelik Paketleri',
     how: 'Nasıl Çalışır?',
     inquiry: 'Bilgi Talebi',
+    inquiryShort: 'Bilgi Al',
     member: 'Üye Girişi',
     memberPanel: 'Üye Paneli',
     menu: 'Menü',
@@ -51,6 +56,13 @@ export const tr = {
     heroText:
       'Beş yıl boyunca, her yıl özel villalarda ayrılmış tatil haftalarınız. Günlük kiralama değil — size ait bir kulüp üyeliği.',
     discover: 'Keşfet',
+    heroLine: 'Villanız. Tatiliniz. Kulübünüz.',
+    storyTitle: { before: 'Tatil, bir ', accent: 'ayrıcalık', after: ' olarak.' },
+    storyText:
+      'Beş yıl boyunca, her yıl sizin için ayrılmış tatil haftaları. Otel ya da günlük kiralama değil; Kalkan’daki özel villalarda, size ait bir kulüp üyeliği.',
+    storyCta: 'Üyelik hakkında',
+    promiseEyebrow: 'Kulübün vaadi',
+    promiseTitle: 'Her yıl, aynı özenle hazırlanan tatiliniz.',
     introEyebrow: 'Kulüp',
     introTitle: 'Tatil, bir üyelik ayrıcalığı olarak',
     pillars: [
@@ -71,6 +83,8 @@ export const tr = {
     villasTitle: "Kalkan'da beş özel villa",
     villasText: 'Kulübün ilk koleksiyonu Kalkan’daki 101–105 numaralı villalardan oluşur.',
     allVillas: 'Tüm villalar',
+    prev: 'Önceki villalar',
+    next: 'Sonraki villalar',
     packagesEyebrow: 'Üyelik',
     packagesTitle: 'Size uygun üyelik',
     compareAll: 'Karşılaştırmayı gör',
@@ -246,6 +260,11 @@ export const tr = {
       'Telefon, WhatsApp ve e-posta bilgileri yakında eklenecek. Şimdilik bu formu kullanabilirsiniz.',
   },
   footer: {
+    title: 'Kulüp hakkında her şey',
+    colClub: 'Kulüp',
+    colMember: 'Üyelik',
+    colHelp: 'İletişim',
+    colLang: 'Dil',
     contactPending: 'İletişim bilgileri yakında. Bilgi talebi formunu kullanabilirsiniz.',
     demo: 'Bu site müşteri sunumu için hazırlanmış bir demodur. Gösterilen üyelik, talep ve takvim bilgileri örnektir.',
     rights: 'BD Private Villa Club',

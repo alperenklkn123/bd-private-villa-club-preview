@@ -55,9 +55,32 @@ export function Spec({ icon, label, value }: { icon: ReactNode; label: string; v
   )
 }
 
-export function VillaCard({ villa, index = 0 }: { villa: Villa; index?: number }) {
+export function VillaCard({ villa, index = 0, variant }: { villa: Villa; index?: number; variant?: 'overlay' }) {
   const { t } = useLang()
   const name = t.common.villaName(villa.id)
+  if (variant === 'overlay') {
+    // Only show spec icons once real values exist; never placeholders on the photo.
+    const hasSpecs = villa.bedrooms != null || villa.bathrooms != null || villa.capacity != null
+    return (
+      <Link to={`/villalar/${villa.id}`} className="villa-card villa-card-overlay">
+        <MediaFrame item={villaCover(villa.id)} label={name} tone={index} quiet className="villa-card-media" />
+        <div className="villa-card-overlay-body">
+          <h3 className="villa-card-name">{name}</h3>
+          <p className="villa-card-place">{t.destinations.kalkan}</p>
+          <div className="villa-card-foot">
+            {hasSpecs ? (
+              <ul className="villa-card-specs">
+                {villa.bedrooms != null && <li><IconBed width={15} height={15} /> {villa.bedrooms}</li>}
+                {villa.bathrooms != null && <li><IconBath width={15} height={15} /> {villa.bathrooms}</li>}
+                {villa.capacity != null && <li><IconGuests width={15} height={15} /> {villa.capacity}</li>}
+              </ul>
+            ) : <span />}
+            <span className="villa-card-more">{t.common.learnMore}</span>
+          </div>
+        </div>
+      </Link>
+    )
+  }
   return (
     <Link to={`/villalar/${villa.id}`} className="villa-card" data-reveal>
       <MediaFrame item={villaCover(villa.id)} label={name} tone={index} className="ratio-4x5" />

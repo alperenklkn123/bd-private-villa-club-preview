@@ -8,6 +8,10 @@ export const en: Dict = {
     slogan: 'Your Villa. Your Holiday. Your Club.',
     tempLogo: 'Temporary wordmark',
   },
+  announce: {
+    text: 'The club’s first collection is in Kalkan',
+    cta: 'Explore memberships',
+  },
   common: {
     demoBadge: 'Demo',
     notFound: 'Page not found.',
@@ -34,6 +38,7 @@ export const en: Dict = {
     packages: 'Memberships',
     how: 'How It Works',
     inquiry: 'Enquire',
+    inquiryShort: 'Enquire',
     member: 'Member Login',
     memberPanel: 'Member Area',
     menu: 'Menu',
@@ -53,6 +58,13 @@ export const en: Dict = {
     heroText:
       'Five years of reserved holiday weeks in private villas, every year. Not a rental — a club membership of your own.',
     discover: 'Discover',
+    heroLine: 'Your Villa. Your Holiday. Your Club.',
+    storyTitle: { before: 'Holidays, as a ', accent: 'privilege', after: '.' },
+    storyText:
+      'Holiday weeks reserved for you every year, for five years. Not a hotel or a daily rental — a club membership of your own, in private villas in Kalkan.',
+    storyCta: 'About membership',
+    promiseEyebrow: 'The club promise',
+    promiseTitle: 'Every year, a holiday prepared with the same care.',
     introEyebrow: 'The Club',
     introTitle: 'Holidays as a membership privilege',
     pillars: [
@@ -73,6 +85,8 @@ export const en: Dict = {
     villasTitle: 'Five private villas in Kalkan',
     villasText: 'The club’s first collection: villas 101–105 in Kalkan.',
     allVillas: 'All villas',
+    prev: 'Previous villas',
+    next: 'Next villas',
     packagesEyebrow: 'Membership',
     packagesTitle: 'Choose your membership',
     compareAll: 'Compare memberships',
@@ -243,6 +257,11 @@ export const en: Dict = {
       'Phone, WhatsApp and email details will be added soon. For now, please use this form.',
   },
   footer: {
+    title: 'Everything about the club',
+    colClub: 'The Club',
+    colMember: 'Membership',
+    colHelp: 'Contact',
+    colLang: 'Language',
     contactPending: 'Contact details coming soon. Please use the enquiry form.',
     demo: 'This site is a demo prepared for a client presentation. Membership, request and calendar data shown are examples.',
     rights: 'BD Private Villa Club',
