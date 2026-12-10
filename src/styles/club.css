@@ -900,3 +900,39 @@
 .club-footer .badge-demo {
   color: var(--gold-ink);
 }
+
+/* Header: keep every nav label on one line; tighten between 1024 and 1279px */
+.main-nav a,
+.header-member,
+.header-cta {
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header .header-inner {
+    gap: 16px;
+  }
+
+  .main-nav {
+    gap: 20px;
+  }
+
+  .main-nav a,
+  .header-member {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .site-header .logo-name {
+    font-size: 14px;
+    letter-spacing: 0.14em;
+  }
+
+  .site-header .logo-sub {
+    display: none;
+  }
+}
