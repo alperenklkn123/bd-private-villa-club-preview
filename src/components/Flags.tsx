@@ -2,26 +2,31 @@ import { useId } from 'react'
 
 type FlagProps = { className?: string }
 
-/** Turkish flag (crescent and star), cropped to fill its box. */
+/**
+ * Turkish flag drawn to the official construction (G = flag height = 20):
+ * crescent circles r = G/4 and r = G/5 offset by G/16; star in a circle of
+ * diameter G/4, one point toward the hoist. The square view is centred on the
+ * crescent-and-star so it reads well inside a round badge.
+ */
 export function FlagTR({ className }: FlagProps) {
   return (
-    <svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
-      <rect width="30" height="20" fill="#E30A17" />
-      <circle cx="10.6" cy="10" r="5" fill="#fff" />
-      <circle cx="11.85" cy="10" r="4" fill="#E30A17" />
+    <svg viewBox="2.47 0 20 20" className={className} shapeRendering="geometricPrecision" aria-hidden="true">
+      <rect x="0" y="0" width="30" height="20" fill="#E30A17" />
+      <circle cx="10" cy="10" r="5" fill="#fff" />
+      <circle cx="11.25" cy="10" r="4" fill="#E30A17" />
       <polygon
         fill="#fff"
-        points="13.90,10.00 15.59,9.41 15.63,7.62 16.71,9.05 18.42,8.53 17.40,10.00 18.42,11.47 16.71,10.95 15.63,12.38 15.59,10.59"
+        points="15.420,10.000 17.147,9.439 17.147,7.622 18.215,9.092 19.943,8.531 18.875,10.000 19.943,11.469 18.215,10.908 17.147,12.378 17.147,10.561"
       />
     </svg>
   )
 }
 
-/** United Kingdom flag, cropped to fill its box. */
+/** United Kingdom flag (Union Jack with counterchanged diagonals), centred square crop. */
 export function FlagGB({ className }: FlagProps) {
   const id = useId().replace(/:/g, '')
   return (
-    <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
+    <svg viewBox="15 0 30 30" className={className} shapeRendering="geometricPrecision" aria-hidden="true">
       <clipPath id={`gb-s-${id}`}>
         <path d="M0,0 v30 h60 v-30 z" />
       </clipPath>
