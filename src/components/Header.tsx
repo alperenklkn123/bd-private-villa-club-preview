@@ -5,6 +5,35 @@ import { useMember } from '../member/MemberContext'
 import { Logo } from './Logo'
 import { AnnouncementBar } from './AnnouncementBar'
 import { IconClose, IconMenu } from './Icons'
+import { FlagGB, FlagTR } from './Flags'
+
+const FLAGS: { lang: Lang; name: string; Flag: typeof FlagTR }[] = [
+  { lang: 'tr', name: 'Türkçe', Flag: FlagTR },
+  { lang: 'en', name: 'English', Flag: FlagGB },
+]
+
+/** Phones and tablets: round flag buttons beside the menu button. */
+function FlagSwitch() {
+  const { t, lang, setLang } = useLang()
+  return (
+    <div className="flag-switch" role="group" aria-label={t.nav.language}>
+      {FLAGS.map(({ lang: l, name, Flag }) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          className={lang === l ? 'active' : ''}
+          aria-pressed={lang === l}
+          aria-label={name}
+          title={name}
+          onClick={() => setLang(l)}
+        >
+          <Flag className="flag" />
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export function LangSwitch({ className = '' }: { className?: string }) {
   const { t, lang, setLang } = useLang()
@@ -86,6 +115,7 @@ export function Header() {
           <Link to="/bilgi-talebi" className="btn btn-pill btn-sm header-cta desktop-only">
             {t.nav.inquiryShort}
           </Link>
+          <FlagSwitch />
           <button
             type="button"
             className="menu-toggle"

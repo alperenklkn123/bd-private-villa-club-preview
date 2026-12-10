@@ -1187,3 +1187,96 @@ html {
     scale: none;
   }
 }
+
+/* ---------- Phones & tablets: flag language switch beside the menu button ---------- */
+.flag-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.flag-switch button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.flag-switch .flag {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  opacity: 0.5;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transition: opacity 0.25s var(--ease), box-shadow 0.25s var(--ease), scale 0.25s var(--ease);
+}
+
+.flag-switch button.active .flag {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--gold);
+  scale: 1.06;
+}
+
+.flag-switch button:not(.active):hover .flag {
+  opacity: 0.85;
+}
+
+.flag-switch button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+.is-solid .flag-switch .flag {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.is-solid .flag-switch button.active .flag {
+  box-shadow: 0 0 0 2px var(--gold-ink);
+}
+
+@media (min-width: 1024px) {
+  .flag-switch {
+    display: none;
+  }
+}
+
+/* Make room on phones for logo + flags + menu button */
+@media (max-width: 480px) {
+  .site-header .header-inner {
+    gap: 8px;
+  }
+
+  .site-header .header-actions {
+    gap: 0;
+  }
+
+  .site-header .logo {
+    gap: 10px;
+  }
+
+  .site-header .logo-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .site-header .logo-name {
+    font-size: 13px;
+    letter-spacing: 0.13em;
+  }
+
+  .site-header .logo-sub {
+    font-size: 7.5px;
+    letter-spacing: 0.22em;
+  }
+
+  .flag-switch button {
+    width: 32px;
+  }
+}
