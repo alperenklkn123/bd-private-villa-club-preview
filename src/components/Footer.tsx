@@ -1,6 +1,6 @@
 import { Link, usePath } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { Logo } from './Logo'
+import { LogoFull } from './Logo'
 import { LangSwitch } from './Header'
 
 const YEAR = new Date().getFullYear()
@@ -37,8 +37,11 @@ export function Footer() {
             <LangSwitch />
           </div>
         </div>
+        <div className="club-footer-brand" data-reveal>
+          <LogoFull />
+          <p className="club-footer-slogan">{t.brand.slogan}</p>
+        </div>
         <div className="club-footer-bottom">
-          <Logo />
           <p>© {YEAR} {t.footer.rights}</p>
           <p className="footer-demo">
             <span className="badge badge-demo">{t.common.demoBadge}</span> {t.footer.demo}

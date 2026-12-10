@@ -4,7 +4,6 @@ export const tr = {
     name: 'BD PRIVATE VILLA CLUB',
     sub: 'PRIVATE HOLIDAY MEMBERSHIP',
     slogan: 'Villanız. Tatiliniz. Kulübünüz.',
-    tempLogo: 'Geçici yazı logosu',
   },
   announce: {
     text: 'Kulübün ilk koleksiyonu Kalkan’da',

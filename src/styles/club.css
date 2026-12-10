@@ -2036,3 +2036,89 @@ body.no-scroll .contact-fab {
     animation: none;
   }
 }
+
+/* ======================================================================
+   Client logo (public/brand/*, cut by scripts/logo.swift)
+   ====================================================================== */
+.logo-mark,
+.site-header .logo-mark {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: 48px;
+  border: 0;
+  background: none;
+  flex: none;
+}
+
+.logo-mark img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+/* Two golds: bright over photos and dark panels, deeper on white */
+.logo-mark-ink,
+.is-solid .logo-mark-light {
+  display: none !important;
+}
+
+.is-solid .logo-mark-ink {
+  display: block !important;
+}
+
+.logo:hover .logo-mark {
+  transform: translateY(-1px);
+  background: none;
+}
+
+@media (max-width: 480px) {
+  .site-header .logo-mark {
+    width: auto;
+    height: 40px;
+  }
+}
+
+/* Footer: the full stacked logo */
+.club-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 64px 0 48px;
+  text-align: center;
+}
+
+.logo-full {
+  display: inline-block;
+  line-height: 0;
+  transition: opacity 0.3s var(--ease-luxury);
+}
+
+.logo-full:hover {
+  opacity: 0.85;
+}
+
+.logo-full img {
+  width: clamp(150px, 16vw, 196px);
+  height: auto;
+}
+
+.club-footer-slogan {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+/* Member card */
+.member-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.member-card .member-card-mark {
+  height: 30px;
+}

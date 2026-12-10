@@ -8,6 +8,7 @@ import { villaCover } from '../../data/media'
 import { MediaFrame } from '../../components/MediaFrame'
 import { IconArrow, IconCalendar, IconInfo } from '../../components/Icons'
 import { StatusBadge } from './Requests'
+import { LogoMark } from '../../components/Logo'
 
 export function Overview() {
   const { t, lang } = useLang()
@@ -35,7 +36,10 @@ export function Overview() {
         {/* Membership card */}
         <div className={`member-card pkg-${pkg.id}`}>
           <div className="member-card-top">
-            <span className="member-card-brand">BD · PRIVATE VILLA CLUB</span>
+            <span className="member-card-brand">
+              <LogoMark tone="light" className="member-card-mark" />
+              PRIVATE VILLA CLUB
+            </span>
             <span className="badge badge-demo">{t.common.demoBadge}</span>
           </div>
           <p className="member-card-tier">{pkg.name.toUpperCase()} MEMBER</p>
