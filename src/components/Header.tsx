@@ -12,11 +12,12 @@ const FLAGS: { lang: Lang; name: string; Flag: typeof FlagTR }[] = [
   { lang: 'en', name: 'English', Flag: FlagGB },
 ]
 
-/** Phones and tablets: round flag buttons beside the menu button. */
+/** Phones and tablets: a glass capsule with two flag coins; a gold ring slides to the active one. */
 function FlagSwitch() {
   const { t, lang, setLang } = useLang()
   return (
-    <div className="flag-switch" role="group" aria-label={t.nav.language}>
+    <div className="flag-switch" role="group" aria-label={t.nav.language} data-lang={lang}>
+      <span className="flag-thumb" aria-hidden="true" />
       {FLAGS.map(({ lang: l, name, Flag }) => (
         <button
           key={l}
@@ -28,7 +29,9 @@ function FlagSwitch() {
           title={name}
           onClick={() => setLang(l)}
         >
-          <Flag className="flag" />
+          <span className="flag-coin">
+            <Flag className="flag" />
+          </span>
         </button>
       ))}
     </div>
