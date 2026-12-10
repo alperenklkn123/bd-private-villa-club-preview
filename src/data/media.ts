@@ -21,6 +21,13 @@ export interface MediaItem {
   alt?: { tr: string; en: string }
 }
 
+/**
+ * public/ altındaki dosyanın adresi. Site GitHub Pages'te bir alt klasörden
+ * (/bd-private-villa-club-preview/) yayınlandığı için kök yolu yerine Vite'ın
+ * BASE_URL değeri kullanılır; yerelde bu değer "/" olur.
+ */
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+
 const img = (fileName: string, driveId: string): MediaItem => ({
   kind: 'image',
   fileName,
@@ -48,16 +55,25 @@ const vid = (fileName: string, driveId: string, src: string | null = null, poste
  * bölümünde kullanılmak üzere ayrıldı. (Doğrulanmadı.)
  */
 export const sharedMedia = {
-  // Use a real, low-angle exterior photograph for the opening. The supplied
-  // drone clips are all high-angle and show the roofs prominently.
-  heroImage: preparedImg('DSC04020-HDR-2.jpg', '1Vjqb5SIivoN62TXg4K_aa0Inwh4-mdDf', '/media/villa-105.jpg', {
+  // Açılış: müşterinin seçtiği drone videosu (djı bd 1.mp4). Kaynak dikey
+  // (yan) çekilmişti; 90° çevrilip kaynağın tam çözünürlüğünde (1920×1080,
+  // 50 fps) yatay hazırlandı. Telefonda dikey kırpıldığı için orada da aynı
+  // sürüm kullanılır; daha küçük sürüm bulanık görünüyordu.
+  heroVideo: {
+    ...vid('djı bd 1.mp4', '1YySbl4cH0MDCGA0RN0lL2k6WgyinCc-Y', asset('/media/giris-drone-1080.mp4'), asset('/media/giris-drone-poster.jpg')),
+    alt: {
+      tr: 'Kalkan’daki villaların akşam drone görüntüsü',
+      en: 'Evening drone view of the villas in Kalkan',
+    },
+  } satisfies MediaItem,
+  // Önceki açılış fotoğrafı; video oynatılamazsa yerine kullanılabilir.
+  heroImage: preparedImg('DSC04020-HDR-2.jpg', '1Vjqb5SIivoN62TXg4K_aa0Inwh4-mdDf', asset('/media/villa-105.jpg'), {
     tr: 'Kalkan’da villa terası ve havuz',
     en: 'Villa terrace and pool in Kalkan',
   }),
-  heroVideo: vid('bd villa djı3.mp4', '1rcgsOrE3ji2GXoETbrExrzUWWCmo01ZG', '/media/hero-drone.mp4', '/media/hero-drone-poster.jpg'),
   drone: [
+    vid('bd villa djı3.mp4', '1rcgsOrE3ji2GXoETbrExrzUWWCmo01ZG'),
     vid('bd villa djı2.mp4', '1uy4w6f5mvl_Srr5S7FCYlqxgUwU-vm-H'),
-    vid('djı bd 1.mp4', '1YySbl4cH0MDCGA0RN0lL2k6WgyinCc-Y'),
   ],
   kalkan: [
     img('untitled--43.jpg', '1qoXIbsiAnPThxkb7oQGfP6I0jM6yOwzv'),
@@ -69,7 +85,7 @@ export const sharedMedia = {
 /** Villa başına aday galeriler (villaya özgü görünen dosyalar, ilk 12). */
 export const villaMedia: Record<string, MediaItem[]> = {
   '101': [
-    preparedImg('2.png', '1fInZjUFd1fKXTS5Kxhp64NZZJtgA1X38', '/media/villa-101.jpg', { tr: 'Villa 101 yatak odası ve havuz manzarası', en: 'Villa 101 bedroom with a pool view' }),
+    preparedImg('2.png', '1fInZjUFd1fKXTS5Kxhp64NZZJtgA1X38', asset('/media/villa-101.jpg'), { tr: 'Villa 101 yatak odası ve havuz manzarası', en: 'Villa 101 bedroom with a pool view' }),
     img('DSC03877-HDR.jpg', '16PBpx0d2WrMkBJlvOaovZns90DVhuMSG'),
     img('DSC03893-HDR.jpg', '1A6BVsVxffZzDs-CKavuTz9mnyNHy3oT_'),
     img('DSC03884-HDR.jpg', '1j3xIfdTCL3dUeXxg-IhVw8A2oF83N1oV'),
@@ -84,7 +100,7 @@ export const villaMedia: Record<string, MediaItem[]> = {
     img('DSC04037-HDR-2.jpg', '1zbxWvxKTAPIvLeTJszSI1-9c_0ehlREE'),
   ],
   '102': [
-    preparedImg('DSC03707-HDR.jpg', '1f58V_ScK2BjB8lKoNKz7AhoNd0S80UmU', '/media/villa-102.jpg', { tr: 'Villa 102', en: 'Villa 102' }),
+    preparedImg('DSC03707-HDR.jpg', '1f58V_ScK2BjB8lKoNKz7AhoNd0S80UmU', asset('/media/villa-102.jpg'), { tr: 'Villa 102', en: 'Villa 102' }),
     img('DSC03710-HDR.jpg', '1xHD-ZPRurSvj-SuJKXGElEmCdazyfRgx'),
     img('DSC03713-HDR.jpg', '1sVf1E2tA5jhJeTNRdIyS3L1rjXmuM2UT'),
     img('DSC03701-HDR.jpg', '1p-H2BKEmSE1nt5xvw146dLFU9vJXKzni'),
@@ -98,7 +114,7 @@ export const villaMedia: Record<string, MediaItem[]> = {
     img('DSC03656-HDR.jpg', '1fmg8Bk4_KSkP6ZyirSwWclWNYVsqL13n'),
   ],
   '103': [
-    preparedImg('DSC04034-HDR.jpg', '1vXnAnVh-fJuM03JuSPGladzcHNErXB2w', '/media/villa-103.jpg', { tr: 'Villa 103', en: 'Villa 103' }),
+    preparedImg('DSC04034-HDR.jpg', '1vXnAnVh-fJuM03JuSPGladzcHNErXB2w', asset('/media/villa-103.jpg'), { tr: 'Villa 103', en: 'Villa 103' }),
     img('DSC04031-HDR.jpg', '1LzmyRC_g_hOOtSxtoW2yF55RWt6VPf36'),
     img('DSC04026-HDR.jpg', '1pIIcjWkLZweHb-23yltKLt3bNOLIPR9n'),
     img('DSC04023-HDR-2.jpg', '1WcYTV7GH9DRtm6QvMllVYFKLRpjQdSAv'),
@@ -114,7 +130,7 @@ export const villaMedia: Record<string, MediaItem[]> = {
   // Not: DSC04119-HDR / -HDR-2 muhtemel kopya; untitled--6.jpg 104 ve 105'te
   // ortak — ikisi de doğrulanana kadar dışarıda bırakıldı.
   '104': [
-    preparedImg('DSC04127-HDR.jpg', '1fKeDwvbWO0_TWvYfLh08gBa5He325fdo', '/media/villa-104.jpg', { tr: 'Villa 104', en: 'Villa 104' }),
+    preparedImg('DSC04127-HDR.jpg', '1fKeDwvbWO0_TWvYfLh08gBa5He325fdo', asset('/media/villa-104.jpg'), { tr: 'Villa 104', en: 'Villa 104' }),
     img('DSC04149-HDR.jpg', '1AjDAKMoWhZJ62f716NXCduKUDekZscsj'),
     img('DSC04167-HDR.jpg', '1GS9ll66RVRcxe6bVUoATACkGy180wUDR'),
     img('DSC04188-HDR.jpg', '1xiNL8PiYcyC0wtV0W5Ly6kUYX2yJXtKy'),
@@ -128,7 +144,7 @@ export const villaMedia: Record<string, MediaItem[]> = {
     img('DSC04131-HDR.jpg', '1rKVMwbMoK0ZSRk7UqrPSF58n7PU3b4ZT'),
   ],
   '105': [
-    preparedImg('DSC04020-HDR-2.jpg', '1Vjqb5SIivoN62TXg4K_aa0Inwh4-mdDf', '/media/villa-105.jpg', { tr: 'Villa 105', en: 'Villa 105' }),
+    preparedImg('DSC04020-HDR-2.jpg', '1Vjqb5SIivoN62TXg4K_aa0Inwh4-mdDf', asset('/media/villa-105.jpg'), { tr: 'Villa 105', en: 'Villa 105' }),
     img('DSC04017-HDR.jpg', '1zFMZpVTabTpfVeoYs5ROB-MUJ_64Hroo'),
     img('DSC04013-HDR.jpg', '1-CH80l2GbeozMbiPPfL0S7rwVirexhDX'),
     img('DSC04008-HDR.jpg', '1K3I7e-mysTibe__-D6XERy_x_2R9P7Vm'),
