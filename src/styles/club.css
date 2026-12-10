@@ -2122,3 +2122,32 @@ body.no-scroll .contact-fab {
 .member-card .member-card-mark {
   height: 30px;
 }
+
+/* ======================================================================
+   Phones: see-through header once scrolled. The page runs up to the top
+   edge; a light blur keeps the logo and buttons readable, and the colours
+   follow what is under it (Header.tsx + lib/headerTone.ts).
+   ====================================================================== */
+@media (max-width: 899px) {
+  .site-header.is-glass {
+    background: transparent;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: color 0.3s var(--ease-luxury);
+  }
+
+  /* The blur lives on its own layer so its soft lower edge doesn't fade the logo */
+  .site-header.is-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -14px;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+}
