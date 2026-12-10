@@ -4,7 +4,7 @@ import { sharedMedia, villaCover } from '../data/media'
 import { villas, destinations } from '../data/villas'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
-import { PackageCard, SectionHead } from '../components/Blocks'
+import { PackageCard } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
 import { IconArrow, IconCalendarLine, IconChevronDown, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
 
@@ -76,10 +76,11 @@ export function Home() {
         <VillaRail villas={villas} />
       </section>
 
-      <section className="section">
+      <section className="home-packages">
         <div className="container">
-          <div className="section-head-row">
-            <SectionHead eyebrow={t.home.packagesEyebrow} title={t.home.packagesTitle} />
+          <div className="home-section-head" data-reveal>
+            <p className="label">{t.home.packagesEyebrow}</p>
+            <h2 className="display home-section-title">{t.home.packagesTitle}</h2>
             <Link to="/paketler" className="text-link">
               {t.home.compareAll} <IconArrow width={16} height={16} />
             </Link>
@@ -92,19 +93,20 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section section-dark">
+      <section className="home-steps">
         <div className="container">
-          <div className="section-head-row">
-            <SectionHead eyebrow={t.home.howEyebrow} title={t.home.howTitle} light />
+          <div className="home-section-head on-dark" data-reveal>
+            <p className="label on-dark">{t.home.howEyebrow}</p>
+            <h2 className="display home-section-title">{t.home.howTitle}</h2>
             <Link to="/nasil-calisir" className="text-link-gold">
               {t.home.howMore} <IconArrow width={16} height={16} />
             </Link>
           </div>
-          <ol className="steps steps-dark" data-reveal>
+          <ol className="home-steps-list" data-reveal>
             {t.how.steps.map((s, i) => (
-              <li key={s.title} className="step">
-                <span className="step-num">{i + 1}</span>
-                <h3 className="h-card">{s.title}</h3>
+              <li key={s.title} className="home-step">
+                <span className="home-step-num">0{i + 1}</span>
+                <h3 className="home-step-title">{s.title}</h3>
                 <p>{s.text}</p>
               </li>
             ))}
@@ -112,10 +114,12 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container vision" data-reveal>
-          <div className="vision-copy">
-            <SectionHead eyebrow={t.home.visionEyebrow} title={t.home.visionTitle} text={t.home.visionText} />
+      <section className="story story-reverse">
+        <div className="container story-inner">
+          <div className="story-copy" data-reveal>
+            <p className="label">{t.home.visionEyebrow}</p>
+            <h2 className="display story-title">{t.home.visionTitle}</h2>
+            <p className="story-text">{t.home.visionText}</p>
             <ul className="dest-list">
               {destinations.map((d) => (
                 <li key={d.id} className={d.active ? 'dest-now' : 'dest-later'}>
@@ -129,17 +133,9 @@ export function Home() {
             </ul>
             <p className="fine-print">{t.home.visionNote}</p>
           </div>
-          <MediaFrame item={sharedMedia.kalkan[0]} label="Kalkan" tone={2} className="ratio-4x5 vision-media" />
-        </div>
-      </section>
-
-      <section className="cta-band">
-        <div className="container cta-inner" data-reveal>
-          <div>
-            <h2 className="h-section on-dark-text">{t.home.ctaTitle}</h2>
-            <p className="lead on-dark-muted">{t.home.ctaText}</p>
+          <div className="story-collage" data-reveal>
+            <MediaFrame item={villaCover('105')} label={t.common.villaName('105')} className="collage-main" />
           </div>
-          <Link to="/bilgi-talebi" className="btn btn-gold">{t.common.requestInfo}</Link>
         </div>
       </section>
     </>

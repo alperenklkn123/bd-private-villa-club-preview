@@ -6,7 +6,7 @@ import { Logo } from './Logo'
 import { AnnouncementBar } from './AnnouncementBar'
 import { IconClose, IconMenu } from './Icons'
 
-function LangSwitch({ className = '' }: { className?: string }) {
+export function LangSwitch({ className = '' }: { className?: string }) {
   const { t, lang, setLang } = useLang()
   return (
     <div className={`lang-switch ${className}`} role="group" aria-label={t.nav.language}>

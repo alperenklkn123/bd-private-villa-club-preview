@@ -257,6 +257,11 @@ export const en: Dict = {
       'Phone, WhatsApp and email details will be added soon. For now, please use this form.',
   },
   footer: {
+    title: 'Everything about the club',
+    colClub: 'The Club',
+    colMember: 'Membership',
+    colHelp: 'Contact',
+    colLang: 'Language',
     contactPending: 'Contact details coming soon. Please use the enquiry form.',
     demo: 'This site is a demo prepared for a client presentation. Membership, request and calendar data shown are examples.',
     rights: 'BD Private Villa Club',

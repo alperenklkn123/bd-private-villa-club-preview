@@ -260,6 +260,11 @@ export const tr = {
       'Telefon, WhatsApp ve e-posta bilgileri yakında eklenecek. Şimdilik bu formu kullanabilirsiniz.',
   },
   footer: {
+    title: 'Kulüp hakkında her şey',
+    colClub: 'Kulüp',
+    colMember: 'Üyelik',
+    colHelp: 'İletişim',
+    colLang: 'Dil',
     contactPending: 'İletişim bilgileri yakında. Bilgi talebi formunu kullanabilirsiniz.',
     demo: 'Bu site müşteri sunumu için hazırlanmış bir demodur. Gösterilen üyelik, talep ve takvim bilgileri örnektir.',
     rights: 'BD Private Villa Club',
