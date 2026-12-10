@@ -5,6 +5,7 @@ import { useMember } from './member/MemberContext'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { useStackedSections } from './lib/useStackedSections'
+import { backdropFor } from './lib/backdrops'
 import { hasImageHero } from './lib/heroPages'
 import { ContactButton } from './components/ContactButton'
 import { Home } from './pages/Home'
@@ -78,6 +79,11 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [path])
+
+  // Each page sits on its own softly blurred sea photograph (see club.css "Page backdrops").
+  useEffect(() => {
+    document.documentElement.style.setProperty('--page-bg', `url("${backdropFor(path)}")`)
   }, [path])
 
   useEffect(() => {
