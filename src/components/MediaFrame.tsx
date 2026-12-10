@@ -32,6 +32,7 @@ export function MediaFrame({ item, label, className = '', quiet, tone = 0, eager
             muted
             loop
             playsInline
+            preload={eager ? 'auto' : 'metadata'}
             aria-label={alt}
           />
         </div>

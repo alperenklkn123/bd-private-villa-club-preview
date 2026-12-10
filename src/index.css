@@ -963,6 +963,10 @@ main.is-home {
   animation: hero-image-drift 22s ease-out both;
 }
 
+.hero-media-video video {
+  object-position: 50% 55%;
+}
+
 .hero-media.media-placeholder::after {
   width: 34vmin;
 }

@@ -14,7 +14,7 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <MediaFrame item={sharedMedia.heroImage} className="hero-media" quiet eager />
+        <MediaFrame item={sharedMedia.heroVideo} className="hero-media hero-media-video" quiet eager />
         <div className="hero-shade" />
         <div className="container hero-content">
           <p className="eyebrow on-dark">{t.home.heroEyebrow}</p>
