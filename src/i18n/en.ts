@@ -6,7 +6,6 @@ export const en: Dict = {
     name: 'BD PRIVATE VILLA CLUB',
     sub: 'PRIVATE HOLIDAY MEMBERSHIP',
     slogan: 'Your Villa. Your Holiday. Your Club.',
-    tempLogo: 'Temporary wordmark',
   },
   announce: {
     text: 'The club’s first collection is in Kalkan',
