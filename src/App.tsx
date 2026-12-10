@@ -5,6 +5,8 @@ import { useMember } from './member/MemberContext'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { useStackedSections } from './lib/useStackedSections'
+import { hasImageHero } from './lib/heroPages'
+import { ContactButton } from './components/ContactButton'
 import { Home } from './pages/Home'
 import { Villas } from './pages/Villas'
 import { VillaDetail } from './pages/VillaDetail'
@@ -135,10 +137,11 @@ export default function App() {
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className={path === '/' ? 'is-home' : ''}>
+      <main id="main" tabIndex={-1} className={[path === '/' && 'is-home', hasImageHero(path) && 'has-hero'].filter(Boolean).join(' ')}>
         {node}
       </main>
       <Footer />
+      <ContactButton />
     </>
   )
 }

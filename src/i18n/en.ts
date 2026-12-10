@@ -256,6 +256,35 @@ export const en: Dict = {
     contactPending:
       'Phone, WhatsApp and email details will be added soon. For now, please use this form.',
   },
+  ui: {
+    planner: {
+      eyebrow: 'Plan your weeks',
+      title: 'What does your year look like?',
+      text: 'Choose your package and mark your holiday weeks on the calendar. See one year of membership at a glance.',
+      year: (y: number) => `${y} sample calendar`,
+      selected: (n: number, max: number) => `${n} of ${max} weeks selected`,
+      hint: 'Pick a week on the calendar.',
+      full: 'You have picked all weeks for this package.',
+      clear: 'Clear',
+      yourWeeks: 'Your weeks',
+      fiveYears: (w: number) => `${w} weeks in total over five years`,
+      cta: 'Ask about this plan',
+      note: 'Sample planning only. Arrival days, availability and seasons are set out in the membership agreement.',
+      week: (range: string) => `Week: ${range}`,
+    },
+    contact: {
+      label: 'Write to us',
+      whatsapp: 'Message us on WhatsApp',
+      prefill: 'Hello, I would like to learn more about BD Private Villa Club membership.',
+    },
+    villa: {
+      back: 'All villas',
+      photos: (n: number) => (n === 1 ? 'View photo' : `View ${n} photos`),
+      mapOpen: 'Open in maps',
+      mapCaption: 'The map shows Kalkan; the exact villa location is shared with members.',
+      mosaicLead: 'Five villas, one club. All in Kalkan, all reserved for members.',
+    },
+  },
   footer: {
     title: 'Everything about the club',
     colClub: 'The Club',

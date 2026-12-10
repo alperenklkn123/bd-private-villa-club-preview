@@ -3,6 +3,7 @@ import { useLang } from '../i18n/LangContext'
 import { useQuery } from '../router'
 import { packages, type PackageId } from '../data/packages'
 import { PageHero } from '../components/Blocks'
+import { villaCover } from '../data/media'
 import { IconCheck, IconInfo } from '../components/Icons'
 
 type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
@@ -51,12 +52,17 @@ export function Inquiry() {
     // Demo: intentionally no network request and no storage.
     setForm({ name: '', phone: '', email: '', pkg: '', message: '', consent: false })
     setDone(true)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    // Bring the confirmation into view (the page opens with a tall photo).
+    requestAnimationFrame(() => {
+      const layout = document.querySelector<HTMLElement>('.inquiry-layout')
+      const header = document.querySelector<HTMLElement>('.site-header .header-inner')
+      if (layout) window.scrollTo({ top: layout.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0) - 16, behavior: 'smooth' })
+    })
   }
 
   return (
     <>
-      <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={t.inquiry.intro} />
+      <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={t.inquiry.intro} media={villaCover('101')} short />
       <section className="section section-tight">
         <div className="container inquiry-layout">
           {done ? (

@@ -4,6 +4,8 @@ import { useLang } from '../i18n/LangContext'
 import { packages, paymentPlans, type PackageId, type PaymentPlanId } from '../data/packages'
 import { PackageCard, PageHero, SectionHead } from '../components/Blocks'
 import { IconCheck, IconInfo } from '../components/Icons'
+import { WeekPlanner } from '../components/WeekPlanner'
+import { villaCover } from '../data/media'
 
 export function Packages() {
   const { t } = useLang()
@@ -23,7 +25,7 @@ export function Packages() {
 
   return (
     <>
-      <PageHero eyebrow={t.packages.eyebrow} title={t.packages.title} text={t.packages.intro} />
+      <PageHero eyebrow={t.packages.eyebrow} title={t.packages.title} text={t.packages.intro} media={villaCover('103')} />
 
       <section className="section section-tight">
         <div className="container pkg-grid">
@@ -32,6 +34,8 @@ export function Packages() {
           ))}
         </div>
       </section>
+
+      <WeekPlanner />
 
       <section className="section section-cream">
         <div className="container narrow">

@@ -259,6 +259,35 @@ export const tr = {
     contactPending:
       'Telefon, WhatsApp ve e-posta bilgileri yakında eklenecek. Şimdilik bu formu kullanabilirsiniz.',
   },
+  ui: {
+    planner: {
+      eyebrow: 'Haftalarınızı planlayın',
+      title: 'Bir yılınız nasıl görünür?',
+      text: 'Paketinizi seçin, takvimden tatil haftalarınızı işaretleyin. Üyeliğinizin bir yılını tek bakışta görün.',
+      year: (y: number) => `${y} örnek takvim`,
+      selected: (n: number, max: number) => `${n} / ${max} hafta seçildi`,
+      hint: 'Takvimden bir hafta seçin.',
+      full: 'Bu paketin tüm haftalarını seçtiniz.',
+      clear: 'Temizle',
+      yourWeeks: 'Seçtiğiniz haftalar',
+      fiveYears: (w: number) => `Beş yılda toplam ${w} hafta`,
+      cta: 'Bu planla bilgi al',
+      note: 'Örnek planlamadır. Giriş günleri, uygunluk ve sezon koşulları üyelik sözleşmesiyle belirlenir.',
+      week: (range: string) => `Hafta: ${range}`,
+    },
+    contact: {
+      label: 'Bize yazın',
+      whatsapp: 'WhatsApp’tan yazın',
+      prefill: 'Merhaba, BD Private Villa Club üyeliği hakkında bilgi almak istiyorum.',
+    },
+    villa: {
+      back: 'Tüm villalar',
+      photos: (n: number) => (n === 1 ? 'Fotoğrafı büyüt' : `${n} fotoğrafı gör`),
+      mapOpen: 'Haritada aç',
+      mapCaption: 'Harita Kalkan’ı gösterir; villanın kesin konumu üyelere ayrıca bildirilir.',
+      mosaicLead: 'Beş villa, tek bir kulüp. Hepsi Kalkan’da, hepsi yalnızca üyelere ayrılmış.',
+    },
+  },
   footer: {
     title: 'Kulüp hakkında her şey',
     colClub: 'Kulüp',

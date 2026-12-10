@@ -3,12 +3,11 @@ import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
 import { getVilla, villas } from '../data/villas'
-import { readyCount, villaMedia } from '../data/media'
-import { MediaFrame } from '../components/MediaFrame'
+import { villaCover, villaMedia } from '../data/media'
 import { Lightbox } from '../components/Lightbox'
-import { Spec } from '../components/Blocks'
+import { PageHero, Spec } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
-import { IconBack, IconBath, IconBed, IconCamera, IconGuests, IconInfo, IconPin, IconPool, IconSea } from '../components/Icons'
+import { IconBack, IconBath, IconBed, IconCamera, IconGuests, IconPin, IconPool, IconSea } from '../components/Icons'
 import { NotFound } from './NotFound'
 
 export function VillaDetail({ id }: { id: string }) {
@@ -21,51 +20,28 @@ export function VillaDetail({ id }: { id: string }) {
 
   const name = t.common.villaName(villa.id)
   const media = (villaMedia[villa.id] ?? []).filter((item) => item.src)
-  const ready = readyCount(media)
+  const cover = villaCover(villa.id)
   const others = villas.filter((v) => v.id !== villa.id).slice(0, 3)
   const boolText = (b: boolean | null) => (b === null ? t.common.pending : b ? t.villas.yes : t.villas.no)
 
   return (
     <>
-      <section className="villa-hero">
-        <div className="container">
-          <Link to="/villalar" className="back-link">
-            <IconBack width={16} height={16} /> {t.villas.title}
+      <PageHero eyebrow={t.villas.eyebrow} title={name} media={cover}>
+        <div className="villa-hero-actions">
+          <Link to="/villalar" className="villa-hero-back">
+            <IconBack width={16} height={16} /> {t.ui.villa.back}
           </Link>
-        </div>
-        <div className="container gallery">
-          {media.slice(0, 5).map((m, i) => (
-            <button
-              key={m.driveId}
-              type="button"
-              className={`gallery-cell ${i === 0 ? 'gallery-main' : ''}`}
-              onClick={() => setLightbox(i)}
-              aria-label={`${t.villas.openGallery} — ${t.villas.photoN(i + 1, media.length)}`}
-            >
-              <MediaFrame item={m} label={i === 0 ? name : undefined} quiet={i !== 0} tone={i + Number(villa.id)} eager={i === 0} />
+          {media.length > 0 && (
+            <button type="button" className="btn btn-pill btn-sm btn-glass" onClick={() => setLightbox(0)}>
+              <IconCamera width={16} height={16} /> {t.ui.villa.photos(media.length)}
             </button>
-          ))}
-          <button type="button" className="btn btn-light btn-sm gallery-open" onClick={() => setLightbox(0)}>
-            <IconCamera width={16} height={16} /> {t.villas.openGallery} · {media.length}
-          </button>
+          )}
         </div>
-        {ready === 0 && (
-          <div className="container">
-            <p className="notice notice-quiet">
-              <IconInfo width={16} height={16} /> {t.media.galleryPending(media.length)}
-            </p>
-          </div>
-        )}
-      </section>
+      </PageHero>
 
       <section className="section section-tight">
         <div className="container detail-layout">
           <div className="detail-main">
-            <p className="eyebrow">
-              <IconPin width={14} height={14} /> {t.destinations.kalkan}
-            </p>
-            <h1 className="h-page">{name}</h1>
-
             <div className="spec-row">
               <Spec icon={<IconBed />} label={t.villas.bedrooms} value={villa.bedrooms} />
               <Spec icon={<IconBath />} label={t.villas.bathrooms} value={villa.bathrooms} />
@@ -91,11 +67,36 @@ export function VillaDetail({ id }: { id: string }) {
             <div className="detail-block">
               <h2 className="h-sub">{t.villas.location}</h2>
               <p>{t.villas.locationText}</p>
-              <div className="map-placeholder">
-                <IconPin width={28} height={28} />
-                <span>Kalkan · Kaş · Antalya</span>
-                <small>{t.villas.mapPending}</small>
-              </div>
+              <figure className="map-card">
+                <div className="map-frame">
+                  <iframe
+                    title={`${t.villas.location} — Kalkan`}
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=29.3655%2C36.2420%2C29.4655%2C36.2900&layer=mapnik&marker=36.2655%2C29.4140"
+                    loading="lazy"
+                    tabIndex={-1}
+                    referrerPolicy="no-referrer"
+                  />
+                  <span className="map-pin" aria-hidden="true">
+                    <IconPin width={22} height={22} />
+                  </span>
+                </div>
+                <figcaption>
+                  <span>
+                    {t.ui.villa.mapCaption}{' '}
+                    <span className="map-credit">
+                      © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+                    </span>
+                  </span>
+                  <a
+                    className="text-link"
+                    href="https://www.google.com/maps/search/?api=1&query=Kalkan%2C%20Ka%C5%9F%2C%20Antalya"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.ui.villa.mapOpen}
+                  </a>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
