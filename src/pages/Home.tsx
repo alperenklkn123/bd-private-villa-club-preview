@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { sharedMedia, villaCover } from '../data/media'
@@ -8,6 +8,7 @@ import { MediaFrame } from '../components/MediaFrame'
 import { PackageCard } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
 import { glideTo } from '../lib/glide'
+import { useHeroDepth } from '../lib/useHeroDepth'
 import { IconArrow, IconCalendarLine, IconChevronDown, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
 
 const PROMISE_ICONS = [IconCalendarLine, IconSunLine, IconKeyLine]
@@ -16,26 +17,7 @@ export function Home() {
   const { t } = useLang()
   const heroRef = useRef<HTMLElement>(null)
 
-  // Hero depth on scroll: copy drifts down and fades, video zooms in slightly.
-  useEffect(() => {
-    const hero = heroRef.current
-    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const progress = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight))
-      hero.style.setProperty('--hero-p', progress.toFixed(3))
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(frame)
-    }
-  }, [])
+  useHeroDepth(heroRef)
 
   return (
     <>

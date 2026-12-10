@@ -5,6 +5,7 @@ import './styles/club.css'
 import App from './App.tsx'
 import { LangProvider } from './i18n/LangContext'
 import { MemberProvider } from './member/MemberContext'
+import { liftIntro } from './lib/intro'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -15,3 +16,5 @@ createRoot(document.getElementById('root')!).render(
     </LangProvider>
   </StrictMode>,
 )
+
+requestAnimationFrame(liftIntro)

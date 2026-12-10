@@ -4,6 +4,7 @@ import { useLang } from '../i18n/LangContext'
 import { packages } from '../data/packages'
 import { PageHero, SectionHead } from '../components/Blocks'
 import { IconCalendar, IconInfo } from '../components/Icons'
+import { villaCover } from '../data/media'
 
 export function HowItWorks() {
   const { t } = useLang()
@@ -11,7 +12,7 @@ export function HowItWorks() {
 
   return (
     <>
-      <PageHero eyebrow={t.how.eyebrow} title={t.how.title} text={t.how.intro} />
+      <PageHero eyebrow={t.how.eyebrow} title={t.how.title} text={t.how.intro} media={villaCover('102')} />
 
       <section className="section section-tight">
         <div className="container">

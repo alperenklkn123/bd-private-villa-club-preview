@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { villaCover } from '../data/media'
+import { villaCover, type MediaItem } from '../data/media'
+import { useHeroDepth } from '../lib/useHeroDepth'
 import type { Villa } from '../data/villas'
 import type { MembershipPackage } from '../data/packages'
 import { MediaFrame } from './MediaFrame'
@@ -29,13 +30,46 @@ export function SectionHead({
   )
 }
 
-export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+export function PageHero({
+  eyebrow,
+  title,
+  text,
+  media,
+  short,
+  children,
+}: {
+  eyebrow: string
+  title: string
+  text?: string
+  /** Full-bleed photo behind the title; without it the quiet cream hero is used. */
+  media?: MediaItem
+  /** Lower photo hero, for pages where the content (e.g. a form) should show sooner. */
+  short?: boolean
+  children?: ReactNode
+}) {
+  const ref = useRef<HTMLElement>(null)
+  useHeroDepth(ref)
+  if (!media) {
+    return (
+      <section className="page-hero">
+        <div className="container" data-reveal>
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="h-page">{title}</h1>
+          {text && <p className="lead">{text}</p>}
+          {children}
+        </div>
+      </section>
+    )
+  }
   return (
-    <section className="page-hero">
-      <div className="container" data-reveal>
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="h-page">{title}</h1>
-        {text && <p className="lead">{text}</p>}
+    <section className={`page-hero page-hero-media ${short ? 'page-hero-short' : ''}`} ref={ref}>
+      <MediaFrame item={media} className="hero-media page-hero-photo" quiet eager />
+      <div className="page-hero-veil" />
+      <div className="container page-hero-copy">
+        <p className="label on-dark">{eyebrow}</p>
+        <h1 className="display page-hero-title">{title}</h1>
+        {text && <p className="page-hero-text">{text}</p>}
+        {children}
       </div>
     </section>
   )

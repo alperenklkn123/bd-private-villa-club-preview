@@ -6,6 +6,7 @@ import { Logo } from './Logo'
 import { AnnouncementBar } from './AnnouncementBar'
 import { IconClose, IconMenu } from './Icons'
 import { FlagGB, FlagTR } from './Flags'
+import { hasImageHero } from '../lib/heroPages'
 
 const FLAGS: { lang: Lang; name: string; Flag: typeof FlagTR }[] = [
   { lang: 'tr', name: 'Türkçe', Flag: FlagTR },
@@ -70,7 +71,7 @@ export function Header() {
   }
   const [scrolled, setScrolled] = useState(false)
 
-  const overHero = path === '/' && !scrolled && !open
+  const overHero = hasImageHero(path) && !scrolled && !open
   const showAnnounce = path === '/' && !scrolled && !open
 
   useEffect(() => {
