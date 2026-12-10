@@ -58,6 +58,13 @@ export const en: Dict = {
     heroText:
       'Five years of reserved holiday weeks in private villas, every year. Not a rental — a club membership of your own.',
     discover: 'Discover',
+    heroLine: 'Your Villa. Your Holiday. Your Club.',
+    storyTitle: { before: 'Holidays, as a ', accent: 'privilege', after: '.' },
+    storyText:
+      'Holiday weeks reserved for you every year, for five years. Not a hotel or a daily rental — a club membership of your own, in private villas in Kalkan.',
+    storyCta: 'About membership',
+    promiseEyebrow: 'The club promise',
+    promiseTitle: 'Every year, a holiday prepared with the same care.',
     introEyebrow: 'The Club',
     introTitle: 'Holidays as a membership privilege',
     pillars: [

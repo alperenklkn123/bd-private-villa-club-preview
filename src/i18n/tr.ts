@@ -56,6 +56,13 @@ export const tr = {
     heroText:
       'Beş yıl boyunca, her yıl özel villalarda ayrılmış tatil haftalarınız. Günlük kiralama değil — size ait bir kulüp üyeliği.',
     discover: 'Keşfet',
+    heroLine: 'Villanız. Tatiliniz. Kulübünüz.',
+    storyTitle: { before: 'Tatil, bir ', accent: 'ayrıcalık', after: ' olarak.' },
+    storyText:
+      'Beş yıl boyunca, her yıl sizin için ayrılmış tatil haftaları. Otel ya da günlük kiralama değil; Kalkan’daki özel villalarda, size ait bir kulüp üyeliği.',
+    storyCta: 'Üyelik hakkında',
+    promiseEyebrow: 'Kulübün vaadi',
+    promiseTitle: 'Her yıl, aynı özenle hazırlanan tatiliniz.',
     introEyebrow: 'Kulüp',
     introTitle: 'Tatil, bir üyelik ayrıcalığı olarak',
     pillars: [

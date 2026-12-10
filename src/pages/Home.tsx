@@ -1,55 +1,64 @@
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { sharedMedia } from '../data/media'
+import { sharedMedia, villaCover } from '../data/media'
 import { villas, destinations } from '../data/villas'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
 import { PackageCard, SectionHead, VillaCard } from '../components/Blocks'
-import { IconArrow, IconPin } from '../components/Icons'
+import { IconArrow, IconCalendarLine, IconChevronDown, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
+
+const PROMISE_ICONS = [IconCalendarLine, IconSunLine, IconKeyLine]
 
 export function Home() {
   const { t } = useLang()
-  const [l1, l2] = t.home.heroTitle.split('\n')
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-club">
         <MediaFrame item={sharedMedia.heroVideo} className="hero-media hero-media-video" quiet eager />
-        <div className="hero-shade" />
-        <div className="container hero-content">
-          <p className="eyebrow on-dark">{t.home.heroEyebrow}</p>
-          <h1 className="h-hero">
-            <span>{l1}</span>
-            <span className="gold-text">{l2}</span>
-          </h1>
-          <p className="hero-text">{t.home.heroText}</p>
-          <div className="hero-actions">
-            <Link to="/paketler" className="btn btn-gold">{t.common.viewPackages}</Link>
-            <Link to="/bilgi-talebi" className="btn btn-outline-light">{t.common.requestInfo}</Link>
-          </div>
+        <div className="hero-veil" />
+        <div className="hero-center">
+          <h1 className="display hero-title">{t.home.heroLine}</h1>
+          <Link to="/paketler" className="btn btn-pill btn-white">{t.common.viewPackages}</Link>
         </div>
-        <div className="hero-signature" aria-hidden="true">
-          <span>BD</span>
-          <i />
-          <small>PRIVATE VILLA CLUB</small>
-        </div>
-        <a className="hero-scroll" href="#club">
-          <span>{t.home.discover}</span>
-          <i aria-hidden="true" />
+        <a className="hero-down" href="#hikaye" aria-label={t.home.discover}>
+          <IconChevronDown width={18} height={18} />
         </a>
       </section>
 
-      <section className="section" id="club">
+      <section className="story" id="hikaye">
+        <div className="container story-inner">
+          <div className="story-copy" data-reveal>
+            <h2 className="display story-title">
+              {t.home.storyTitle.before}<em>{t.home.storyTitle.accent}</em>{t.home.storyTitle.after}
+            </h2>
+            <p className="story-text">{t.home.storyText}</p>
+            <Link to="/nasil-calisir" className="btn btn-pill btn-ink">{t.home.storyCta}</Link>
+          </div>
+          <div className="story-collage" data-reveal>
+            <MediaFrame item={villaCover('103')} label={t.common.villaName('103')} className="collage-main" />
+            <MediaFrame item={villaCover('101')} label={t.common.villaName('101')} className="collage-small" />
+          </div>
+        </div>
+      </section>
+
+      <section className="promise">
         <div className="container">
-          <SectionHead eyebrow={t.home.introEyebrow} title={t.home.introTitle} align="center" />
-          <div className="pillars" data-reveal>
-            {t.home.pillars.map((p, i) => (
-              <div key={p.title} className="pillar">
-                <span className="pillar-num">0{i + 1}</span>
-                <h3 className="h-card">{p.title}</h3>
-                <p>{p.text}</p>
-              </div>
-            ))}
+          <div className="promise-head" data-reveal>
+            <p className="label">{t.home.promiseEyebrow}</p>
+            <h2 className="display promise-title">{t.home.promiseTitle}</h2>
+          </div>
+          <div className="promise-grid" data-reveal>
+            {t.home.pillars.map((p, i) => {
+              const Icon = PROMISE_ICONS[i % PROMISE_ICONS.length]
+              return (
+                <div key={p.title} className="promise-item">
+                  <Icon width={34} height={34} className="promise-icon" />
+                  <h3 className="promise-item-title">{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
