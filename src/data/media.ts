@@ -57,10 +57,11 @@ const vid = (fileName: string, driveId: string, src: string | null = null, poste
 export const sharedMedia = {
   // Açılış: müşterinin seçtiği drone videosu (djı bd 1.mp4). Kaynak dikey
   // (yan) çekilmişti; 90° çevrilip kaynağın tam çözünürlüğünde (1920×1080,
-  // 50 fps) yatay hazırlandı. Telefonda dikey kırpıldığı için orada da aynı
-  // sürüm kullanılır; daha küçük sürüm bulanık görünüyordu.
+  // 30 fps, ~3,6 Mbit/s) yatay hazırlandı. Daha yüksek veri hızında GitHub
+  // Pages'te video takılmadan oynayacak kadar hızlı inmiyordu. Telefonda da
+  // aynı sürüm kullanılır; 720p sürüm dikey kırpımda bulanık görünüyordu.
   heroVideo: {
-    ...vid('djı bd 1.mp4', '1YySbl4cH0MDCGA0RN0lL2k6WgyinCc-Y', asset('/media/giris-drone-1080.mp4'), asset('/media/giris-drone-poster.jpg')),
+    ...vid('djı bd 1.mp4', '1YySbl4cH0MDCGA0RN0lL2k6WgyinCc-Y', asset('/media/giris-drone.mp4'), asset('/media/giris-drone-poster.jpg')),
     alt: {
       tr: 'Kalkan’daki villaların akşam drone görüntüsü',
       en: 'Evening drone view of the villas in Kalkan',
