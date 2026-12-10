@@ -87,11 +87,13 @@ export function VillaCard({ villa, index = 0, variant }: { villa: Villa; index?:
       <div className="villa-card-body">
         <p className="eyebrow eyebrow-sm">{t.destinations.kalkan}</p>
         <h3 className="h-card">{name}</h3>
-        <ul className="villa-card-specs">
-          <li><IconBed width={16} height={16} /> {villa.bedrooms ?? '—'}</li>
-          <li><IconBath width={16} height={16} /> {villa.bathrooms ?? '—'}</li>
-          <li><IconGuests width={16} height={16} /> {villa.capacity ?? '—'}</li>
-        </ul>
+        {(villa.bedrooms != null || villa.bathrooms != null || villa.capacity != null) && (
+          <ul className="villa-card-specs">
+            {villa.bedrooms != null && <li><IconBed width={16} height={16} /> {villa.bedrooms}</li>}
+            {villa.bathrooms != null && <li><IconBath width={16} height={16} /> {villa.bathrooms}</li>}
+            {villa.capacity != null && <li><IconGuests width={16} height={16} /> {villa.capacity}</li>}
+          </ul>
+        )}
         <span className="villa-card-more">
           {t.common.learnMore} <IconArrow width={16} height={16} />
         </span>

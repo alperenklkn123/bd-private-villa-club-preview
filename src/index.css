@@ -3643,21 +3643,6 @@ main.is-home {
   will-change: auto;
 }
 
-.motion-ready .villa-rail [data-reveal]:nth-child(2),
-.motion-ready .pkg-grid [data-reveal]:nth-child(2) {
-  transition-delay: 90ms;
-}
-
-.motion-ready .villa-rail [data-reveal]:nth-child(3),
-.motion-ready .pkg-grid [data-reveal]:nth-child(3) {
-  transition-delay: 180ms;
-}
-
-.motion-ready .villa-rail [data-reveal]:nth-child(4),
-.motion-ready .villa-rail [data-reveal]:nth-child(5) {
-  transition-delay: 260ms;
-}
-
 @keyframes hero-image-drift {
   from { transform: scale(1.11); }
   to { transform: scale(1.04); }

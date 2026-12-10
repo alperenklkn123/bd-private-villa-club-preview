@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { sharedMedia, villaCover } from '../data/media'
@@ -6,23 +7,58 @@ import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
 import { PackageCard } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
+import { glideTo } from '../lib/glide'
 import { IconArrow, IconCalendarLine, IconChevronDown, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
 
 const PROMISE_ICONS = [IconCalendarLine, IconSunLine, IconKeyLine]
 
 export function Home() {
   const { t } = useLang()
+  const heroRef = useRef<HTMLElement>(null)
+
+  // Hero depth on scroll: copy drifts down and fades, video zooms in slightly.
+  useEffect(() => {
+    const hero = heroRef.current
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const progress = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight))
+      hero.style.setProperty('--hero-p', progress.toFixed(3))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
     <>
-      <section className="hero hero-club">
+      <section className="hero hero-club" ref={heroRef}>
         <MediaFrame item={sharedMedia.heroVideo} className="hero-media hero-media-video" quiet eager />
         <div className="hero-veil" />
         <div className="hero-center">
           <h1 className="display hero-title">{t.home.heroLine}</h1>
           <Link to="/paketler" className="btn btn-pill btn-white">{t.common.viewPackages}</Link>
         </div>
-        <a className="hero-down" href="#hikaye" aria-label={t.home.discover}>
+        <a
+          className="hero-down"
+          href="#hikaye"
+          aria-label={t.home.discover}
+          onClick={(e) => {
+            e.preventDefault()
+            const target = document.getElementById('hikaye')
+            if (!target) return
+            const header = document.querySelector<HTMLElement>('.site-header .header-inner')
+            const top = target.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0)
+            glideTo(top)
+          }}
+        >
           <IconChevronDown width={18} height={18} />
         </a>
       </section>
@@ -36,7 +72,7 @@ export function Home() {
             <p className="story-text">{t.home.storyText}</p>
             <Link to="/nasil-calisir" className="btn btn-pill btn-ink">{t.home.storyCta}</Link>
           </div>
-          <div className="story-collage" data-reveal>
+          <div className="story-collage" data-reveal="image">
             <MediaFrame item={villaCover('103')} label={t.common.villaName('103')} className="collage-main" />
             <MediaFrame item={villaCover('101')} label={t.common.villaName('101')} className="collage-small" />
           </div>
@@ -49,11 +85,11 @@ export function Home() {
             <p className="label">{t.home.promiseEyebrow}</p>
             <h2 className="display promise-title">{t.home.promiseTitle}</h2>
           </div>
-          <div className="promise-grid" data-reveal>
+          <div className="promise-grid">
             {t.home.pillars.map((p, i) => {
               const Icon = PROMISE_ICONS[i % PROMISE_ICONS.length]
               return (
-                <div key={p.title} className="promise-item">
+                <div key={p.title} className="promise-item" data-reveal>
                   <Icon width={34} height={34} className="promise-icon" />
                   <h3 className="promise-item-title">{p.title}</h3>
                   <p>{p.text}</p>
@@ -85,7 +121,7 @@ export function Home() {
               {t.home.compareAll} <IconArrow width={16} height={16} />
             </Link>
           </div>
-          <div className="pkg-grid" data-reveal>
+          <div className="pkg-grid">
             {packages.map((p) => (
               <PackageCard key={p.id} pkg={p} />
             ))}
@@ -102,9 +138,9 @@ export function Home() {
               {t.home.howMore} <IconArrow width={16} height={16} />
             </Link>
           </div>
-          <ol className="home-steps-list" data-reveal>
+          <ol className="home-steps-list">
             {t.how.steps.map((s, i) => (
-              <li key={s.title} className="home-step">
+              <li key={s.title} className="home-step" data-reveal>
                 <span className="home-step-num">0{i + 1}</span>
                 <h3 className="home-step-title">{s.title}</h3>
                 <p>{s.text}</p>
@@ -133,7 +169,7 @@ export function Home() {
             </ul>
             <p className="fine-print">{t.home.visionNote}</p>
           </div>
-          <div className="story-collage" data-reveal>
+          <div className="story-collage" data-reveal="image">
             <MediaFrame item={villaCover('105')} label={t.common.villaName('105')} className="collage-main" />
           </div>
         </div>

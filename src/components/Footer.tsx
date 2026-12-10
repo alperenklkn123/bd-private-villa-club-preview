@@ -1,4 +1,4 @@
-import { Link } from '../router'
+import { Link, usePath } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { Logo } from './Logo'
 import { LangSwitch } from './Header'
@@ -7,14 +7,16 @@ const YEAR = new Date().getFullYear()
 
 export function Footer() {
   const { t } = useLang()
+  // The inquiry page already is the form; don't point back to it.
+  const onInquiry = usePath() === '/bilgi-talebi'
   return (
     <footer className="site-footer club-footer">
       <div className="container">
-        <div className="club-footer-top">
+        <div className="club-footer-top" data-reveal>
           <h2 className="display club-footer-title">{t.footer.title}</h2>
-          <Link to="/bilgi-talebi" className="btn btn-pill btn-ink">{t.common.requestInfo}</Link>
+          {!onInquiry && <Link to="/bilgi-talebi" className="btn btn-pill btn-ink">{t.common.requestInfo}</Link>}
         </div>
-        <div className="club-footer-grid">
+        <div className="club-footer-grid" data-reveal>
           <nav aria-label={t.footer.colClub}>
             <h3 className="club-footer-h">{t.footer.colClub}</h3>
             <Link to="/villalar">{t.nav.villas}</Link>

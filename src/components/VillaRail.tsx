@@ -42,7 +42,7 @@ export function VillaRail({ villas }: { villas: Villa[] }) {
     <div className="club-rail-wrap">
       <div className="club-rail" ref={track} role="list">
         {villas.map((v, i) => (
-          <div role="listitem" key={v.id} className="club-rail-item">
+          <div role="listitem" key={v.id} className="club-rail-item" data-reveal>
             <VillaCard villa={v} index={i} variant="overlay" />
           </div>
         ))}
