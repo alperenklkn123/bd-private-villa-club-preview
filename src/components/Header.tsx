@@ -7,6 +7,9 @@ import { AnnouncementBar } from './AnnouncementBar'
 import { IconClose, IconMenu } from './Icons'
 import { FlagGB, FlagTR } from './Flags'
 import { hasImageHero } from '../lib/heroPages'
+import { toneUnder, type Tone } from '../lib/headerTone'
+
+const PHONE = '(max-width: 899px)'
 
 const FLAGS: { lang: Lang; name: string; Flag: typeof FlagTR }[] = [
   { lang: 'tr', name: 'Türkçe', Flag: FlagTR },
@@ -70,16 +73,42 @@ export function Header() {
     setOpenAt(next ? path : null)
   }
   const [scrolled, setScrolled] = useState(false)
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches)
+  const [tone, setTone] = useState<Tone>('light')
 
   const overHero = hasImageHero(path) && !scrolled && !open
   const showAnnounce = path === '/' && !scrolled && !open
+  // Phones: once scrolled, the header is see-through and takes its colours from what is under it.
+  const glass = phone && !overHero && !open
+  const look = overHero || (glass && tone === 'dark') ? 'is-transparent' : 'is-solid'
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const mq = window.matchMedia(PHONE)
+    const onChange = () => setPhone(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
   }, [])
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      setScrolled(window.scrollY > 40)
+      const header = document.querySelector<HTMLElement>('.site-header')
+      setTone(toneUnder((header?.offsetHeight ?? 72) / 2))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [path])
 
   // Lock page scroll while the menu is open.
   useEffect(() => {
@@ -100,7 +129,7 @@ export function Header() {
   const memberTo = signedIn ? '/uye/panel' : '/uye'
 
   return (
-    <header className={`site-header ${overHero ? 'is-transparent' : 'is-solid'} ${showAnnounce ? 'has-announce' : ''} ${open ? 'menu-open' : ''}`}>
+    <header className={`site-header ${look} ${glass ? 'is-glass' : ''} ${showAnnounce ? 'has-announce' : ''} ${open ? 'menu-open' : ''}`}>
       {showAnnounce && <AnnouncementBar />}
       <div className="header-inner">
         <Logo />
