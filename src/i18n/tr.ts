@@ -83,6 +83,8 @@ export const tr = {
     villasTitle: "Kalkan'da beş özel villa",
     villasText: 'Kulübün ilk koleksiyonu Kalkan’daki 101–105 numaralı villalardan oluşur.',
     allVillas: 'Tüm villalar',
+    prev: 'Önceki villalar',
+    next: 'Sonraki villalar',
     packagesEyebrow: 'Üyelik',
     packagesTitle: 'Size uygun üyelik',
     compareAll: 'Karşılaştırmayı gör',

@@ -85,6 +85,8 @@ export const en: Dict = {
     villasTitle: 'Five private villas in Kalkan',
     villasText: 'The club’s first collection: villas 101–105 in Kalkan.',
     allVillas: 'All villas',
+    prev: 'Previous villas',
+    next: 'Next villas',
     packagesEyebrow: 'Membership',
     packagesTitle: 'Choose your membership',
     compareAll: 'Compare memberships',

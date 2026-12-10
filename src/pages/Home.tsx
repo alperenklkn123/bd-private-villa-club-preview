@@ -4,7 +4,8 @@ import { sharedMedia, villaCover } from '../data/media'
 import { villas, destinations } from '../data/villas'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
-import { PackageCard, SectionHead, VillaCard } from '../components/Blocks'
+import { PackageCard, SectionHead } from '../components/Blocks'
+import { VillaRail } from '../components/VillaRail'
 import { IconArrow, IconCalendarLine, IconChevronDown, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
 
 const PROMISE_ICONS = [IconCalendarLine, IconSunLine, IconKeyLine]
@@ -63,22 +64,16 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section section-cream">
-        <div className="container">
-          <div className="section-head-row">
-            <SectionHead eyebrow={t.home.villasEyebrow} title={t.home.villasTitle} text={t.home.villasText} />
-            <Link to="/villalar" className="text-link">
-              {t.home.allVillas} <IconArrow width={16} height={16} />
-            </Link>
-          </div>
+      <section className="villas-home">
+        <div className="container villas-home-head" data-reveal>
+          <p className="label">{t.home.villasEyebrow}</p>
+          <h2 className="display villas-home-title">{t.home.villasTitle}</h2>
+          <p className="villas-home-text">{t.home.villasText}</p>
+          <Link to="/villalar" className="text-link">
+            {t.home.allVillas} <IconArrow width={16} height={16} />
+          </Link>
         </div>
-        <div className="villa-rail" role="list" data-reveal>
-          {villas.map((v, i) => (
-            <div role="listitem" key={v.id} className="villa-rail-item">
-              <VillaCard villa={v} index={i} />
-            </div>
-          ))}
-        </div>
+        <VillaRail villas={villas} />
       </section>
 
       <section className="section">

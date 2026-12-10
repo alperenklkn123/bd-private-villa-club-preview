@@ -463,3 +463,176 @@
     gap: 64px;
   }
 }
+
+/* ---------- Home: villas rail ---------- */
+.villas-home {
+  background: var(--white);
+  padding: 72px 0 96px;
+  border-top: 1px solid var(--line);
+}
+
+.villas-home-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.villas-home-title {
+  font-size: clamp(34px, 4.4vw, 58px);
+  margin: 0 0 12px;
+  color: var(--anthracite);
+}
+
+.villas-home-text {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 52ch;
+  margin: 0 auto 18px;
+}
+
+.club-rail-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.club-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--gutter);
+  padding: 0 var(--gutter) 4px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.club-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.club-rail-item {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .club-rail-item {
+    flex-basis: 46%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .club-rail-item {
+    flex-basis: calc((100% - 40px) / 3.15);
+  }
+}
+
+.club-rail-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.rail-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--anthracite);
+  background: transparent;
+  color: var(--anthracite);
+  display: grid;
+  place-items: center;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), opacity 0.25s;
+}
+
+.rail-btn:hover:not(:disabled) {
+  background: var(--anthracite);
+  color: var(--white);
+}
+
+.rail-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* Tall overlay card */
+.villa-card-overlay {
+  position: relative;
+  display: block;
+  border-radius: 2px;
+  overflow: hidden;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.villa-card-overlay:hover,
+.villa-card-overlay:focus-visible {
+  transform: none;
+  box-shadow: none;
+}
+
+.villa-card-overlay .villa-card-media {
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+
+.villa-card-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 16, 17, 0.72) 0%, rgba(15, 16, 17, 0.1) 46%, rgba(15, 16, 17, 0) 70%);
+  pointer-events: none;
+}
+
+.villa-card-overlay-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 22px 22px 18px;
+}
+
+.villa-card-name {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.05;
+  margin: 0 0 4px;
+}
+
+.villa-card-place {
+  font-size: 13px;
+  margin: 0 0 16px;
+  opacity: 0.86;
+}
+
+.villa-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+  padding-top: 12px;
+}
+
+.villa-card-overlay .villa-card-specs {
+  color: inherit;
+  margin: 0;
+}
+
+.villa-card-overlay .villa-card-more {
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.villa-card-overlay:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .villas-home {
+    padding: 112px 0 128px;
+  }
+}
