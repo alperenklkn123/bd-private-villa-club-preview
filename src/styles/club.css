@@ -2166,6 +2166,11 @@ main > .home-packages {
   background-color: var(--white);
 }
 
+/* …except the Premium package card, which is the dark one */
+.pkg-card.pkg-premium {
+  background-color: var(--smoke);
+}
+
 /* Forms and lists that sat straight on white get a proper card */
 .form-card,
 .faq,
