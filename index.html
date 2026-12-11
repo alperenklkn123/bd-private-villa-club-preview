@@ -45,20 +45,31 @@
 
     <link rel="preload" as="image" href="/brand/logo.png" />
 
-    <!-- Opening curtain: shown once per visit while the app loads, then lifted by src/lib/intro.ts -->
+    <!--
+      Opening curtain, shown once per visit while the app loads and lifted by
+      src/lib/intro.ts: a warm glow, the gold logo drawn in from the top, a
+      light passing across the gold, a hairline filling like a slow breath,
+      then the logo rises away and the curtain lifts.
+    -->
     <style>
       #intro {
         position: fixed;
         inset: 0;
         z-index: 1000;
         display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: 22px;
-        background: #1c1d1f;
-        color: #fff;
-        transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+        place-items: center;
+        background: #151617;
+        color: #d9c49a;
         clip-path: inset(0 0 0 0);
+        transition: clip-path 1.05s 0.28s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      #intro::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 45% at 50% 46%, rgba(184, 151, 90, 0.16), rgba(184, 151, 90, 0) 70%);
+        opacity: 0;
+        animation: intro-fade 1.6s 0.05s ease-out forwards;
       }
       #intro.intro-out {
         clip-path: inset(0 0 100% 0);
@@ -66,35 +77,114 @@
       .intro-skip #intro {
         display: none;
       }
-      .intro-logo {
-        width: clamp(190px, 46vw, 270px);
-        height: auto;
-        opacity: 0;
-        filter: blur(6px);
-        transform: translateY(14px) scale(0.97);
-        animation: intro-in 1.2s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      .intro-stage {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 30px;
+        transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
       }
-      @keyframes intro-in {
+      .intro-out .intro-stage {
+        opacity: 0;
+        transform: translateY(-36px);
+      }
+      .intro-mark {
+        position: relative;
+        width: clamp(200px, 50vw, 280px);
+        aspect-ratio: 324 / 321;
+      }
+      .intro-mark img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .intro-logo {
+        opacity: 0;
+        filter: blur(8px);
+        transform: scale(0.965);
+        clip-path: inset(0 0 100% 0);
+        animation: intro-draw 1.35s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .intro-shine {
+        filter: brightness(1.9) saturate(0.7);
+        -webkit-mask-image: linear-gradient(105deg, transparent 38%, #000 50%, transparent 62%);
+        mask-image: linear-gradient(105deg, transparent 38%, #000 50%, transparent 62%);
+        -webkit-mask-size: 320% 100%;
+        mask-size: 320% 100%;
+        -webkit-mask-position: 120% 0;
+        mask-position: 120% 0;
+        opacity: 0;
+        animation: intro-shine 1.15s 1.25s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+      }
+      .intro-line {
+        width: 96px;
+        height: 1px;
+        background: rgba(217, 196, 154, 0.22);
+        overflow: hidden;
+      }
+      .intro-line::after {
+        content: '';
+        display: block;
+        height: 100%;
+        background: #d9c49a;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: intro-line 2.2s 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+      }
+      @keyframes intro-fade {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes intro-draw {
         to {
           opacity: 1;
           filter: none;
           transform: none;
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      @keyframes intro-shine {
+        0% {
+          opacity: 1;
+          -webkit-mask-position: 120% 0;
+          mask-position: 120% 0;
+        }
+        100% {
+          opacity: 1;
+          -webkit-mask-position: -20% 0;
+          mask-position: -20% 0;
+        }
+      }
+      @keyframes intro-line {
+        to {
+          transform: scaleX(1);
         }
       }
       @media (prefers-reduced-motion: reduce) {
         #intro {
-          transition: opacity 0.4s ease;
           clip-path: none;
+          transition: opacity 0.4s ease;
         }
         #intro.intro-out {
           opacity: 0;
           clip-path: none;
         }
+        #intro::before,
         .intro-logo {
           animation: none;
           opacity: 1;
           filter: none;
           transform: none;
+          clip-path: none;
+        }
+        .intro-shine,
+        .intro-line {
+          display: none;
+        }
+        .intro-stage {
+          transition: none;
         }
       }
     </style>
@@ -109,7 +199,13 @@
   </head>
   <body>
     <div id="intro" aria-hidden="true">
-      <img class="intro-logo" src="/brand/logo.png" alt="" width="324" height="321" />
+      <div class="intro-stage">
+        <div class="intro-mark">
+          <img class="intro-logo" src="/brand/logo.png" alt="" width="324" height="321" />
+          <img class="intro-shine" src="/brand/logo.png" alt="" width="324" height="321" />
+        </div>
+        <span class="intro-line"></span>
+      </div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

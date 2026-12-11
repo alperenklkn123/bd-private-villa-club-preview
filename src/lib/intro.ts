@@ -11,11 +11,14 @@ export function liftIntro() {
     return
   }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const minVisible = reduced ? 500 : 1750
+  const minVisible = reduced ? 500 : 2650
   const wait = Math.max(0, minVisible - performance.now())
   window.setTimeout(() => {
     intro.classList.add('intro-out')
-    intro.addEventListener('transitionend', remove, { once: true })
-    window.setTimeout(remove, 1200) // in case transitionend never fires
+    // Children fade first; only the curtain's own lift ends the intro.
+    intro.addEventListener('transitionend', (e) => {
+      if (e.target === intro) remove()
+    })
+    window.setTimeout(remove, reduced ? 600 : 1700) // in case transitionend never fires
   }, wait)
 }
