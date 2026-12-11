@@ -59,6 +59,11 @@ export const tr = {
     storyTitle: { before: 'Tatil, bir ', accent: 'ayrıcalık', after: ' olarak.' },
     storyText:
       'Beş yıl boyunca, her yıl sizin için ayrılmış tatil haftaları. Otel ya da günlük kiralama değil; Kalkan’daki özel villalarda, size ait bir kulüp üyeliği.',
+    storyFacts: [
+      { value: '5 yıl', label: 'üyelik' },
+      { value: '5 villa', label: 'Kalkan’da' },
+      { value: '1–3 hafta', label: 'her yıl' },
+    ],
     storyCta: 'Üyelik hakkında',
     promiseEyebrow: 'Kulübün vaadi',
     promiseTitle: 'Her yıl, aynı özenle hazırlanan tatiliniz.',
