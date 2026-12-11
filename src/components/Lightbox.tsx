@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function Lightbox({ items, start, label, onClose }: Props) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [i, setI] = useState(start)
   const touchX = useRef<number | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -59,9 +59,7 @@ export function Lightbox({ items, start, label, onClose }: Props) {
           <IconChevronR width={28} height={28} />
         </button>
       </div>
-      <p className="lightbox-file">
-        {t.media.source}: {items[i].fileName}
-      </p>
+      {items[i].alt && <p className="lightbox-file">{items[i].alt[lang]}</p>}
     </div>
   )
 }

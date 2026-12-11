@@ -6,9 +6,14 @@ import { getVilla, villas } from '../data/villas'
 import { villaCover, villaMedia } from '../data/media'
 import { Lightbox } from '../components/Lightbox'
 import { PageHero, Spec } from '../components/Blocks'
+import { MediaFrame } from '../components/MediaFrame'
 import { VillaRail } from '../components/VillaRail'
 import { IconBack, IconBath, IconBed, IconCamera, IconGuests, IconPin, IconPool, IconSea } from '../components/Icons'
 import { NotFound } from './NotFound'
+
+/** Photos shown on the page; the rest open in the lightbox. */
+const GALLERY_PREVIEW = 7
+const GALLERY_PREVIEW_WIDE = 5
 
 export function VillaDetail({ id }: { id: string }) {
   const { t } = useLang()
@@ -38,6 +43,39 @@ export function VillaDetail({ id }: { id: string }) {
           )}
         </div>
       </PageHero>
+
+      {media.length > 1 && (
+        <section className="section section-tight villa-gallery-section">
+          <div className="container">
+            <div className="villa-gallery-head">
+              <h2 className="h-section">{t.villas.gallery}</h2>
+              <button type="button" className="text-link" onClick={() => setLightbox(0)}>
+                {t.ui.villa.photos(media.length)} <IconCamera width={16} height={16} />
+              </button>
+            </div>
+            <div className="villa-gallery">
+              {media.slice(0, GALLERY_PREVIEW).map((item, i) => (
+                <button
+                  key={item.driveId}
+                  type="button"
+                  className="villa-gallery-cell"
+                  onClick={() => setLightbox(i)}
+                  aria-label={`${name} — ${t.villas.photoN(i + 1, media.length)}`}
+                >
+                  <MediaFrame item={item} label={name} quiet small />
+                  {/* Phones show 7 tiles, wider screens 5: each marks how many more there are */}
+                  {i === GALLERY_PREVIEW - 1 && media.length > GALLERY_PREVIEW && (
+                    <span className="villa-gallery-more more-phone">+{media.length - GALLERY_PREVIEW}</span>
+                  )}
+                  {i === GALLERY_PREVIEW_WIDE - 1 && media.length > GALLERY_PREVIEW_WIDE && (
+                    <span className="villa-gallery-more more-wide">+{media.length - GALLERY_PREVIEW_WIDE}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section section-tight">
         <div className="container detail-layout">
