@@ -9,7 +9,7 @@ import { PackageCard } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
 import { glideTo } from '../lib/glide'
 import { useHeroDepth } from '../lib/useHeroDepth'
-import { IconArrow, IconCalendarLine, IconChevronDown, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
+import { IconArrow, IconCalendarLine, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
 
 const PROMISE_ICONS = [IconCalendarLine, IconSunLine, IconKeyLine]
 
@@ -21,13 +21,23 @@ export function Home() {
 
   return (
     <>
-      <section className="hero hero-club" ref={heroRef}>
+      <section className="hero hero-club hero-premium" ref={heroRef}>
         <MediaFrame item={sharedMedia.heroVideo} className="hero-media hero-media-video" quiet eager />
         <div className="hero-veil" />
         <div className="hero-center">
-          <h1 className="display hero-title">{t.home.heroLine}</h1>
-          <Link to="/paketler" className="btn btn-pill btn-white">{t.common.viewPackages}</Link>
+          <p className="hero-eyebrow">{t.home.heroEyebrow}</p>
+          <h1 className="display hero-title">
+            {t.home.heroLead.before}
+            <em>{t.home.heroLead.accent}</em>
+          </h1>
+          <p className="hero-sub">{t.home.heroSub}</p>
+          <div className="hero-actions">
+            <Link to="/paketler" className="btn btn-pill btn-white">{t.common.viewPackages}</Link>
+            <Link to="/villalar" className="btn btn-pill btn-outline-light">{t.home.heroVillas}</Link>
+          </div>
         </div>
+        <p className="hero-corner hero-corner-left" aria-hidden="true">{t.home.heroCoords}</p>
+        <p className="hero-corner hero-corner-right" aria-hidden="true">{t.home.heroRange}</p>
         <a
           className="hero-down"
           href="#hikaye"
@@ -41,7 +51,8 @@ export function Home() {
             glideTo(top)
           }}
         >
-          <IconChevronDown width={18} height={18} />
+          <span className="hero-down-label">{t.home.discover}</span>
+          <span className="hero-down-line" aria-hidden="true" />
         </a>
       </section>
 
