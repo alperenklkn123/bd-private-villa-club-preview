@@ -2159,9 +2159,9 @@ body.no-scroll .contact-fab {
    ====================================================================== */
 :root {
   --page-bg: none;
-  --veil-light: rgba(251, 249, 245, 0.6);
-  --veil-cream: rgba(246, 240, 230, 0.7);
-  --veil-dark: rgba(18, 19, 21, 0.66);
+  --veil-light: rgba(251, 249, 245, 0.76);
+  --veil-cream: rgba(246, 240, 230, 0.82);
+  --veil-dark: rgba(18, 19, 21, 0.78);
   --veil: var(--veil-light);
 }
 
@@ -2388,5 +2388,32 @@ main > .home-packages {
 
   .villa-gallery-more.more-wide {
     display: grid;
+  }
+}
+
+/* ======================================================================
+   Villa cards: landscape on phones and tablets so the whole villa shows
+   (covers are wide exterior shots); the tall 5-column desktop rail keeps
+   its shape and frames the villa through each cover's focus point.
+   ====================================================================== */
+.media img[data-focus] {
+  object-position: var(--focus-x) 50%;
+}
+
+@media (max-width: 1023px) {
+  .villa-card-overlay .villa-card-media,
+  .villa-card .ratio-4x5 {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* The villa sits in the upper part of each photo; keep it clear of the text */
+  .villa-card-overlay .villa-card-media img[data-focus] {
+    object-position: var(--focus-x) 30%;
+  }
+}
+
+@media (max-width: 699px) {
+  .villa-mosaic .villa-card-overlay .villa-card-media {
+    aspect-ratio: 1 / 1;
   }
 }
