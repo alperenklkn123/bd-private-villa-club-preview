@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { sharedMedia, villaCover } from '../data/media'
+import { sharedMedia, storyImage, villaCover } from '../data/media'
 import { villas, destinations } from '../data/villas'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
@@ -54,10 +54,17 @@ export function Home() {
             <p className="story-text">{t.home.storyText}</p>
             <Link to="/nasil-calisir" className="btn btn-pill btn-ink">{t.home.storyCta}</Link>
           </div>
-          <div className="story-collage" data-reveal="image">
-            <MediaFrame item={villaCover('103')} label={t.common.villaName('103')} className="collage-main" />
-            <MediaFrame item={villaCover('101')} label={t.common.villaName('101')} className="collage-small" />
-          </div>
+          <figure className="story-arch" data-reveal="image">
+            <MediaFrame item={storyImage} label={t.common.villaName('103')} quiet className="story-arch-media" />
+            <figcaption className="story-card">
+              {t.home.storyFacts.map((f) => (
+                <span key={f.label} className="story-fact">
+                  <strong>{f.value}</strong>
+                  <span>{f.label}</span>
+                </span>
+              ))}
+            </figcaption>
+          </figure>
         </div>
       </section>
 

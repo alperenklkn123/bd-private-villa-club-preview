@@ -61,6 +61,11 @@ export const en: Dict = {
     storyTitle: { before: 'Holidays, as a ', accent: 'privilege', after: '.' },
     storyText:
       'Holiday weeks reserved for you every year, for five years. Not a hotel or a daily rental — a club membership of your own, in private villas in Kalkan.',
+    storyFacts: [
+      { value: '5 years', label: 'membership' },
+      { value: '5 villas', label: 'in Kalkan' },
+      { value: '1–3 weeks', label: 'every year' },
+    ],
     storyCta: 'About membership',
     promiseEyebrow: 'The club promise',
     promiseTitle: 'Every year, a holiday prepared with the same care.',

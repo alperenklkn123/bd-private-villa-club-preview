@@ -226,6 +226,13 @@ for (const [villa, focus] of Object.entries(coverFocus)) {
   cover.alt = { tr: `Villa ${villa} — dış görünüş ve havuz`, en: `Villa ${villa} — exterior and pool` }
 }
 
+/** Ana sayfa "ayrıcalık" bölümü: Villa 103'te gün batımında havuz başı. */
+export const storyImage: MediaItem = {
+  ...(villaMedia['103'].find((m) => m.fileName === 'DSC04031-HDR.jpg') ?? villaMedia['103'][0]),
+  focus: '64%',
+  alt: { tr: 'Villa 103 — gün batımında havuz başında kurulu masa', en: 'Villa 103 — a table set by the pool at sunset' },
+}
+
 export function villaCover(villaId: string): MediaItem | undefined {
   const media = villaMedia[villaId] ?? []
   return media.find((item) => item.src) ?? media[0]
