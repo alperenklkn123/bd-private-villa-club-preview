@@ -21,6 +21,8 @@ export interface MediaItem {
   poster?: string | null
   /** Küçük önizleme (galeri ızgarası için, ~720 px). */
   thumb?: string | null
+  /** Kırpılınca villanın kadrajda kalacağı yatay nokta, ör. '60%'. */
+  focus?: string
   alt?: { tr: string; en: string }
 }
 
@@ -95,9 +97,9 @@ export const sharedMedia = {
 /** Villa galerileri: müşterinin Drive klasörlerinden (BD PRIVATE VILLA CLUB 101–105), villa villa. */
 export const villaMedia: Record<string, MediaItem[]> = {
   '101': [
-    villaImg('101', '01', 'DSC04037-HDR-2.jpg', '1zbxWvxKTAPIvLeTJszSI1-9c_0ehlREE', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
-    villaImg('101', '02', 'untitled (1 of 1)-2.jpg', '1ifpd9kHYVl_vw0g4xtSDlPxNsSY4IEW6', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
-    villaImg('101', '03', 'DSC03877-HDR.jpg', '16PBpx0d2WrMkBJlvOaovZns90DVhuMSG', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
+    villaImg('101', '01', 'DSC03877-HDR.jpg', '16PBpx0d2WrMkBJlvOaovZns90DVhuMSG', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
+    villaImg('101', '02', 'DSC04037-HDR-2.jpg', '1zbxWvxKTAPIvLeTJszSI1-9c_0ehlREE', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
+    villaImg('101', '03', 'untitled (1 of 1)-2.jpg', '1ifpd9kHYVl_vw0g4xtSDlPxNsSY4IEW6', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
     villaImg('101', '04', 'DSC03893-HDR.jpg', '1A6BVsVxffZzDs-CKavuTz9mnyNHy3oT_', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
     villaImg('101', '05', 'DSC03863-HDR.jpg', '1yhDc7vSvHIKbDd3dSfW9vHYOshyMa3j8', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
     villaImg('101', '06', 'untitled (1 of 1)-3.jpg', '1ynXp1jead8d-99fg5gVK4iJYd8KMIFP5', { tr: 'Villa 101 — havuz ve teras', en: 'Villa 101 — pool and terrace' }),
@@ -114,9 +116,9 @@ export const villaMedia: Record<string, MediaItem[]> = {
     villaImg('101', '17', 'untitled--22.jpg', '1-jSc2g0hauTpc_IM4U3-DCJg_kidmf-7', { tr: 'Villa 101 — havadan görünüm', en: 'Villa 101 — aerial view' }),
   ],
   '102': [
-    villaImg('102', '01', 'DSC03707-HDR.jpg', '1f58V_ScK2BjB8lKoNKz7AhoNd0S80UmU', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
-    villaImg('102', '02', 'untitled (1 of 1)-4.jpg', '1h63hQrPA7mZBsxRiXN4jd9d7beXb9UZs', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
-    villaImg('102', '03', 'DSC03710-HDR.jpg', '1xHD-ZPRurSvj-SuJKXGElEmCdazyfRgx', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
+    villaImg('102', '01', 'DSC03710-HDR.jpg', '1xHD-ZPRurSvj-SuJKXGElEmCdazyfRgx', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
+    villaImg('102', '02', 'DSC03707-HDR.jpg', '1f58V_ScK2BjB8lKoNKz7AhoNd0S80UmU', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
+    villaImg('102', '03', 'untitled (1 of 1)-4.jpg', '1h63hQrPA7mZBsxRiXN4jd9d7beXb9UZs', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
     villaImg('102', '04', 'DSC03713-HDR.jpg', '1sVf1E2tA5jhJeTNRdIyS3L1rjXmuM2UT', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
     villaImg('102', '05', 'untitled (1 of 1)-3.jpg', '1USOWQD-Dyz0ikt-wwgGIHE7U4OdIfAPf', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
     villaImg('102', '06', 'untitled (1 of 1)-5.jpg', '1QGDUq1jjGJ79c8VtW-s4Xlu1J6Zu05-K', { tr: 'Villa 102 — havuz ve teras', en: 'Villa 102 — pool and terrace' }),
@@ -138,10 +140,10 @@ export const villaMedia: Record<string, MediaItem[]> = {
     villaImg('102', '22', 'untitled--27.jpg', '1FpFd0VdV_lLkPhUtAw5WNVagUgdfhSuD', { tr: 'Villa 102 — havadan görünüm', en: 'Villa 102 — aerial view' }),
   ],
   '103': [
-    villaImg('103', '01', 'DSC04034-HDR.jpg', '1vXnAnVh-fJuM03JuSPGladzcHNErXB2w', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
-    villaImg('103', '02', 'DSC04023-HDR-2.jpg', '1WcYTV7GH9DRtm6QvMllVYFKLRpjQdSAv', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
-    villaImg('103', '03', 'DSC03811-HDR.jpg', '193738rP3zpwBHpz6jsab1qLBBR2W6FnK', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
-    villaImg('103', '04', 'DSC03796-HDR.jpg', '1T8GZ8amZRXh6uW-c-JRkL0BdZw9aROrY', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
+    villaImg('103', '01', 'DSC03796-HDR.jpg', '1T8GZ8amZRXh6uW-c-JRkL0BdZw9aROrY', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
+    villaImg('103', '02', 'DSC04034-HDR.jpg', '1vXnAnVh-fJuM03JuSPGladzcHNErXB2w', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
+    villaImg('103', '03', 'DSC04023-HDR-2.jpg', '1WcYTV7GH9DRtm6QvMllVYFKLRpjQdSAv', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
+    villaImg('103', '04', 'DSC03811-HDR.jpg', '193738rP3zpwBHpz6jsab1qLBBR2W6FnK', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
     villaImg('103', '05', 'DSC04031-HDR.jpg', '1LzmyRC_g_hOOtSxtoW2yF55RWt6VPf36', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
     villaImg('103', '06', 'DSC03805-HDR.jpg', '1_W2PvRytkW_Gaog9L2CtbJuR-KD_A_iq', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
     villaImg('103', '07', 'DSC03800-HDR.jpg', '1LNTQiKUzfvGUMhi81ruEYwC09tFXcayN', { tr: 'Villa 103 — havuz ve teras', en: 'Villa 103 — pool and terrace' }),
@@ -160,9 +162,9 @@ export const villaMedia: Record<string, MediaItem[]> = {
     villaImg('103', '20', 'untitled--26.jpg', '1Cel0sp5Lq8E2KPyze59UiTNBW8S0OUqe', { tr: 'Villa 103 — havadan görünüm', en: 'Villa 103 — aerial view' }),
   ],
   '104': [
-    villaImg('104', '01', 'DSC04185-HDR.jpg', '19MpLVX9aw0NZFytlE5dIfi-nN8zDIT0G', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
-    villaImg('104', '02', 'untitled--37.jpg', '1iWB3s0WpqSbwga1c7IB13f3e3Bx70MOC', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
-    villaImg('104', '03', 'DSC04188-HDR.jpg', '1xiNL8PiYcyC0wtV0W5Ly6kUYX2yJXtKy', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
+    villaImg('104', '01', 'DSC04188-HDR.jpg', '1xiNL8PiYcyC0wtV0W5Ly6kUYX2yJXtKy', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
+    villaImg('104', '02', 'DSC04185-HDR.jpg', '19MpLVX9aw0NZFytlE5dIfi-nN8zDIT0G', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
+    villaImg('104', '03', 'untitled--37.jpg', '1iWB3s0WpqSbwga1c7IB13f3e3Bx70MOC', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
     villaImg('104', '04', 'untitled--36.jpg', '1UPtlZ3Y3XTPbIDAdsWGyZQUWeigAMo5I', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
     villaImg('104', '05', 'untitled--33.jpg', '1Hv0meuDjlWOpc0-Q4lPXhXg5RY6Hshwr', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
     villaImg('104', '06', 'DSC04182-HDR.jpg', '1mBd6CopUaok03Ps71kZGwbqawlXy6bNg', { tr: 'Villa 104 — havuz ve teras', en: 'Villa 104 — pool and terrace' }),
@@ -185,10 +187,10 @@ export const villaMedia: Record<string, MediaItem[]> = {
     villaImg('104', '23', 'untitled--38.jpg', '1Zdatr3rv4Jc6yifZ6BzTPSfU4-4PlqsS', { tr: 'Villa 104 — havadan görünüm', en: 'Villa 104 — aerial view' }),
   ],
   '105': [
-    villaImg('105', '01', 'DSC04020-HDR-2.jpg', '1Vjqb5SIivoN62TXg4K_aa0Inwh4-mdDf', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
-    villaImg('105', '02', 'DSC04013-HDR.jpg', '1-CH80l2GbeozMbiPPfL0S7rwVirexhDX', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
-    villaImg('105', '03', 'DSC04008-HDR.jpg', '1K3I7e-mysTibe__-D6XERy_x_2R9P7Vm', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
-    villaImg('105', '04', 'untitled--19.jpg', '1JPSELpr7FPnf-3ntzyfbeCERDfMC2kwE', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
+    villaImg('105', '01', 'untitled--19.jpg', '1JPSELpr7FPnf-3ntzyfbeCERDfMC2kwE', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
+    villaImg('105', '02', 'DSC04020-HDR-2.jpg', '1Vjqb5SIivoN62TXg4K_aa0Inwh4-mdDf', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
+    villaImg('105', '03', 'DSC04013-HDR.jpg', '1-CH80l2GbeozMbiPPfL0S7rwVirexhDX', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
+    villaImg('105', '04', 'DSC04008-HDR.jpg', '1K3I7e-mysTibe__-D6XERy_x_2R9P7Vm', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
     villaImg('105', '05', '1.jpg', '1iuSwj-WqDYlzjVgLKsqf5CNUcwsjPh91', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
     villaImg('105', '06', 'untitled--17.jpg', '1-b7q_y7_GBDkVwUxJ6OWpoEQuj4ho-Ut', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
     villaImg('105', '07', 'DSC04017-HDR.jpg', '1zFMZpVTabTpfVeoYs5ROB-MUJ_64Hroo', { tr: 'Villa 105 — havuz ve teras', en: 'Villa 105 — pool and terrace' }),
@@ -205,6 +207,23 @@ export const villaMedia: Record<string, MediaItem[]> = {
     villaImg('105', '18', 'untitled--30.jpg', '1BsW277KYBN74nHbImaHksI5yasvHNpKN', { tr: 'Villa 105 — havadan görünüm', en: 'Villa 105 — aerial view' }),
     villaImg('105', '19', 'untitled--32.jpg', '1ccItWSpCc6WfFuf1qDU8mffeZ9mRq8Xl', { tr: 'Villa 105 — havadan görünüm', en: 'Villa 105 — aerial view' }),
   ],
+}
+
+/**
+ * Kapaklar: dışarıdan bütün villanın göründüğü gündüz fotoğrafı. Kartlar dar
+ * kırptığında villa ortada kalsın diye yapının durduğu yer işaretlendi.
+ */
+const coverFocus: Record<string, string> = {
+  '101': '56%',
+  '102': '64%',
+  '103': '30%',
+  '104': '64%',
+  '105': '34%',
+}
+for (const [villa, focus] of Object.entries(coverFocus)) {
+  const cover = villaMedia[villa][0]
+  cover.focus = focus
+  cover.alt = { tr: `Villa ${villa} — dış görünüş ve havuz`, en: `Villa ${villa} — exterior and pool` }
 }
 
 export function villaCover(villaId: string): MediaItem | undefined {

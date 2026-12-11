@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { MediaItem } from '../data/media'
 import { useLang } from '../i18n/LangContext'
 import { IconCamera, IconPlay } from './Icons'
@@ -42,7 +43,14 @@ export function MediaFrame({ item, label, className = '', quiet, tone = 0, eager
     }
     return (
       <div className={`media ${className}`}>
-        <img src={(small && item.thumb) || item.src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img
+          src={(small && item.thumb) || item.src}
+          alt={alt}
+          data-focus={item.focus ? '' : undefined}
+          style={item.focus ? ({ '--focus-x': item.focus } as CSSProperties) : undefined}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
       </div>
     )
   }
