@@ -3,7 +3,6 @@ import { Link, usePath } from '../router'
 import { useLang, type Lang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
 import { Logo } from './Logo'
-import { AnnouncementBar } from './AnnouncementBar'
 import { IconClose, IconMenu } from './Icons'
 import { FlagGB, FlagTR } from './Flags'
 import { hasImageHero } from '../lib/heroPages'
@@ -77,7 +76,6 @@ export function Header() {
   const [tone, setTone] = useState<Tone>('light')
 
   const overHero = hasImageHero(path) && !scrolled && !open
-  const showAnnounce = path === '/' && !scrolled && !open
   // Phones: once scrolled, the header is see-through and takes its colours from what is under it.
   const glass = phone && !overHero && !open
   const look = overHero || (glass && tone === 'dark') ? 'is-transparent' : 'is-solid'
@@ -129,8 +127,7 @@ export function Header() {
   const memberTo = signedIn ? '/uye/panel' : '/uye'
 
   return (
-    <header className={`site-header ${look} ${glass ? 'is-glass' : ''} ${showAnnounce ? 'has-announce' : ''} ${open ? 'menu-open' : ''}`}>
-      {showAnnounce && <AnnouncementBar />}
+    <header className={`site-header ${look} ${glass ? 'is-glass' : ''} ${open ? 'menu-open' : ''}`}>
       <div className="header-inner">
         <Logo />
         <nav className="main-nav" aria-label={t.nav.menu}>

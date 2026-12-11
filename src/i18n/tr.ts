@@ -5,10 +5,6 @@ export const tr = {
     sub: 'PRIVATE HOLIDAY MEMBERSHIP',
     slogan: 'Villanız. Tatiliniz. Kulübünüz.',
   },
-  announce: {
-    text: 'Kulübün ilk koleksiyonu Kalkan’da',
-    cta: 'Paketleri inceleyin',
-  },
   common: {
     demoBadge: 'Demo',
     notFound: 'Sayfa bulunamadı.',
@@ -55,6 +51,11 @@ export const tr = {
     heroText:
       'Beş yıl boyunca, her yıl özel villalarda ayrılmış tatil haftalarınız. Günlük kiralama değil — size ait bir kulüp üyeliği.',
     discover: 'Keşfet',
+    heroLead: { before: 'Villanız. Tatiliniz. ', accent: 'Kulübünüz.' },
+    heroSub: 'Kalkan’da beş yıllık özel villa tatil üyeliği',
+    heroVillas: 'Villaları keşfet',
+    heroCoords: '36°15′ K · 29°24′ D',
+    heroRange: 'Villa 101 — 105',
     heroLine: 'Villanız. Tatiliniz. Kulübünüz.',
     storyTitle: { before: 'Tatil, bir ', accent: 'ayrıcalık', after: ' olarak.' },
     storyText:

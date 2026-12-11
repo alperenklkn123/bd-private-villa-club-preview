@@ -7,10 +7,6 @@ export const en: Dict = {
     sub: 'PRIVATE HOLIDAY MEMBERSHIP',
     slogan: 'Your Villa. Your Holiday. Your Club.',
   },
-  announce: {
-    text: 'The club’s first collection is in Kalkan',
-    cta: 'Explore memberships',
-  },
   common: {
     demoBadge: 'Demo',
     notFound: 'Page not found.',
@@ -57,6 +53,11 @@ export const en: Dict = {
     heroText:
       'Five years of reserved holiday weeks in private villas, every year. Not a rental — a club membership of your own.',
     discover: 'Discover',
+    heroLead: { before: 'Your Villa. Your Holiday. ', accent: 'Your Club.' },
+    heroSub: 'A five-year private villa holiday membership in Kalkan',
+    heroVillas: 'Explore the villas',
+    heroCoords: '36°15′ N · 29°24′ E',
+    heroRange: 'Villa 101 — 105',
     heroLine: 'Your Villa. Your Holiday. Your Club.',
     storyTitle: { before: 'Holidays, as a ', accent: 'privilege', after: '.' },
     storyText:
