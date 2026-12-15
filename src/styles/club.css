@@ -2663,3 +2663,23 @@ main > .home-packages {
     flex: 0 0 auto;
   }
 }
+
+/* ======================================================================
+   Phones: tidier spacing
+   ====================================================================== */
+@media (max-width: 899px) {
+  /* "Kulübün vaadi": the heading sat far above its three points */
+  .promise-head {
+    margin-bottom: 32px;
+  }
+
+  .promise-grid {
+    padding-top: 36px;
+  }
+
+  /* Package comparison: rows no longer touch the edges of their white card */
+  .mobile-compare-list > div {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
