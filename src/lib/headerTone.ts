@@ -4,7 +4,9 @@
  */
 export type Tone = 'light' | 'dark'
 
-const PHOTO = '.hero, .page-hero-media'
+// Bands that read as dark: photos, and the smoke bands whose dark veil sits in a
+// background image (their background-color stays white, so it can't be measured).
+const PHOTO = '.hero, .page-hero-media, .home-steps, .planner'
 
 function luminance(color: string): number | null {
   const m = color.match(/rgba?\(([^)]+)\)/)
