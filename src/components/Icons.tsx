@@ -28,6 +28,21 @@ export const IconPool = (p: P) => (
 export const IconSea = (p: P) => (
   <svg {...base} {...p}><circle cx="12" cy="8" r="3" /><path d="M12 2v1M5.6 4.6l.7.7M18.4 4.6l-.7.7M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5" /></svg>
 )
+export const IconHeat = (p: P) => (
+  <svg {...base} {...p}><path d="M8 3c-1.5 2 1.5 3.5 0 5.5M12 3c-1.5 2 1.5 3.5 0 5.5M16 3c-1.5 2 1.5 3.5 0 5.5M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 19c2 0 2-1.5 4-1.5S8 19 10 19s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5" /></svg>
+)
+export const IconJacuzzi = (p: P) => (
+  <svg {...base} {...p}><path d="M3 13h18v1.5A4.5 4.5 0 0 1 16.5 19h-9A4.5 4.5 0 0 1 3 14.5V13ZM7 19l-1 2M17 19l1 2" /><circle cx="8" cy="9" r="1.2" /><circle cx="12.5" cy="7" r="1.6" /><circle cx="16.5" cy="9.5" r="1" /></svg>
+)
+export const IconGrill = (p: P) => (
+  <svg {...base} {...p}><path d="M4 10h16a8 8 0 0 1-16 0ZM8 17l-2 4M16 17l2 4M12 18v3M9 3c-.8 1.2.8 2.2 0 3.5M12.5 3c-.8 1.2.8 2.2 0 3.5M16 3c-.8 1.2.8 2.2 0 3.5" /></svg>
+)
+export const IconPhone = (p: P) => (
+  <svg {...base} {...p}><path d="M5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 7.7 7.7l1.3-2 4 1.5v3A2 2 0 0 1 18.5 21 16.5 16.5 0 0 1 3 5.5 2 2 0 0 1 5 3.5Z" /></svg>
+)
+export const IconInstagram = (p: P) => (
+  <svg {...base} {...p}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></svg>
+)
 export const IconPin = (p: P) => (
   <svg {...base} {...p}><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
 )

@@ -91,7 +91,13 @@ export function HowItWorks() {
                     </button>
                   </h3>
                   <div id={`faq-${i}`} className="faq-a" hidden={!open}>
-                    <p>{f.a}</p>
+                    {Array.isArray(f.a) ? (
+                      <ul className="faq-list">
+                        {f.a.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    ) : (
+                      <p>{f.a}</p>
+                    )}
                   </div>
                 </div>
               )

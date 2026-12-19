@@ -2,6 +2,8 @@ import { Link, usePath } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { LogoFull } from './Logo'
 import { LangSwitch } from './Header'
+import { ContactDetails } from './ContactDetails'
+import { contact } from '../data/contact'
 
 const YEAR = new Date().getFullYear()
 
@@ -28,9 +30,9 @@ export function Footer() {
             <Link to="/uye">{t.nav.member}</Link>
             <Link to="/bilgi-talebi">{t.nav.inquiry}</Link>
           </nav>
-          <div>
+          <div className="club-footer-contact">
             <h3 className="club-footer-h">{t.footer.colHelp}</h3>
-            <p>{t.footer.contactPending}</p>
+            <ContactDetails />
           </div>
           <div>
             <h3 className="club-footer-h">{t.footer.colLang}</h3>
@@ -42,7 +44,7 @@ export function Footer() {
           <p className="club-footer-slogan">{t.brand.slogan}</p>
         </div>
         <div className="club-footer-bottom">
-          <p>© {YEAR} {t.footer.rights}</p>
+          <p>© {YEAR} {t.footer.rights} · {contact.company}</p>
           <p className="footer-demo">
             <span className="badge badge-demo">{t.common.demoBadge}</span> {t.footer.demo}
           </p>

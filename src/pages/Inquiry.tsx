@@ -5,6 +5,7 @@ import { packages, type PackageId } from '../data/packages'
 import { PageHero } from '../components/Blocks'
 import { villaCover } from '../data/media'
 import { IconCheck, IconInfo } from '../components/Icons'
+import { ContactDetails } from '../components/ContactDetails'
 
 type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
 
@@ -123,7 +124,8 @@ export function Inquiry() {
 
           <aside className="inquiry-aside">
             <h2 className="h-sub">{t.inquiry.contactTitle}</h2>
-            <p>{t.inquiry.contactPending}</p>
+            <p>{t.inquiry.contactText}</p>
+            <ContactDetails />
             <hr />
             <p className="aside-brand">{t.brand.name}</p>
             <p className="aside-slogan">{t.brand.slogan}</p>

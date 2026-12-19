@@ -1,0 +1,44 @@
+import { useLang } from '../i18n/LangContext'
+import { contact, whatsappLink } from '../data/contact'
+import { IconInstagram, IconPhone, IconPin, IconWhatsApp } from './Icons'
+
+/** Phone, WhatsApp, Instagram and office address, from data/contact.ts. */
+export function ContactDetails() {
+  const { t } = useLang()
+  const wa = whatsappLink(t.ui.contact.prefill)
+  return (
+    <ul className="contact-list">
+      {contact.phones.map((p) => (
+        <li key={p.tel}>
+          <IconPhone width={16} height={16} />
+          <a href={`tel:${p.tel}`}>{p.display}</a>
+        </li>
+      ))}
+      {wa && (
+        <li>
+          <IconWhatsApp width={16} height={16} />
+          <a href={wa} target="_blank" rel="noopener noreferrer">{t.ui.contact.whatsapp}</a>
+        </li>
+      )}
+      {contact.instagram && (
+        <li>
+          <IconInstagram width={16} height={16} />
+          <a href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener noreferrer">
+            @{contact.instagram}
+          </a>
+        </li>
+      )}
+      {contact.address.length > 0 && (
+        <li>
+          <IconPin width={16} height={16} />
+          <address>
+            <span className="contact-list-label">{t.ui.contact.office}</span>
+            {contact.address.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </address>
+        </li>
+      )}
+    </ul>
+  )
+}

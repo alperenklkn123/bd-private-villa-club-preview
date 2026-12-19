@@ -75,7 +75,7 @@ export function PageHero({
   )
 }
 
-export function Spec({ icon, label, value }: { icon: ReactNode; label: string; value: number | null }) {
+export function Spec({ icon, label, value }: { icon: ReactNode; label: string; value: number | string | null }) {
   const { t } = useLang()
   return (
     <div className="spec">

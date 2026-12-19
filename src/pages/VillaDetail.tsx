@@ -8,7 +8,7 @@ import { Lightbox } from '../components/Lightbox'
 import { PageHero, Spec } from '../components/Blocks'
 import { MediaFrame } from '../components/MediaFrame'
 import { VillaRail } from '../components/VillaRail'
-import { IconBack, IconBath, IconBed, IconCamera, IconGuests, IconPin, IconPool, IconSea } from '../components/Icons'
+import { IconBack, IconBath, IconBed, IconCamera, IconGrill, IconGuests, IconHeat, IconJacuzzi, IconPin, IconPool, IconSea } from '../components/Icons'
 import { NotFound } from './NotFound'
 
 /** Photos shown on the page; the rest open in the lightbox. */
@@ -27,7 +27,13 @@ export function VillaDetail({ id }: { id: string }) {
   const media = (villaMedia[villa.id] ?? []).filter((item) => item.src)
   const cover = villaCover(villa.id)
   const others = villas.filter((v) => v.id !== villa.id).slice(0, 3)
-  const boolText = (b: boolean | null) => (b === null ? t.common.pending : b ? t.villas.yes : t.villas.no)
+  const features = [
+    { on: villa.privatePool, icon: <IconPool />, label: t.villas.pool },
+    { on: villa.heatedPool, icon: <IconHeat />, label: t.villas.heatedPool },
+    { on: villa.jacuzzi, icon: <IconJacuzzi />, label: t.villas.jacuzzi },
+    { on: villa.bbq, icon: <IconGrill />, label: t.villas.bbq },
+    { on: villa.seaView, icon: <IconSea />, label: t.villas.view },
+  ].filter((f) => f.on)
 
   return (
     <>
@@ -81,25 +87,25 @@ export function VillaDetail({ id }: { id: string }) {
         <div className="container detail-layout">
           <div className="detail-main">
             <div className="spec-row">
-              <Spec icon={<IconBed />} label={t.villas.bedrooms} value={villa.bedrooms} />
+              <Spec icon={<IconBed />} label={`${t.villas.bedrooms} · ${t.villas.layout(villa.layout)}`} value={villa.bedrooms} />
               <Spec icon={<IconBath />} label={t.villas.bathrooms} value={villa.bathrooms} />
               <Spec icon={<IconGuests />} label={t.villas.capacity} value={villa.capacity} />
             </div>
 
             <div className="detail-block">
               <h2 className="h-sub">
-                {t.villas.aboutTitle} <span className="badge badge-muted">{t.villas.sampleText}</span>
+                {t.villas.aboutTitle}
               </h2>
-              <p>{t.villas.aboutText(villa.id)}</p>
+              <p>{t.villas.about[villa.id]}</p>
             </div>
 
             <div className="detail-block">
               <h2 className="h-sub">{t.villas.featuresTitle}</h2>
               <ul className="feature-list">
-                <li><IconPool /> <span>{t.villas.pool}</span> <em>{boolText(villa.privatePool)}</em></li>
-                <li><IconSea /> <span>{t.villas.view}</span> <em>{boolText(villa.seaView)}</em></li>
+                {features.map((f) => (
+                  <li key={f.label}>{f.icon} <span>{f.label}</span></li>
+                ))}
               </ul>
-              <p className="fine-print">{t.villas.featuresPending}</p>
             </div>
 
             <div className="detail-block">

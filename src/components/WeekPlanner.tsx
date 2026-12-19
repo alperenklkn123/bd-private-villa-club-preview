@@ -10,11 +10,11 @@ const NIGHTS = 7
 
 type Week = { start: string; end: string; day: number }
 
-/** Weeks of the year, Monday to Monday, grouped by the month they start in. */
+/** Holiday weeks run Saturday to Saturday (the club's check-in day), grouped by the month they start in. */
 function weeksByMonth(year: number): Week[][] {
   const months: Week[][] = Array.from({ length: 12 }, () => [])
   const jan1 = isoOf(year, 0, 1)
-  const offset = (8 - new Date(toUTC(jan1)).getUTCDay()) % 7 // days to the first Monday
+  const offset = (6 - new Date(toUTC(jan1)).getUTCDay() + 7) % 7 // days to the first Saturday
   for (let start = addDays(jan1, offset); start.startsWith(String(year)); start = addDays(start, 7)) {
     const month = Number(start.slice(5, 7)) - 1
     months[month].push({ start, end: addDays(start, NIGHTS), day: Number(start.slice(8, 10)) })
