@@ -12,6 +12,8 @@ export const en: Dict = {
     notFound: 'Page not found.',
     pending: 'Details to follow',
     tbd: 'To be confirmed',
+    priority: 'Priority',
+    byAvailability: 'Subject to availability',
     learnMore: 'Discover',
     requestInfo: 'Request Information',
     viewPackages: 'View Memberships',
@@ -59,7 +61,7 @@ export const en: Dict = {
     heroCoords: '36°15′ N · 29°24′ E',
     heroRange: 'Villa 101 — 105',
     heroLine: 'Your Villa. Your Holiday. Your Club.',
-    storyTitle: { before: 'Holidays, as a ', accent: 'privilege', after: '.' },
+    storyTitle: { before: 'Beyond the ordinary holiday, a ', accent: 'privileged', after: ' way of living.' },
     storyText:
       'Holiday weeks reserved for you every year, for five years. Not a hotel or a daily rental — a club membership of your own, in private villas in Kalkan.',
     storyFacts: [
@@ -113,18 +115,25 @@ export const en: Dict = {
     kalkan: 'Kalkan, Türkiye',
     greece: 'Greece',
     spain: 'Spain',
+    thailand: 'Thailand',
+    bali: 'Bali',
+    zanzibar: 'Zanzibar',
     dubai: 'Dubai',
   },
   villas: {
     eyebrow: 'Kalkan, Türkiye',
     title: 'Our Villas',
     intro:
-      'Five private villas reserved for club members. Detailed information and photography for each villa will follow soon.',
+      'Five private villas reserved for club members, each with a heated private pool, jacuzzi, barbecue area and sea view.',
     bedrooms: 'Bedrooms',
     bathrooms: 'Bathrooms',
     capacity: 'Guests',
     pool: 'Private pool',
+    heatedPool: 'Heated pool',
+    jacuzzi: 'Jacuzzi',
+    bbq: 'Barbecue',
     view: 'Sea view',
+    layout: (l: string) => `${l} layout`,
     yes: 'Yes',
     no: 'No',
     location: 'Location',
@@ -132,11 +141,19 @@ export const en: Dict = {
       'Kalkan is a coastal town on the Mediterranean in the Kaş district of Antalya. The exact villa location is shared with members.',
     mapPending: 'A map will be added with the villa’s confirmed location.',
     aboutTitle: 'About the villa',
-    aboutText: (id: string) =>
-      `Villa ${id} is part of BD Private Villa Club’s Kalkan collection. A full description, room layout and amenities will be added with confirmed details.`,
-    sampleText: 'Sample text',
+    about: {
+      '101':
+        'Leave the planning behind and simply enjoy your holiday. With its 1+1 layout and room for 2–4 guests, Villa 101 is ideal for couples and small families. A heated private pool, jacuzzi and barbecue area make for a peaceful stay with a view of the sea.',
+      '102':
+        'With a 3+1 layout, 3 bathrooms and room for 6–8 guests, Villa 102 is ideal for larger families and groups of friends. A heated private pool, jacuzzi and barbecue area come together with a sea view.',
+      '103':
+        'With a 2+1 layout, 3 bathrooms and room for 4–6 guests, Villa 103 is a comfortable choice for families. Its heated private pool, jacuzzi and barbecue area offer a relaxed holiday facing the sea.',
+      '104':
+        'Sleeping 8–10 guests, Villa 104 is the collection’s villa for the largest groups. Alongside its 3+1 layout and 3 bathrooms, it brings together a heated private pool, jacuzzi, barbecue area and sea view.',
+      '105':
+        'With a 3+1 layout, 3 bathrooms and room for 6–8 guests, Villa 105 is designed for larger families. Its heated private pool, jacuzzi and barbecue area open onto Kalkan’s sea view.',
+    } as Record<string, string>,
     featuresTitle: 'Features',
-    featuresPending: 'Villa features will be listed soon.',
     usageTitle: 'Using it with your membership',
     usageText:
       'Members can request this villa using their annual holiday allowance. Terms of use per membership are set out in the membership agreement.',
@@ -212,10 +229,10 @@ export const en: Dict = {
     rightsText:
       'Depending on your membership you have 1, 2 or 3 weeks in each usage year. Allowances are defined per year.',
     rightsOpen:
-      'Carry-over of unused weeks, cancellation and transfer rules are set out in the membership agreement.',
+      'If you can’t make it one year, you can pass your usage right to family or a friend. Transfer and cancellation terms are set out in the membership agreement.',
     reserveTitle: 'Booking process',
     reserveText:
-      'Bookings are made by request. Our team reviews each request and lets you know the outcome. Submitting a request does not mean the booking is confirmed.',
+      'Bookings are made by request. Premium members have booking priority; Silver and Gold bookings are made subject to availability. Our team reviews each request and lets you know the outcome.',
     faqTitle: 'Frequently asked questions',
     faq: [
       {
@@ -231,8 +248,34 @@ export const en: Dict = {
         a: 'Please use the enquiry form for membership fees and payment plans.',
       },
       {
-        q: 'Will I be able to holiday in other countries?',
-        a: 'The club aims to add new destinations. Currently only the Kalkan villas are available; terms for new destinations will be shared when announced.',
+        q: 'Why should I buy a membership?',
+        a: 'You no longer need to search for a villa, compare prices and plan your holiday budget from scratch every year. A five-year membership lets you plan your holidays in advance.',
+      },
+      {
+        q: 'Will yearly price increases affect me?',
+        a: 'Your five-year membership fee is protected as set out in your agreement.',
+      },
+      {
+        q: 'Will I stay in the same villa every year?',
+        a: 'Not necessarily. Subject to availability and your membership terms, you may be able to stay in different villas.',
+      },
+      {
+        q: 'Will I be able to use resorts in other countries in the future?',
+        a: 'As the club’s international network grows, resorts in other countries may become available under the usage and exchange terms of your agreement.',
+      },
+      {
+        q: 'Can I stay with my family?',
+        a: 'Yes. You can holiday with your family within the villa’s guest capacity and the house rules.',
+      },
+      {
+        q: 'What services are offered?',
+        a: [
+          'Private-pool villa accommodation',
+          'Cleaning and preparation services',
+          'Well-kept gardens and shared areas',
+          'Member support and booking services',
+          'Transfers and bespoke services on request',
+        ],
       },
     ],
   },
@@ -258,8 +301,7 @@ export const en: Dict = {
     invalidEmail: 'Enter a valid email address',
     consentRequired: 'Consent is required to continue',
     contactTitle: 'Contact',
-    contactPending:
-      'Phone, WhatsApp and email details will be added soon. For now, please use this form.',
+    contactText: 'You can also reach us by phone, WhatsApp or Instagram.',
   },
   ui: {
     planner: {
@@ -274,11 +316,12 @@ export const en: Dict = {
       yourWeeks: 'Your weeks',
       fiveYears: (w: number) => `${w} weeks in total over five years`,
       cta: 'Ask about this plan',
-      note: 'Sample planning only. Arrival days, availability and seasons are set out in the membership agreement.',
+      note: 'Sample planning only. Holiday weeks start on Saturday; availability and seasons are set out in the membership agreement.',
       week: (range: string) => `Week: ${range}`,
     },
     contact: {
       label: 'Write to us',
+      office: 'Office',
       whatsapp: 'Message us on WhatsApp',
       prefill: 'Hello, I would like to learn more about BD Private Villa Club membership.',
     },
@@ -296,7 +339,6 @@ export const en: Dict = {
     colMember: 'Membership',
     colHelp: 'Contact',
     colLang: 'Language',
-    contactPending: 'Contact details coming soon. Please use the enquiry form.',
     demo: 'This site is a demo prepared for a client presentation. Membership, request and calendar data shown are examples.',
     rights: 'BD Private Villa Club',
   },

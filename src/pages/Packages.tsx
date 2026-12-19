@@ -19,7 +19,7 @@ export function Packages() {
     { label: t.packages.rows.term, cell: (p) => t.common.years(p.termYears) },
     { label: t.packages.rows.plans, cell: () => <IconCheck width={18} height={18} aria-label={t.packages.available} /> },
     { label: t.packages.rows.villas, cell: () => <IconCheck width={18} height={18} aria-label={t.packages.available} /> },
-    { label: t.packages.rows.priority, cell: () => <span className="tbd">{t.common.tbd}</span> },
+    { label: t.packages.rows.priority, cell: (p) => (p.id === 'premium' ? t.common.priority : <span className="tbd">{t.common.byAvailability}</span>) },
     { label: t.packages.rows.future, cell: () => <span className="tbd">{t.common.tbd}</span> },
   ]
 

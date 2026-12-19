@@ -10,6 +10,8 @@ export const tr = {
     notFound: 'Sayfa bulunamadı.',
     pending: 'Bilgi bekleniyor',
     tbd: 'Belirlenecek',
+    priority: 'Öncelikli',
+    byAvailability: 'Uygunluğa göre',
     learnMore: 'İncele',
     requestInfo: 'Bilgi Talep Et',
     viewPackages: 'Paketleri İncele',
@@ -57,7 +59,7 @@ export const tr = {
     heroCoords: '36°15′ K · 29°24′ D',
     heroRange: 'Villa 101 — 105',
     heroLine: 'Villanız. Tatiliniz. Kulübünüz.',
-    storyTitle: { before: 'Tatil, bir ', accent: 'ayrıcalık', after: ' olarak.' },
+    storyTitle: { before: 'Sıradan tatillerin ötesinde, ', accent: 'ayrıcalıklı', after: ' bir yaşam deneyimi.' },
     storyText:
       'Beş yıl boyunca, her yıl sizin için ayrılmış tatil haftaları. Otel ya da günlük kiralama değil; Kalkan’daki özel villalarda, size ait bir kulüp üyeliği.',
     storyFacts: [
@@ -112,18 +114,25 @@ export const tr = {
     kalkan: 'Kalkan, Türkiye',
     greece: 'Yunanistan',
     spain: 'İspanya',
+    thailand: 'Tayland',
+    bali: 'Bali',
+    zanzibar: 'Zanzibar',
     dubai: 'Dubai',
   },
   villas: {
     eyebrow: 'Kalkan, Türkiye',
     title: 'Villalarımız',
     intro:
-      'Kulüp üyelerine ayrılmış beş özel villa. Her villanın ayrıntılı bilgileri ve fotoğrafları yakında eklenecek.',
+      'Kulüp üyelerine ayrılmış beş özel villa. Hepsinde ısıtmalı özel havuz, jakuzi, barbekü alanı ve deniz manzarası var.',
     bedrooms: 'Yatak odası',
     bathrooms: 'Banyo',
     capacity: 'Kişi kapasitesi',
     pool: 'Özel havuz',
+    heatedPool: 'Isıtmalı havuz',
+    jacuzzi: 'Jakuzi',
+    bbq: 'Barbekü',
     view: 'Deniz manzarası',
+    layout: (l: string) => `${l} plan`,
     yes: 'Var',
     no: 'Yok',
     location: 'Konum',
@@ -131,12 +140,19 @@ export const tr = {
       'Kalkan, Antalya’nın Kaş ilçesine bağlı, Akdeniz kıyısında bir sahil kasabasıdır. Villanın kesin konumu üyelere ayrıca bildirilir.',
     mapPending: 'Harita, villanın onaylı konum bilgisiyle eklenecek.',
     aboutTitle: 'Villa hakkında',
-    aboutText: (id: string) =>
-      `Villa ${id}, BD Private Villa Club’ın Kalkan koleksiyonunun bir parçasıdır. Villanın ayrıntılı tanıtımı, oda düzeni ve olanakları gerçek bilgilerle eklenecektir.`,
-    sampleText: 'Örnek metin',
+    about: {
+      '101':
+        'Tatilinizi düşünmeyin, keyfini çıkarın. 1+1 planı ve 2–4 kişilik kapasitesiyle Villa 101, çiftler ve küçük aileler için ideal. Isıtmalı özel havuzu, jakuzisi ve barbekü alanıyla deniz manzarasına karşı huzurlu bir tatil sunar.',
+      '102':
+        'Villa 102; 3+1 planı, 3 banyosu ve 6–8 kişilik kapasitesiyle kalabalık aileler ve arkadaş grupları için ideal. Isıtmalı özel havuz, jakuzi ve barbekü alanı, deniz manzarasıyla bir arada.',
+      '103':
+        'Villa 103; 2+1 planı, 3 banyosu ve 4–6 kişilik kapasitesiyle aileler için rahat bir seçenek. Isıtmalı özel havuzu, jakuzisi ve barbekü alanıyla deniz manzarasına karşı keyifli bir tatil sunar.',
+      '104':
+        'Villa 104, 8–10 kişilik kapasitesiyle koleksiyonun en kalabalık gruplara uygun villası. 3+1 planı ve 3 banyosunun yanında ısıtmalı özel havuz, jakuzi ve barbekü alanı, deniz manzarasıyla bir arada.',
+      '105':
+        'Villa 105; 3+1 planı, 3 banyosu ve 6–8 kişilik kapasitesiyle geniş aileler için tasarlandı. Isıtmalı özel havuzu, jakuzisi ve barbekü alanıyla Kalkan’ın deniz manzarasına açılır.',
+    } as Record<string, string>,
     featuresTitle: 'Özellikler',
-    featuresPending:
-      'Villa özellikleri yakında listelenecektir.',
     usageTitle: 'Üyelikle kullanım',
     usageText:
       'Bu villa, kulüp üyelerinin yıllık tatil haklarıyla talep edebileceği villalardandır. Paketlere göre kullanım koşulları üyelik sözleşmesiyle belirlenir.',
@@ -213,10 +229,10 @@ export const tr = {
     rightsText:
       'Paketinize göre her kullanım yılında 1, 2 veya 3 hafta hakkınız olur. Haklar yıllık olarak tanımlanır.',
     rightsOpen:
-      'Kullanılmayan haftaların devri, iptal ve hak devri kuralları üyelik sözleşmesiyle belirlenir.',
+      'Bir yıl tatile gelemezseniz kullanım hakkınızı ailenize ya da bir tanıdığınıza devredebilirsiniz. Devir ve iptal koşulları üyelik sözleşmesiyle belirlenir.',
     reserveTitle: 'Rezervasyon süreci',
     reserveText:
-      'Rezervasyonlar talep usulüyle alınır. Talebiniz ekip tarafından değerlendirilir ve sonuç size bildirilir. Talep oluşturmak, rezervasyonun onaylandığı anlamına gelmez.',
+      'Rezervasyonlar talep usulüyle alınır. Premium üyelerin rezervasyon önceliği vardır; Silver ve Gold üyeliklerin rezervasyonları uygunluğa göre yapılır. Talebiniz ekip tarafından değerlendirilir ve sonuç size bildirilir.',
     faqTitle: 'Sık sorulan sorular',
     faq: [
       {
@@ -232,8 +248,34 @@ export const tr = {
         a: 'Üyelik ücretleri ve ödeme planı için bilgi talep formunu kullanabilirsiniz.',
       },
       {
-        q: 'Başka ülkelerde tatil yapabilecek miyim?',
-        a: 'Kulübün hedefi yeni destinasyonlar eklemektir. Şu an yalnızca Kalkan villaları kullanıma açıktır; yeni destinasyonların koşulları açıklandığında paylaşılacaktır.',
+        q: 'Neden üyelik satın almalıyım?',
+        a: 'Her yıl yeniden villa aramak, fiyat karşılaştırmak ve tatil bütçenizi baştan planlamak zorunda kalmazsınız. Beş yıllık üyelikle tatil planınızı önceden oluşturabilirsiniz.',
+      },
+      {
+        q: 'Her yıl fiyat artışlarından etkilenir miyim?',
+        a: 'Beş yıllık üyelik bedeliniz, sözleşmede belirlenen şekilde korunur.',
+      },
+      {
+        q: 'Her yıl aynı villada mı konaklayacağım?',
+        a: 'Zorunlu değil. Uygunluk ve üyelik koşulları çerçevesinde farklı villalarımızda konaklama seçeneğiniz olabilir.',
+      },
+      {
+        q: 'İleride başka ülkelerdeki tesislerden yararlanabilecek miyim?',
+        a: 'Kulübün uluslararası tesis ağı genişledikçe, sözleşmenizdeki kullanım ve değişim koşulları kapsamında farklı ülkelerdeki tesislerden yararlanma imkânı sunulabilir.',
+      },
+      {
+        q: 'Ailemle birlikte konaklayabilir miyim?',
+        a: 'Evet. Villanın kişi kapasitesi ve tesis kuralları dahilinde ailenizle birlikte tatil yapabilirsiniz.',
+      },
+      {
+        q: 'Tesislerde hangi hizmetler sunuluyor?',
+        a: [
+          'Özel havuzlu villa konaklaması',
+          'Temizlik ve hazırlık hizmetleri',
+          'Bakımlı bahçe ve ortak alanlar',
+          'Üye destek ve rezervasyon hizmetleri',
+          'Talep üzerine transfer ve özel hizmet organizasyonu',
+        ],
       },
     ],
   },
@@ -261,8 +303,7 @@ export const tr = {
     invalidEmail: 'Geçerli bir e-posta girin',
     consentRequired: 'Devam etmek için onay gerekli',
     contactTitle: 'İletişim',
-    contactPending:
-      'Telefon, WhatsApp ve e-posta bilgileri yakında eklenecek. Şimdilik bu formu kullanabilirsiniz.',
+    contactText: 'Bize telefon, WhatsApp veya Instagram üzerinden de ulaşabilirsiniz.',
   },
   ui: {
     planner: {
@@ -277,11 +318,12 @@ export const tr = {
       yourWeeks: 'Seçtiğiniz haftalar',
       fiveYears: (w: number) => `Beş yılda toplam ${w} hafta`,
       cta: 'Bu planla bilgi al',
-      note: 'Örnek planlamadır. Giriş günleri, uygunluk ve sezon koşulları üyelik sözleşmesiyle belirlenir.',
+      note: 'Örnek planlamadır. Tatil haftaları cumartesi girişlidir; uygunluk ve sezon koşulları üyelik sözleşmesiyle belirlenir.',
       week: (range: string) => `Hafta: ${range}`,
     },
     contact: {
       label: 'Bize yazın',
+      office: 'Ofis',
       whatsapp: 'WhatsApp’tan yazın',
       prefill: 'Merhaba, BD Private Villa Club üyeliği hakkında bilgi almak istiyorum.',
     },
@@ -299,7 +341,6 @@ export const tr = {
     colMember: 'Üyelik',
     colHelp: 'İletişim',
     colLang: 'Dil',
-    contactPending: 'İletişim bilgileri yakında. Bilgi talebi formunu kullanabilirsiniz.',
     demo: 'Bu site müşteri sunumu için hazırlanmış bir demodur. Gösterilen üyelik, talep ve takvim bilgileri örnektir.',
     rights: 'BD Private Villa Club',
   },
