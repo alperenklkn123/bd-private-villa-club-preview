@@ -210,20 +210,24 @@ export const villaMedia: Record<string, MediaItem[]> = {
 }
 
 /**
- * Kapaklar: dışarıdan bütün villanın göründüğü gündüz fotoğrafı. Kartlar dar
- * kırptığında villa ortada kalsın diye yapının durduğu yer işaretlendi.
+ * Kapaklar: villanın ön cephesini havuzla birlikte gösteren, akşam ışıkları
+ * yanmış fotoğraf (104'te gün batımı). Kapak galerinin başına alınır. Kartlar
+ * dar kırptığında villa ortada kalsın diye yapının durduğu yer işaretlendi.
  */
-const coverFocus: Record<string, string> = {
-  '101': '56%',
-  '102': '64%',
-  '103': '30%',
-  '104': '64%',
-  '105': '34%',
+const covers: Record<string, { photo: string; focus: string }> = {
+  '101': { photo: '06', focus: '34%' },
+  '102': { photo: '05', focus: '62%' },
+  '103': { photo: '08', focus: '40%' },
+  '104': { photo: '03', focus: '70%' },
+  '105': { photo: '07', focus: '48%' },
 }
-for (const [villa, focus] of Object.entries(coverFocus)) {
-  const cover = villaMedia[villa][0]
+for (const [villa, { photo, focus }] of Object.entries(covers)) {
+  const list = villaMedia[villa]
+  const at = list.findIndex((m) => m.src?.endsWith(`/${photo}.jpg`))
+  const [cover] = list.splice(at, 1)
   cover.focus = focus
-  cover.alt = { tr: `Villa ${villa} — dış görünüş ve havuz`, en: `Villa ${villa} — exterior and pool` }
+  cover.alt = { tr: `Villa ${villa} — ön cephe ve havuz`, en: `Villa ${villa} — front and pool` }
+  list.unshift(cover)
 }
 
 /** Ana sayfa "ayrıcalık" bölümü: Villa 103'te gün batımında havuz başı. */

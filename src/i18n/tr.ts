@@ -333,6 +333,7 @@ export const tr = {
     villa: {
       back: 'Tüm villalar',
       photos: (n: number) => (n === 1 ? 'Fotoğrafı büyüt' : `${n} fotoğrafı gör`),
+      swipeHint: 'Kaydırarak gezin, büyütmek için fotoğrafa dokunun.',
       mapOpen: 'Haritada aç',
       mapCaption: 'Harita Kalkan’ı gösterir; villanın kesin konumu üyelere ayrıca bildirilir.',
       mosaicLead: 'Beş villa, tek bir kulüp. Hepsi Kalkan’da, hepsi yalnızca üyelere ayrılmış.',

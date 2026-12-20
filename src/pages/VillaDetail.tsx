@@ -7,14 +7,10 @@ import { getVilla, villas } from '../data/villas'
 import { villaCover, villaMedia } from '../data/media'
 import { Lightbox } from '../components/Lightbox'
 import { PageHero, Spec } from '../components/Blocks'
-import { MediaFrame } from '../components/MediaFrame'
 import { VillaRail } from '../components/VillaRail'
+import { VillaGallery } from '../components/VillaGallery'
 import { IconBack, IconBath, IconBed, IconCamera, IconGrill, IconGuests, IconHeat, IconJacuzzi, IconPin, IconPool, IconSea } from '../components/Icons'
 import { NotFound } from './NotFound'
-
-/** Photos shown on the page; the rest open in the lightbox. */
-const GALLERY_PREVIEW = 7
-const GALLERY_PREVIEW_WIDE = 5
 
 export function VillaDetail({ id }: { id: string }) {
   const { t } = useLang()
@@ -60,26 +56,7 @@ export function VillaDetail({ id }: { id: string }) {
                 {t.ui.villa.photos(media.length)} <IconCamera width={16} height={16} />
               </button>
             </div>
-            <div className="villa-gallery">
-              {media.slice(0, GALLERY_PREVIEW).map((item, i) => (
-                <button
-                  key={item.driveId}
-                  type="button"
-                  className="villa-gallery-cell"
-                  onClick={() => setLightbox(i)}
-                  aria-label={`${name} — ${t.villas.photoN(i + 1, media.length)}`}
-                >
-                  <MediaFrame item={item} label={name} quiet small />
-                  {/* Phones show 7 tiles, wider screens 5: each marks how many more there are */}
-                  {i === GALLERY_PREVIEW - 1 && media.length > GALLERY_PREVIEW && (
-                    <span className="villa-gallery-more more-phone">+{media.length - GALLERY_PREVIEW}</span>
-                  )}
-                  {i === GALLERY_PREVIEW_WIDE - 1 && media.length > GALLERY_PREVIEW_WIDE && (
-                    <span className="villa-gallery-more more-wide">+{media.length - GALLERY_PREVIEW_WIDE}</span>
-                  )}
-                </button>
-              ))}
-            </div>
+            <VillaGallery items={media} label={name} onOpen={setLightbox} />
           </div>
         </section>
       )}
