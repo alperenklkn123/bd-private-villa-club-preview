@@ -332,6 +332,7 @@ export const en: Dict = {
     villa: {
       back: 'All villas',
       photos: (n: number) => (n === 1 ? 'View photo' : `View ${n} photos`),
+      swipeHint: 'Swipe to browse, tap a photo to enlarge it.',
       mapOpen: 'Open in maps',
       mapCaption: 'The map shows Kalkan; the exact villa location is shared with members.',
       mosaicLead: 'Five villas, one club. All in Kalkan, all reserved for members.',
