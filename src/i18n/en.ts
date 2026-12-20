@@ -4,8 +4,9 @@ export const en: Dict = {
   meta: { locale: 'en' },
   brand: {
     name: 'BD PRIVATE VILLA CLUB',
-    sub: 'PRIVATE HOLIDAY MEMBERSHIP',
+    sub: 'BEYOND ORDINARY HOLIDAYS',
     slogan: 'Your Villa. Your Holiday. Your Club.',
+    tagline: 'Your Privilege. Your Holiday.',
   },
   common: {
     demoBadge: 'Demo',
@@ -24,6 +25,8 @@ export const en: Dict = {
     nextImg: 'Next',
     priceCta: 'Request information on membership fees and payment plans',
     weeks: (n: number) => `${n} ${n === 1 ? 'week' : 'weeks'}`,
+    nights: (n: number) => `${n} nights`,
+    weeksNights: (w: number) => `${w} ${w === 1 ? 'week' : 'weeks'} (${w * 7} nights)`,
     perYear: (n: number) => `${n} ${n === 1 ? 'week' : 'weeks'} every year`,
     weeksPerYearUnit: (n: number) => `${n === 1 ? 'week' : 'weeks'} / year`,
     years: (n: number) => `${n} years`,
@@ -56,37 +59,31 @@ export const en: Dict = {
       'Five years of reserved holiday weeks in private villas, every year. Not a rental — a club membership of your own.',
     discover: 'Discover',
     heroLead: { before: 'Your Villa. Your Holiday. ', accent: 'Your Club.' },
-    heroSub: 'A five-year private villa holiday membership in Kalkan',
+    heroSub: 'Don’t worry about your holiday. Just decide where to go.',
     heroVillas: 'Explore the villas',
     heroCoords: '36°15′ N · 29°24′ E',
     heroRange: 'Villa 101 — 105',
     heroLine: 'Your Villa. Your Holiday. Your Club.',
     storyTitle: { before: 'Beyond the ordinary holiday, a ', accent: 'privileged', after: ' way of living.' },
     storyText:
-      'Holiday weeks reserved for you every year, for five years. Not a hotel or a daily rental — a club membership of your own, in private villas in Kalkan.',
+      'No more searching for a villa, comparing prices and building your accommodation budget from scratch every year. With a BD Private Villa Club membership you plan your yearly holiday in advance and enjoy the usage right reserved for you in select villa resorts.',
     storyFacts: [
       { value: '5 years', label: 'membership' },
       { value: '5 villas', label: 'in Kalkan' },
       { value: '1–3 weeks', label: 'every year' },
     ],
     storyCta: 'About membership',
-    promiseEyebrow: 'The club promise',
+    promiseEyebrow: 'Membership benefits',
     promiseTitle: 'Every year, a holiday prepared with the same care.',
     introEyebrow: 'The Club',
     introTitle: 'Holidays as a membership privilege',
     pillars: [
-      {
-        title: 'Five-year membership',
-        text: 'One application, holiday weeks to use every year for five years.',
-      },
-      {
-        title: '1–3 weeks every year',
-        text: 'Silver, Gold or Premium: your membership defines your annual allowance.',
-      },
-      {
-        title: 'A club, not a rental',
-        text: 'No hotel or nightly rental model. Private villas reserved for members.',
-      },
+      { title: 'Yearly stays', text: 'A set number of nights of accommodation every year, according to your membership.' },
+      { title: 'The same care, everywhere', text: 'A consistent standard of service across the club’s resorts.' },
+      { title: 'A budget you can plan', text: 'A holiday budget you can plan ahead for the length of your membership.' },
+      { title: 'Member support', text: 'Booking and member support services.' },
+      { title: 'New destinations', text: 'As new resorts open, access to the international destinations covered by your agreement.' },
+      { title: 'Transfer your membership', text: 'The option to transfer your membership to another person, with the club’s approval.' },
     ],
     villasEyebrow: 'Collection',
     villasTitle: 'Five private villas in Kalkan',
@@ -98,15 +95,16 @@ export const en: Dict = {
     packagesTitle: 'Choose your membership',
     compareAll: 'Compare memberships',
     howEyebrow: 'Process',
-    howTitle: 'Membership in four steps',
+    howTitle: 'How to become a member',
     howMore: 'Full details',
     visionEyebrow: 'Vision',
     visionTitle: 'A club that begins in Kalkan',
     visionText:
-      'Today we are in Kalkan. The club aims to add new countries and regions in the future.',
-    visionNow: 'Now',
+      'BD Private Villa Club’s long-term goal is to build a holiday network of select villa resorts in different countries. Greece and other destinations may join the network as resorts open and the necessary permits are granted.',
+    visionNow: 'First destination',
     visionLater: 'Planned for the future',
-    visionNote: 'Future destinations are in planning and are not yet open for reservations.',
+    visionNote:
+      'The right to stay abroad is not a guarantee today of accommodation at resorts that have not yet opened. Each new resort opens to members once it is in service and subject to the terms of the agreement.',
     ctaTitle: 'Get to know the club',
     ctaText:
       'Ask about memberships, payment options and terms of use. No obligation to purchase.',
@@ -174,6 +172,7 @@ export const en: Dict = {
     totalLabel: 'Total over five years',
     termLabel: 'Membership term',
     planLabel: 'Payment options',
+    nightsLabel: 'Yearly stay',
     tagline: {
       silver: 'One week of private villa holiday every year.',
       gold: 'Two weeks a year — for summer and another season.',
@@ -188,6 +187,10 @@ export const en: Dict = {
       m36: { label: '36 months', text: 'A 36-month instalment plan after the entry payment.' },
     },
     plansPriceNote: 'Contact us for amounts and instalment details.',
+    duesTitle: 'Annual club dues',
+    duesText:
+      'The same amount applies to every membership level. The amount, the services it covers and the conditions under which it may change are set out clearly in the membership agreement.',
+    duesSame: 'Same for all',
     compareTitle: 'Compare memberships',
     rows: {
       perYear: 'Annual allowance',
@@ -197,39 +200,38 @@ export const en: Dict = {
       villas: 'Access to Kalkan villas',
       priority: 'Booking priority',
       future: 'Access to new destinations',
+      dues: 'Annual club dues',
     },
     available: 'Included',
     legal:
-      'Price assurance, usage periods, booking and transfer terms are set out in the membership agreement.',
+      'Price assurance, dues, usage periods, booking and transfer terms are set out in the membership agreement.',
     choose: (name: string) => `Ask about ${name}`,
   },
   how: {
     eyebrow: 'Process',
     title: 'How Membership Works',
     intro: 'From your first enquiry to your first holiday — step by step.',
+    aboutTitle: 'What is BD Private Villa Club?',
+    about: [
+      'BD Private Villa Club is a private holiday club that aims to give its members the right to stay 7, 14 or 21 nights in a villa every year, for a set membership term.',
+      'Unlike a classic hotel booking or a nightly villa rental, our model lets members plan their holidays for the long term.',
+      'Members use their yearly stays according to the package they choose. As the club’s new resorts open, holidays in other destinations may also be offered, within the terms of the agreement and the resorts’ capacity.',
+    ],
+    firstDestination: 'First destination',
+    stepsTitle: 'How to become a member',
     steps: [
-      {
-        title: 'Enquiry',
-        text: 'Call or message us and our team will take you through memberships, payment options and terms.',
-      },
-      {
-        title: 'Membership and payment plan',
-        text: 'Choose Silver, Gold or Premium, and pay in full or over 24 or 36 months.',
-      },
-      {
-        title: 'Membership begins',
-        text: 'After the agreement and entry payment, your five-year membership begins and you get access to the member area.',
-      },
-      {
-        title: 'Request your weeks each year',
-        text: 'Choose a villa and dates in the member area. Our team confirms availability.',
-      },
+      { title: 'Choose a package', text: 'Choose your membership package.' },
+      { title: 'Apply', text: 'Send your membership application and identity details.' },
+      { title: 'Agreement', text: 'Review and sign the membership agreement.' },
+      { title: 'First payment', text: 'Make your first payment.' },
+      { title: 'Instalments', text: 'Pay the rest of the membership fee according to the instalment plan in your agreement.' },
+      { title: 'Your yearly holiday', text: 'Use your yearly holiday right by meeting the dues and booking terms.' },
     ],
     rightsTitle: 'Your five-year allowance',
     rightsText:
-      'Depending on your membership you have 1, 2 or 3 weeks in each usage year. Allowances are defined per year.',
+      'Depending on your membership you have 1, 2 or 3 weeks (7, 14 or 21 nights) in each usage year. Allowances are defined per year.',
     rightsOpen:
-      'If you can’t make it one year, you can pass your usage right to family or a friend. Transfer and cancellation terms are set out in the membership agreement.',
+      'If you can’t make it one year, you can pass your usage right to family or a friend. With the club’s approval you can also transfer your membership to another person. Transfer and cancellation terms are set out in the membership agreement.',
     reserveTitle: 'Booking process',
     reserveText:
       'Bookings are made by request. Premium members have booking priority; Silver and Gold bookings are made subject to availability. Our team reviews each request and lets you know the outcome.',
@@ -249,11 +251,15 @@ export const en: Dict = {
       },
       {
         q: 'Why should I buy a membership?',
-        a: 'You no longer need to search for a villa, compare prices and plan your holiday budget from scratch every year. A five-year membership lets you plan your holidays in advance.',
+        a: 'When holiday time comes round each year, you don’t have to wonder where to stay, spend hours searching for villas, compare prices or keep up with rising holiday costs every season. Book with a single phone call and enjoy a villa reserved for you. Plan your holiday budget ahead for the length of your membership.',
       },
       {
         q: 'Will yearly price increases affect me?',
-        a: 'Your five-year membership fee is protected as set out in your agreement.',
+        a: 'Your five-year membership fee is protected as set out in your agreement. The terms of the annual club dues are also set out separately in the agreement.',
+      },
+      {
+        q: 'Are there annual dues?',
+        a: 'Yes. The annual club dues are the same for every membership level. The amount, the services they cover and the conditions under which they may change are set out clearly in the membership agreement.',
       },
       {
         q: 'Will I stay in the same villa every year?',
@@ -261,7 +267,7 @@ export const en: Dict = {
       },
       {
         q: 'Will I be able to use resorts in other countries in the future?',
-        a: 'As the club’s international network grows, resorts in other countries may become available under the usage and exchange terms of your agreement.',
+        a: 'As the club’s international network grows, resorts in other countries may become available under the usage and exchange terms of your agreement. The right to stay abroad is not a guarantee today of accommodation at resorts that have not yet opened.',
       },
       {
         q: 'Can I stay with my family?',
@@ -339,7 +345,7 @@ export const en: Dict = {
     },
   },
   footer: {
-    title: 'Everything about the club',
+    title: 'You just enjoy your holiday. Leave the rest to BD Private Villa Club.',
     colClub: 'The Club',
     colMember: 'Membership',
     colHelp: 'Contact',

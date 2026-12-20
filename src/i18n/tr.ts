@@ -2,8 +2,10 @@ export const tr = {
   meta: { locale: 'tr' },
   brand: {
     name: 'BD PRIVATE VILLA CLUB',
-    sub: 'PRIVATE HOLIDAY MEMBERSHIP',
+    sub: 'BEYOND ORDINARY HOLIDAYS',
     slogan: 'Villanız. Tatiliniz. Kulübünüz.',
+    /** English on both languages: the client's brand line. */
+    tagline: 'Your Privilege. Your Holiday.',
   },
   common: {
     demoBadge: 'Demo',
@@ -22,6 +24,8 @@ export const tr = {
     nextImg: 'Sonraki',
     priceCta: 'Üyelik ücretleri ve ödeme planı için bilgi alın',
     weeks: (n: number) => `${n} hafta`,
+    nights: (n: number) => `${n} gece`,
+    weeksNights: (w: number) => `${w} hafta (${w * 7} gece)`,
     perYear: (n: number) => `Her yıl ${n} hafta`,
     weeksPerYearUnit: (_n: number) => 'hafta / yıl',
     years: (n: number) => `${n} yıl`,
@@ -54,37 +58,31 @@ export const tr = {
       'Beş yıl boyunca, her yıl özel villalarda ayrılmış tatil haftalarınız. Günlük kiralama değil — size ait bir kulüp üyeliği.',
     discover: 'Keşfet',
     heroLead: { before: 'Villanız. Tatiliniz. ', accent: 'Kulübünüz.' },
-    heroSub: 'Kalkan’da beş yıllık özel villa tatil üyeliği',
+    heroSub: 'Tatilinizi düşünmeyin. Sadece nereye gideceğinize karar verin.',
     heroVillas: 'Villaları keşfet',
     heroCoords: '36°15′ K · 29°24′ D',
     heroRange: 'Villa 101 — 105',
     heroLine: 'Villanız. Tatiliniz. Kulübünüz.',
     storyTitle: { before: 'Sıradan tatillerin ötesinde, ', accent: 'ayrıcalıklı', after: ' bir yaşam deneyimi.' },
     storyText:
-      'Beş yıl boyunca, her yıl sizin için ayrılmış tatil haftaları. Otel ya da günlük kiralama değil; Kalkan’daki özel villalarda, size ait bir kulüp üyeliği.',
+      'Her yıl tatil için yeniden villa aramak, fiyat karşılaştırmak ve konaklama bütçesini baştan oluşturmak zorunda kalmayın. BD Private Villa Club üyeliğiyle yıllık tatil planınızı önceden yapın; seçkin villa tesislerinde size ayrılan kullanım hakkının keyfini çıkarın.',
     storyFacts: [
       { value: '5 yıl', label: 'üyelik' },
       { value: '5 villa', label: 'Kalkan’da' },
       { value: '1–3 hafta', label: 'her yıl' },
     ],
     storyCta: 'Üyelik hakkında',
-    promiseEyebrow: 'Kulübün vaadi',
+    promiseEyebrow: 'Üyelik avantajları',
     promiseTitle: 'Her yıl, aynı özenle hazırlanan tatiliniz.',
     introEyebrow: 'Kulüp',
     introTitle: 'Tatil, bir üyelik ayrıcalığı olarak',
     pillars: [
-      {
-        title: 'Beş yıllık üyelik',
-        text: 'Tek bir başvuruyla beş yıl boyunca her yıl kullanabileceğiniz tatil haftaları.',
-      },
-      {
-        title: 'Her yıl 1–3 hafta',
-        text: 'Silver, Gold veya Premium: yıllık kullanım hakkınızı paketinizle belirleyin.',
-      },
-      {
-        title: 'Kiralama değil, kulüp',
-        text: 'Otel ya da günlük kiralama modeli yok. Üyelere ayrılmış özel villalar.',
-      },
+      { title: 'Yıllık konaklama hakkı', text: 'Üyelik paketine göre her yıl belirli sayıda gece konaklama hakkı.' },
+      { title: 'Aynı özen, her tesiste', text: 'Kulüp tesislerinde standartlaştırılmış hizmet anlayışı.' },
+      { title: 'Planlanabilir bütçe', text: 'Üyelik süresi boyunca önceden planlanabilir tatil bütçesi.' },
+      { title: 'Üye desteği', text: 'Rezervasyon ve üye destek hizmetleri.' },
+      { title: 'Yeni destinasyonlar', text: 'Yeni tesisler açıldıkça, sözleşme kapsamındaki uluslararası destinasyonlara erişim imkânı.' },
+      { title: 'Üyelik devri', text: 'Kulüp onayıyla üyeliği başka bir kişiye devredebilme imkânı.' },
     ],
     villasEyebrow: 'Koleksiyon',
     villasTitle: "Kalkan'da beş özel villa",
@@ -96,16 +94,16 @@ export const tr = {
     packagesTitle: 'Size uygun üyelik',
     compareAll: 'Karşılaştırmayı gör',
     howEyebrow: 'Süreç',
-    howTitle: 'Dört adımda üyelik',
+    howTitle: 'Nasıl üye olunur?',
     howMore: 'Ayrıntılı anlatım',
     visionEyebrow: 'Vizyon',
     visionTitle: 'Kalkan’dan başlayan bir kulüp',
     visionText:
-      'Bugün Kalkan’dayız. Kulübün hedefi, ileride yeni ülke ve bölgeleri sisteme eklemek.',
-    visionNow: 'Şimdi',
+      'BD Private Villa Club’ın uzun vadeli hedefi, farklı ülkelerde seçkin villa tesislerinden oluşan bir tatil ağı kurmaktır. Yunanistan ve diğer destinasyonlar, tesislerin faaliyete geçmesi ve gerekli izinlerin alınmasıyla sisteme dahil edilebilir.',
+    visionNow: 'İlk destinasyon',
     visionLater: 'Gelecekte planlanıyor',
     visionNote:
-      'Gelecek destinasyonlar planlama aşamasındadır; şu an rezervasyona açık değildir.',
+      'Yurt dışı kullanım hakkı, henüz açılmamış tesisler için bugünden kesin bir konaklama garantisi oluşturmaz. Her yeni tesisin üyelerin kullanımına açılması, ilgili tesisin hizmete girmesine ve sözleşmedeki koşullara bağlıdır.',
     ctaTitle: 'Kulübü daha yakından tanıyın',
     ctaText:
       'Paketler, ödeme seçenekleri ve kullanım koşulları hakkında bilgi alın. Satın alma zorunluluğu yoktur.',
@@ -173,6 +171,7 @@ export const tr = {
     totalLabel: 'Beş yılda toplam',
     termLabel: 'Üyelik süresi',
     planLabel: 'Ödeme seçenekleri',
+    nightsLabel: 'Yıllık konaklama',
     tagline: {
       silver: 'Her yıl bir haftalık özel villa tatili.',
       gold: 'Yılda iki hafta; yaz ve farklı bir dönem için.',
@@ -187,6 +186,10 @@ export const tr = {
       m36: { label: '36 ay', text: 'Giriş ödemesi sonrası 36 aylık taksit planı.' },
     },
     plansPriceNote: 'Tutarlar ve taksit planı için bizimle iletişime geçin.',
+    duesTitle: 'Yıllık kulüp aidatı',
+    duesText:
+      'Bütün üyelik seviyelerinde aynı tutarda uygulanır. Aidat tutarı, kapsadığı hizmetler ve hangi şartlarda değiştirilebileceği üyelik sözleşmesinde açıkça belirtilir.',
+    duesSame: 'Tüm paketlerde aynı',
     compareTitle: 'Paket karşılaştırması',
     rows: {
       perYear: 'Yıllık kullanım',
@@ -196,10 +199,11 @@ export const tr = {
       villas: 'Kalkan villalarına erişim',
       priority: 'Rezervasyon önceliği',
       future: 'Yeni destinasyonlara erişim',
+      dues: 'Yıllık kulüp aidatı',
     },
     available: 'Mevcut',
     legal:
-      'Fiyat güvencesi, kullanım dönemleri, rezervasyon ve devir koşulları üyelik sözleşmesiyle belirlenir.',
+      'Fiyat güvencesi, aidat, kullanım dönemleri, rezervasyon ve devir koşulları üyelik sözleşmesiyle belirlenir.',
     choose: (name: string) => `${name} için bilgi al`,
   },
   how: {
@@ -207,29 +211,27 @@ export const tr = {
     title: 'Üyelik Nasıl Çalışır?',
     intro:
       'Bilgi talebinden ilk tatilinize kadar üyeliğin nasıl işlediğini adım adım anlatıyoruz.',
+    aboutTitle: 'BD Private Villa Club nedir?',
+    about: [
+      'BD Private Villa Club, üyelerine belirli bir üyelik dönemi boyunca her yıl 7, 14 veya 21 gece villa konaklama kullanım hakkı sunmayı hedefleyen özel bir tatil kulübüdür.',
+      'Modelimiz, klasik otel rezervasyonundan ve gecelik villa kiralama sisteminden farklı olarak, üyelerin tatil planlarını uzun vadeli yapabilmelerini amaçlar.',
+      'Üyeler, seçtikleri pakete göre yıllık konaklama haklarından yararlanır. Kulübün yeni tesisleri hizmete girdikçe, sözleşme koşulları ve tesislerin kullanım kapasitesi çerçevesinde farklı destinasyonlarda tatil yapma imkânı da sunulabilir.',
+    ],
+    firstDestination: 'İlk destinasyon',
+    stepsTitle: 'Nasıl üye olunur?',
     steps: [
-      {
-        title: 'Bilgi talebi',
-        text: 'Bizi arayın ya da yazın; ekibimiz paketler, ödeme seçenekleri ve koşullar hakkında sizi bilgilendirsin.',
-      },
-      {
-        title: 'Paket ve ödeme planı',
-        text: 'Silver, Gold veya Premium paketinizi ve peşin, 24 ay ya da 36 ay ödeme seçeneğinizi belirleyin.',
-      },
-      {
-        title: 'Üyeliğin başlaması',
-        text: 'Sözleşme ve giriş ödemesinin ardından beş yıllık üyeliğiniz başlar ve üye panelinize erişirsiniz.',
-      },
-      {
-        title: 'Her yıl hafta talebi',
-        text: 'Üye panelinden villa ve tarih seçerek talep oluşturun. Ekibimiz uygunluğu teyit eder.',
-      },
+      { title: 'Paket seçimi', text: 'Üyelik paketini seçin.' },
+      { title: 'Başvuru', text: 'Üyelik başvurunuzu ve kimlik bilgilerinizi iletin.' },
+      { title: 'Sözleşme', text: 'Üyelik sözleşmesini inceleyip imzalayın.' },
+      { title: 'Başlangıç ödemesi', text: 'Başlangıç ödemenizi gerçekleştirin.' },
+      { title: 'Taksit planı', text: 'Kalan üyelik bedelini sözleşmedeki taksit planına göre ödeyin.' },
+      { title: 'Yıllık tatil', text: 'Aidat ve rezervasyon koşullarını yerine getirerek yıllık tatil hakkınızı kullanın.' },
     ],
     rightsTitle: 'Beş yıllık haklarınız',
     rightsText:
-      'Paketinize göre her kullanım yılında 1, 2 veya 3 hafta hakkınız olur. Haklar yıllık olarak tanımlanır.',
+      'Paketinize göre her kullanım yılında 1, 2 veya 3 hafta (7, 14 veya 21 gece) hakkınız olur. Haklar yıllık olarak tanımlanır.',
     rightsOpen:
-      'Bir yıl tatile gelemezseniz kullanım hakkınızı ailenize ya da bir tanıdığınıza devredebilirsiniz. Devir ve iptal koşulları üyelik sözleşmesiyle belirlenir.',
+      'Bir yıl tatile gelemezseniz kullanım hakkınızı ailenize ya da bir tanıdığınıza devredebilirsiniz. Kulüp onayıyla üyeliğinizi başka bir kişiye devretmeniz de mümkündür. Devir ve iptal koşulları üyelik sözleşmesiyle belirlenir.',
     reserveTitle: 'Rezervasyon süreci',
     reserveText:
       'Rezervasyonlar talep usulüyle alınır. Premium üyelerin rezervasyon önceliği vardır; Silver ve Gold üyeliklerin rezervasyonları uygunluğa göre yapılır. Talebiniz ekip tarafından değerlendirilir ve sonuç size bildirilir.',
@@ -249,11 +251,15 @@ export const tr = {
       },
       {
         q: 'Neden üyelik satın almalıyım?',
-        a: 'Her yıl yeniden villa aramak, fiyat karşılaştırmak ve tatil bütçenizi baştan planlamak zorunda kalmazsınız. Beş yıllık üyelikle tatil planınızı önceden oluşturabilirsiniz.',
+        a: 'Her yıl tatil zamanı geldiğinde nerede konaklayacağınızı düşünmek, saatlerce villa araştırmak, fiyat karşılaştırmak ve her sezon artan tatil maliyetlerini takip etmek zorunda değilsiniz. Sadece bir telefonla rezervasyonunuzu oluşturun, size özel villanızın keyfini çıkarın. Üyeliğiniz boyunca tatil bütçenizi önceden planlayın.',
       },
       {
         q: 'Her yıl fiyat artışlarından etkilenir miyim?',
-        a: 'Beş yıllık üyelik bedeliniz, sözleşmede belirlenen şekilde korunur.',
+        a: 'Beş yıllık üyelik bedeliniz, sözleşmede belirlenen şekilde korunur. Yıllık kulüp aidatının koşulları da sözleşmede ayrıca belirtilir.',
+      },
+      {
+        q: 'Yıllık aidat var mı?',
+        a: 'Evet. Yıllık kulüp aidatı bütün üyelik seviyelerinde aynı tutarda uygulanır. Aidat tutarı, kapsadığı hizmetler ve hangi şartlarda değiştirilebileceği üyelik sözleşmesinde açıkça belirtilir.',
       },
       {
         q: 'Her yıl aynı villada mı konaklayacağım?',
@@ -261,7 +267,7 @@ export const tr = {
       },
       {
         q: 'İleride başka ülkelerdeki tesislerden yararlanabilecek miyim?',
-        a: 'Kulübün uluslararası tesis ağı genişledikçe, sözleşmenizdeki kullanım ve değişim koşulları kapsamında farklı ülkelerdeki tesislerden yararlanma imkânı sunulabilir.',
+        a: 'Kulübün uluslararası tesis ağı genişledikçe, sözleşmenizdeki kullanım ve değişim koşulları kapsamında farklı ülkelerdeki tesislerden yararlanma imkânı sunulabilir. Yurt dışı kullanım hakkı, henüz açılmamış tesisler için bugünden kesin bir konaklama garantisi oluşturmaz.',
       },
       {
         q: 'Ailemle birlikte konaklayabilir miyim?',
@@ -340,7 +346,7 @@ export const tr = {
     },
   },
   footer: {
-    title: 'Kulüp hakkında her şey',
+    title: 'Siz sadece tatilinizi yaşayın. Gerisini BD Private Villa Club’a bırakın.',
     colClub: 'Kulüp',
     colMember: 'Üyelik',
     colHelp: 'İletişim',

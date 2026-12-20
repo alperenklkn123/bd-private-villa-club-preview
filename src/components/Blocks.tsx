@@ -149,6 +149,7 @@ export function PackageCard({ pkg, detailed }: { pkg: MembershipPackage; detaile
         <p className="pkg-tagline">{t.packages.tagline[pkg.id]}</p>
       </div>
       <ul className="pkg-list">
+        <li><IconCheck width={16} height={16} /> {t.packages.nightsLabel}: {t.common.nights(pkg.weeksPerYear * 7)}</li>
         <li><IconCheck width={16} height={16} /> {t.packages.termLabel}: {t.common.years(pkg.termYears)}</li>
         <li><IconCheck width={16} height={16} /> {t.packages.totalLabel}: {t.common.weeks(pkg.weeksPerYear * pkg.termYears)}</li>
         {detailed && (

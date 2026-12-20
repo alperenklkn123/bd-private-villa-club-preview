@@ -42,7 +42,7 @@ export function Footer() {
         </div>
         <div className="club-footer-brand" data-reveal>
           <LogoFull />
-          <p className="club-footer-slogan">{t.brand.slogan}</p>
+          <p className="club-footer-slogan">{t.brand.tagline}</p>
         </div>
         <div className="club-footer-bottom">
           <p>© {YEAR} {t.footer.rights} · {contact.company}</p>

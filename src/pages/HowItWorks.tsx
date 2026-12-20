@@ -4,7 +4,7 @@ import { useLang } from '../i18n/LangContext'
 import { features } from '../config'
 import { packages } from '../data/packages'
 import { PageHero, SectionHead } from '../components/Blocks'
-import { IconCalendar, IconInfo } from '../components/Icons'
+import { IconCalendar, IconInfo, IconPin } from '../components/Icons'
 import { villaCover } from '../data/media'
 
 export function HowItWorks() {
@@ -15,8 +15,25 @@ export function HowItWorks() {
     <>
       <PageHero eyebrow={t.how.eyebrow} title={t.how.title} text={t.how.intro} media={villaCover('102')} />
 
+      <section className="section section-tight about-club">
+        <div className="container about-club-inner">
+          <div>
+            <h2 className="h-section">{t.how.aboutTitle}</h2>
+            <p className="about-club-first">
+              <IconPin width={16} height={16} /> {t.how.firstDestination}: {t.destinations.kalkan}
+            </p>
+          </div>
+          <div className="about-club-text">
+            {t.how.about.map((para) => (
+              <p key={para.slice(0, 24)}>{para}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section-tight">
         <div className="container">
+          <SectionHead title={t.how.stepsTitle} />
           <ol className="steps steps-timeline">
             {t.how.steps.map((s, i) => (
               <li key={s.title} className="step">

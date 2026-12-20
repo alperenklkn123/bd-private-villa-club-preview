@@ -2882,3 +2882,98 @@ main > .home-packages {
 .reach-actions .btn {
   gap: 10px;
 }
+
+/* ======================================================================
+   Client catalogue copy (December 2026)
+   ====================================================================== */
+
+/* Home: six steps sit in three columns on wide screens */
+@media (min-width: 1024px) {
+  .home-steps-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 40px;
+  }
+}
+
+/* Home: six membership benefits, two columns on tablets */
+@media (min-width: 640px) and (max-width: 899px) {
+  .promise-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 44px 28px;
+  }
+}
+
+@media (min-width: 900px) {
+  .promise-grid {
+    row-gap: 56px;
+  }
+}
+
+@media (max-width: 639px) {
+  .promise-grid {
+    gap: 34px;
+  }
+}
+
+/* How it works: "What is BD Private Villa Club?" */
+.about-club-inner {
+  display: grid;
+  gap: 20px 64px;
+}
+
+.about-club .h-section {
+  margin: 0 0 14px;
+}
+
+.about-club-first {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.about-club-text p {
+  margin: 0 0 16px;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.about-club-text p:first-child {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.45;
+  color: var(--anthracite);
+}
+
+@media (min-width: 900px) {
+  .about-club-inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+/* Packages: annual club dues note under the payment options */
+.dues-card {
+  margin-top: 28px;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dues-card .h-card {
+  margin: 0 0 6px;
+}
+
+.dues-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
