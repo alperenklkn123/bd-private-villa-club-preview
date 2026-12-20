@@ -9,9 +9,10 @@ import { PackageCard } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
 import { glideTo } from '../lib/glide'
 import { useHeroDepth } from '../lib/useHeroDepth'
-import { IconArrow, IconCalendarLine, IconKeyLine, IconPin, IconSunLine } from '../components/Icons'
+import { IconArrow, IconCalendarLine, IconChat, IconGlobeLine, IconPin, IconSparkleLine, IconTransferLine, IconWalletLine } from '../components/Icons'
 
-const PROMISE_ICONS = [IconCalendarLine, IconSunLine, IconKeyLine]
+/** One per membership benefit, in the order of t.home.pillars. */
+const PROMISE_ICONS = [IconCalendarLine, IconSparkleLine, IconWalletLine, IconChat, IconGlobeLine, IconTransferLine]
 
 export function Home() {
   const { t } = useLang()

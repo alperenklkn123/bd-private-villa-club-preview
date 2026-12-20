@@ -100,6 +100,18 @@ export const IconKeyLine = (p: P) => (
 export const IconChat = (p: P) => (
   <svg {...base} {...p}><path d="M20 11.5a7.5 7.5 0 0 1-11.06 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z" /><path d="M8.5 10h7M8.5 13h4.5" /></svg>
 )
+export const IconSparkleLine = (p: P) => (
+  <svg {...base} {...p}><path d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5-1.9-5.5-5.6-2 5.6-2Z" /><path d="M18.5 3.5v3M17 5h3" /></svg>
+)
+export const IconWalletLine = (p: P) => (
+  <svg {...base} {...p}><rect x="3" y="6" width="18" height="13.5" rx="1.5" /><path d="M3 10h18M15.5 14.75h2.5M6 6l9.5-2.5L17 6" /></svg>
+)
+export const IconGlobeLine = (p: P) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5" /></svg>
+)
+export const IconTransferLine = (p: P) => (
+  <svg {...base} {...p}><path d="M4 8.5h15M15.5 5l3.5 3.5-3.5 3.5M20 15.5H5M8.5 12 5 15.5 8.5 19" /></svg>
+)
 /** WhatsApp glyph (filled), for the WhatsApp contact link only. */
 export const IconWhatsApp = (p: P) => (
   <svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>

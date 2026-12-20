@@ -14,12 +14,13 @@ export function Packages() {
 
   type Row = { label: string; cell: (p: (typeof packages)[number]) => ReactNode }
   const rows: Row[] = [
-    { label: t.packages.rows.perYear, cell: (p) => t.common.weeks(p.weeksPerYear) },
+    { label: t.packages.rows.perYear, cell: (p) => t.common.weeksNights(p.weeksPerYear) },
     { label: t.packages.rows.total, cell: (p) => t.common.weeks(p.weeksPerYear * p.termYears) },
     { label: t.packages.rows.term, cell: (p) => t.common.years(p.termYears) },
     { label: t.packages.rows.plans, cell: () => <IconCheck width={18} height={18} aria-label={t.packages.available} /> },
     { label: t.packages.rows.villas, cell: () => <IconCheck width={18} height={18} aria-label={t.packages.available} /> },
     { label: t.packages.rows.priority, cell: (p) => (p.id === 'premium' ? t.common.priority : <span className="tbd">{t.common.byAvailability}</span>) },
+    { label: t.packages.rows.dues, cell: () => t.packages.duesSame },
     { label: t.packages.rows.future, cell: () => <span className="tbd">{t.common.tbd}</span> },
   ]
 
@@ -68,6 +69,10 @@ export function Packages() {
               <IconInfo width={16} height={16} /> {t.packages.plansPriceNote}
             </p>
             <Link to="/bilgi-talebi" className="btn btn-dark">{t.common.priceCta}</Link>
+          </div>
+          <div className="dues-card">
+            <h3 className="h-card">{t.packages.duesTitle}</h3>
+            <p>{t.packages.duesText}</p>
           </div>
         </div>
       </section>
