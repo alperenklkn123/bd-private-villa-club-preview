@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
+import { features as siteFeatures } from '../config'
 import { getVilla, villas } from '../data/villas'
 import { villaCover, villaMedia } from '../data/media'
 import { Lightbox } from '../components/Lightbox'
@@ -149,10 +150,12 @@ export function VillaDetail({ id }: { id: string }) {
               <p className="eyebrow on-dark">BD PRIVATE VILLA CLUB</p>
               <h2 className="h-sub on-dark-text">{t.villas.usageTitle}</h2>
               <p className="on-dark-muted">{t.villas.usageText}</p>
-              <Link to={signedIn ? `/uye/talep?villa=${villa.id}` : '/uye'} className="btn btn-gold btn-block">
-                {t.villas.usageCtaMember}
-              </Link>
-              <Link to={`/bilgi-talebi?villa=${villa.id}`} className="btn btn-outline-light btn-block">
+              {siteFeatures.memberPanel && (
+                <Link to={signedIn ? `/uye/talep?villa=${villa.id}` : '/uye'} className="btn btn-gold btn-block">
+                  {t.villas.usageCtaMember}
+                </Link>
+              )}
+              <Link to={`/bilgi-talebi?villa=${villa.id}`} className={`btn btn-block ${siteFeatures.memberPanel ? 'btn-outline-light' : 'btn-gold'}`}>
                 {t.villas.usageCtaInfo}
               </Link>
             </div>

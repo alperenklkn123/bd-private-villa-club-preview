@@ -2765,3 +2765,25 @@ main > .home-packages {
     gap: 14px;
   }
 }
+
+/* ======================================================================
+   Enquiry page while the form is off: call and Instagram buttons
+   ====================================================================== */
+.reach-card h2 {
+  margin: 0 0 8px;
+}
+
+.reach-card > p {
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 46ch;
+}
+
+.reach-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.reach-actions .btn {
+  gap: 10px;
+}
