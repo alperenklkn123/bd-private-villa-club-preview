@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { matchPath, usePath } from './router'
 import { useLang } from './i18n/LangContext'
 import { useMember } from './member/MemberContext'
+import { features } from './config'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { useStackedSections } from './lib/useStackedSections'
@@ -41,12 +42,13 @@ function useRoute(): { title: string; node: ReactNode } {
     case '/bilgi-talebi':
       return { title: t.nav.inquiry, node: <Inquiry /> }
     case '/uye':
+      if (!features.memberPanel) break
       return signedIn
         ? { title: t.member.nav.overview, node: <MemberLayout><Overview /></MemberLayout> }
         : { title: t.nav.member, node: <MemberLogin /> }
   }
 
-  if (path.startsWith('/uye/')) {
+  if (features.memberPanel && path.startsWith('/uye/')) {
     if (!signedIn) return { title: t.nav.member, node: <MemberLogin /> }
     if (path === '/uye/panel') return { title: t.member.nav.overview, node: <MemberLayout><Overview /></MemberLayout> }
     if (path === '/uye/talep') return { title: t.member.nav.request, node: <MemberLayout><NewRequest /></MemberLayout> }

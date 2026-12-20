@@ -4,14 +4,16 @@ import { useQuery } from '../router'
 import { packages, type PackageId } from '../data/packages'
 import { PageHero } from '../components/Blocks'
 import { villaCover } from '../data/media'
-import { IconCheck, IconInfo } from '../components/Icons'
+import { IconCheck, IconInstagram, IconPhone } from '../components/Icons'
 import { ContactDetails } from '../components/ContactDetails'
+import { contact } from '../data/contact'
+import { features } from '../config'
 
 type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
 
 /**
- * Demo enquiry form. Nothing is sent or stored: on submit the fields are
- * validated, cleared and a clearly labelled demo confirmation is shown.
+ * Enquiry page. Until the form has a mailbox to deliver to (see config.ts),
+ * the page offers phone and Instagram contact instead of the form.
  */
 export function Inquiry() {
   const { t } = useLang()
@@ -50,7 +52,7 @@ export function Inquiry() {
       document.getElementById(`f-${first}`)?.focus()
       return
     }
-    // Demo: intentionally no network request and no storage.
+    // Not wired yet: features.inquiryForm stays off until this sends the enquiry.
     setForm({ name: '', phone: '', email: '', pkg: '', message: '', consent: false })
     setDone(true)
     // Bring the confirmation into view (the page opens with a tall photo).
@@ -66,10 +68,32 @@ export function Inquiry() {
       <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={t.inquiry.intro} media={villaCover('101')} short />
       <section className="section section-tight">
         <div className="container inquiry-layout">
-          {done ? (
+          {!features.inquiryForm ? (
+            <div className="form-card reach-card">
+              <h2 className="h-sub">{t.inquiry.reachTitle}</h2>
+              <p>
+                {initialPkg
+                  ? t.inquiry.reachPkg(packages.find((p) => p.id === initialPkg)!.name)
+                  : villa
+                    ? t.inquiry.reachVilla(villa)
+                    : t.inquiry.reachText}
+              </p>
+              <div className="reach-actions">
+                {contact.phones.map((p, i) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className={`btn btn-block ${i === 0 ? 'btn-gold' : 'btn-dark'}`}>
+                    <IconPhone width={18} height={18} /> {t.inquiry.call(p.display)}
+                  </a>
+                ))}
+                {contact.instagram && (
+                  <a href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener noreferrer" className="btn btn-block btn-line">
+                    <IconInstagram width={18} height={18} /> {t.inquiry.instagram}
+                  </a>
+                )}
+              </div>
+            </div>
+          ) : done ? (
             <div className="success-card" role="status">
               <span className="success-icon"><IconCheck width={28} height={28} /></span>
-              <span className="badge badge-demo">{t.common.demoBadge}</span>
               <h2 className="h-sub">{t.inquiry.successTitle}</h2>
               <p>{t.inquiry.successText}</p>
               <button type="button" className="btn btn-dark" onClick={() => setDone(false)}>
@@ -78,9 +102,6 @@ export function Inquiry() {
             </div>
           ) : (
             <form className="form-card" onSubmit={submit} noValidate>
-              <p className="notice">
-                <IconInfo width={16} height={16} /> {t.inquiry.demoNotice}
-              </p>
               <Field id="name" label={t.inquiry.name} error={errors.name}>
                 <input id="f-name" autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} />
               </Field>

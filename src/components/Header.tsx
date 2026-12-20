@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, usePath } from '../router'
 import { useLang, type Lang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
+import { features } from '../config'
 import { Logo } from './Logo'
 import { IconClose, IconMenu } from './Icons'
 import { FlagGB, FlagTR } from './Flags'
@@ -139,9 +140,11 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <LangSwitch className="desktop-only" />
-          <Link to={memberTo} className="header-member desktop-only">
-            {signedIn ? t.nav.memberPanel : t.nav.member}
-          </Link>
+          {features.memberPanel && (
+            <Link to={memberTo} className="header-member desktop-only">
+              {signedIn ? t.nav.memberPanel : t.nav.member}
+            </Link>
+          )}
           <Link to="/bilgi-talebi" className="btn btn-pill btn-sm header-cta desktop-only">
             {t.nav.inquiryShort}
           </Link>
@@ -169,9 +172,15 @@ export function Header() {
           ))}
         </nav>
         <div className="mobile-menu-foot">
-          <Link to={memberTo} className="btn btn-pill btn-ink btn-block">
-            {signedIn ? t.nav.memberPanel : t.nav.member}
-          </Link>
+          {features.memberPanel ? (
+            <Link to={memberTo} className="btn btn-pill btn-ink btn-block">
+              {signedIn ? t.nav.memberPanel : t.nav.member}
+            </Link>
+          ) : (
+            <Link to="/bilgi-talebi" className="btn btn-pill btn-ink btn-block">
+              {t.nav.inquiryShort}
+            </Link>
+          )}
           <LangSwitch />
         </div>
       </div>

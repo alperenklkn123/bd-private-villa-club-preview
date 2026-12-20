@@ -210,7 +210,7 @@ export const tr = {
     steps: [
       {
         title: 'Bilgi talebi',
-        text: 'Formu doldurun; ekibimiz paketler, ödeme seçenekleri ve koşullar hakkında sizinle iletişime geçsin.',
+        text: 'Bizi arayın ya da yazın; ekibimiz paketler, ödeme seçenekleri ve koşullar hakkında sizi bilgilendirsin.',
       },
       {
         title: 'Paket ve ödeme planı',
@@ -245,7 +245,7 @@ export const tr = {
       },
       {
         q: 'Üyelik ücretleri ne kadar?',
-        a: 'Üyelik ücretleri ve ödeme planı için bilgi talep formunu kullanabilirsiniz.',
+        a: 'Üyelik ücretleri ve ödeme planı için bizi telefonla arayabilir ya da Instagram üzerinden yazabilirsiniz.',
       },
       {
         q: 'Neden üyelik satın almalıyım?',
@@ -283,7 +283,7 @@ export const tr = {
     eyebrow: 'Bilgi Talebi',
     title: 'Kulübü tanıyın',
     intro:
-      'Bilgilerinizi bırakın; paketler, ödeme seçenekleri ve kullanım koşulları hakkında sizinle iletişime geçelim. Satın alma zorunluluğu yoktur.',
+      'Paketler, ödeme seçenekleri ve kullanım koşulları hakkında bilgi almak için bize telefonla ya da Instagram üzerinden ulaşın. Satın alma zorunluluğu yoktur.',
     name: 'Ad Soyad',
     phone: 'Telefon',
     email: 'E-posta',
@@ -293,11 +293,14 @@ export const tr = {
     consent:
       'Kişisel verilerimin bilgi talebim kapsamında işlenmesini kabul ediyorum.',
     submit: 'Bilgi Talebini Gönder',
-    demoNotice:
-      'Demo: Bu form hiçbir yere veri göndermez ve girdiğiniz bilgileri saklamaz.',
-    successTitle: 'Demo talep örneği oluşturuldu',
-    successText:
-      'Bu bir demodur; bilgileriniz hiçbir yere gönderilmedi ve kaydedilmedi. Gerçek sitede ekibimiz bu noktada sizinle iletişime geçer.',
+    successTitle: 'Talebiniz bize ulaştı',
+    successText: 'Ekibimiz en kısa sürede sizinle iletişime geçecek.',
+    reachTitle: 'Bize ulaşın',
+    reachText: 'Paketler, ödeme planı ve kullanım koşullarıyla ilgili sorularınızı ekibimiz yanıtlasın.',
+    reachPkg: (name: string) => `${name} üyelik hakkında bilgi almak için bizi arayın.`,
+    reachVilla: (id: string) => `Villa ${id} hakkında bilgi almak için bizi arayın.`,
+    call: (n: string) => `Ara: ${n}`,
+    instagram: 'Instagram’dan yazın',
     again: 'Formu yeniden göster',
     required: 'Bu alan gerekli',
     invalidEmail: 'Geçerli bir e-posta girin',
@@ -310,7 +313,7 @@ export const tr = {
       eyebrow: 'Haftalarınızı planlayın',
       title: 'Bir yılınız nasıl görünür?',
       text: 'Paketinizi seçin, takvimden tatil haftalarınızı işaretleyin. Üyeliğinizin bir yılını tek bakışta görün.',
-      year: (y: number) => `${y} örnek takvim`,
+      year: (y: number) => `${y} takvimi`,
       selected: (n: number, max: number) => `${n} / ${max} hafta seçildi`,
       hint: 'Takvimden bir hafta seçin.',
       full: 'Bu paketin tüm haftalarını seçtiniz.',
@@ -318,7 +321,7 @@ export const tr = {
       yourWeeks: 'Seçtiğiniz haftalar',
       fiveYears: (w: number) => `Beş yılda toplam ${w} hafta`,
       cta: 'Bu planla bilgi al',
-      note: 'Örnek planlamadır. Tatil haftaları cumartesi girişlidir; uygunluk ve sezon koşulları üyelik sözleşmesiyle belirlenir.',
+      note: 'Bu plan bir rezervasyon değildir. Tatil haftaları cumartesi girişlidir; uygunluk ve sezon koşulları üyelik sözleşmesiyle belirlenir.',
       week: (range: string) => `Hafta: ${range}`,
     },
     contact: {
@@ -341,7 +344,6 @@ export const tr = {
     colMember: 'Üyelik',
     colHelp: 'İletişim',
     colLang: 'Dil',
-    demo: 'Bu site müşteri sunumu için hazırlanmış bir demodur. Gösterilen üyelik, talep ve takvim bilgileri örnektir.',
     rights: 'BD Private Villa Club',
   },
   member: {

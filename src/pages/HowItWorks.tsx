@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
+import { features } from '../config'
 import { packages } from '../data/packages'
 import { PageHero, SectionHead } from '../components/Blocks'
 import { IconCalendar, IconInfo } from '../components/Icons'
@@ -64,9 +65,11 @@ export function HowItWorks() {
                 </span>
               ))}
             </div>
-            <Link to="/uye" className="btn btn-dark">
-              <IconCalendar width={18} height={18} /> {t.member.loginBtn}
-            </Link>
+            {features.memberPanel && (
+              <Link to="/uye" className="btn btn-dark">
+                <IconCalendar width={18} height={18} /> {t.member.loginBtn}
+              </Link>
+            )}
           </div>
         </div>
       </section>

@@ -210,7 +210,7 @@ export const en: Dict = {
     steps: [
       {
         title: 'Enquiry',
-        text: 'Fill in the form and our team will contact you about memberships, payment options and terms.',
+        text: 'Call or message us and our team will take you through memberships, payment options and terms.',
       },
       {
         title: 'Membership and payment plan',
@@ -245,7 +245,7 @@ export const en: Dict = {
       },
       {
         q: 'How much is membership?',
-        a: 'Please use the enquiry form for membership fees and payment plans.',
+        a: 'For membership fees and payment plans, call us or send us a message on Instagram.',
       },
       {
         q: 'Why should I buy a membership?',
@@ -283,7 +283,7 @@ export const en: Dict = {
     eyebrow: 'Enquiry',
     title: 'Get to know the club',
     intro:
-      'Leave your details and we will contact you about memberships, payment options and terms. No obligation to purchase.',
+      'For memberships, payment options and terms, reach us by phone or on Instagram. No obligation to purchase.',
     name: 'Full name',
     phone: 'Phone',
     email: 'Email',
@@ -292,10 +292,14 @@ export const en: Dict = {
     message: 'Message (optional)',
     consent: 'I agree to my personal data being processed for this enquiry.',
     submit: 'Send Enquiry',
-    demoNotice: 'Demo: this form sends nothing and does not store what you enter.',
-    successTitle: 'Demo enquiry example created',
-    successText:
-      'This is a demo; your details were not sent or saved anywhere. On the live site our team would contact you at this point.',
+    successTitle: 'Your enquiry has reached us',
+    successText: 'Our team will be in touch with you shortly.',
+    reachTitle: 'Get in touch',
+    reachText: 'Our team will answer your questions about memberships, payment plans and terms.',
+    reachPkg: (name: string) => `Call us to learn more about the ${name} membership.`,
+    reachVilla: (id: string) => `Call us to learn more about Villa ${id}.`,
+    call: (n: string) => `Call ${n}`,
+    instagram: 'Message us on Instagram',
     again: 'Show the form again',
     required: 'This field is required',
     invalidEmail: 'Enter a valid email address',
@@ -308,7 +312,7 @@ export const en: Dict = {
       eyebrow: 'Plan your weeks',
       title: 'What does your year look like?',
       text: 'Choose your package and mark your holiday weeks on the calendar. See one year of membership at a glance.',
-      year: (y: number) => `${y} sample calendar`,
+      year: (y: number) => `${y} calendar`,
       selected: (n: number, max: number) => `${n} of ${max} weeks selected`,
       hint: 'Pick a week on the calendar.',
       full: 'You have picked all weeks for this package.',
@@ -316,7 +320,7 @@ export const en: Dict = {
       yourWeeks: 'Your weeks',
       fiveYears: (w: number) => `${w} weeks in total over five years`,
       cta: 'Ask about this plan',
-      note: 'Sample planning only. Holiday weeks start on Saturday; availability and seasons are set out in the membership agreement.',
+      note: 'This plan is not a booking. Holiday weeks start on Saturday; availability and seasons are set out in the membership agreement.',
       week: (range: string) => `Week: ${range}`,
     },
     contact: {
@@ -339,7 +343,6 @@ export const en: Dict = {
     colMember: 'Membership',
     colHelp: 'Contact',
     colLang: 'Language',
-    demo: 'This site is a demo prepared for a client presentation. Membership, request and calendar data shown are examples.',
     rights: 'BD Private Villa Club',
   },
   member: {

@@ -4,6 +4,7 @@ import { LogoFull } from './Logo'
 import { LangSwitch } from './Header'
 import { ContactDetails } from './ContactDetails'
 import { contact } from '../data/contact'
+import { features } from '../config'
 
 const YEAR = new Date().getFullYear()
 
@@ -27,7 +28,7 @@ export function Footer() {
           </nav>
           <nav aria-label={t.footer.colMember}>
             <h3 className="club-footer-h">{t.footer.colMember}</h3>
-            <Link to="/uye">{t.nav.member}</Link>
+            {features.memberPanel && <Link to="/uye">{t.nav.member}</Link>}
             <Link to="/bilgi-talebi">{t.nav.inquiry}</Link>
           </nav>
           <div className="club-footer-contact">
@@ -45,9 +46,6 @@ export function Footer() {
         </div>
         <div className="club-footer-bottom">
           <p>© {YEAR} {t.footer.rights} · {contact.company}</p>
-          <p className="footer-demo">
-            <span className="badge badge-demo">{t.common.demoBadge}</span> {t.footer.demo}
-          </p>
         </div>
       </div>
     </footer>
