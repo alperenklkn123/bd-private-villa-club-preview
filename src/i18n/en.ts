@@ -119,10 +119,22 @@ export const en: Dict = {
     dubai: 'Dubai',
   },
   villas: {
-    eyebrow: 'Kalkan, Türkiye',
+    eyebrow: 'The Collection',
     title: 'Our Villas',
     intro:
-      'Five private villas reserved for club members, each with a heated private pool, jacuzzi, barbecue area and sea view.',
+      'Private villas reserved for club members. Our first destination is Kalkan; villas in new countries will appear here as their resorts open.',
+    destTitle: 'Destinations',
+    villaCount: (n: number) => `${n} ${n === 1 ? 'villa' : 'villas'}`,
+    soon: 'Coming soon',
+    groups: {
+      kalkan: {
+        lead: 'Five villas, one club. All in Kalkan, all reserved for members.',
+        text: 'Each has a heated private pool, jacuzzi, barbecue area and sea view.',
+      },
+    } as Record<string, { lead: string; text: string }>,
+    plannedText:
+      'This destination is part of the club’s future plans. Once its resorts open, its villas will appear on this page too.',
+    seeOpen: 'See available villas',
     bedrooms: 'Bedrooms',
     bathrooms: 'Bathrooms',
     capacity: 'Guests',
@@ -341,7 +353,6 @@ export const en: Dict = {
       swipeHint: 'Swipe to browse, tap a photo to enlarge it.',
       mapOpen: 'Open in maps',
       mapCaption: 'The map shows Kalkan; the exact villa location is shared with members.',
-      mosaicLead: 'Five villas, one club. All in Kalkan, all reserved for members.',
     },
   },
   footer: {

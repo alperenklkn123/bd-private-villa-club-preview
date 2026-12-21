@@ -100,7 +100,7 @@ export function VillaCard({ villa, index = 0, variant }: { villa: Villa; index?:
         <MediaFrame item={villaCover(villa.id)} label={name} tone={index} quiet className="villa-card-media" />
         <div className="villa-card-overlay-body">
           <h3 className="villa-card-name">{name}</h3>
-          <p className="villa-card-place">{t.destinations.kalkan}</p>
+          <p className="villa-card-place">{t.destinations[villa.destinationId as keyof typeof t.destinations] ?? t.destinations.kalkan}</p>
           <div className="villa-card-foot">
             {hasSpecs ? (
               <ul className="villa-card-specs">
@@ -119,7 +119,7 @@ export function VillaCard({ villa, index = 0, variant }: { villa: Villa; index?:
     <Link to={`/villalar/${villa.id}`} className="villa-card" data-reveal>
       <MediaFrame item={villaCover(villa.id)} label={name} tone={index} className="ratio-4x5" />
       <div className="villa-card-body">
-        <p className="eyebrow eyebrow-sm">{t.destinations.kalkan}</p>
+        <p className="eyebrow eyebrow-sm">{t.destinations[villa.destinationId as keyof typeof t.destinations] ?? t.destinations.kalkan}</p>
         <h3 className="h-card">{name}</h3>
         {(villa.bedrooms != null || villa.bathrooms != null || villa.capacity != null) && (
           <ul className="villa-card-specs">
