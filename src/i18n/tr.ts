@@ -118,10 +118,22 @@ export const tr = {
     dubai: 'Dubai',
   },
   villas: {
-    eyebrow: 'Kalkan, Türkiye',
+    eyebrow: 'Koleksiyon',
     title: 'Villalarımız',
     intro:
-      'Kulüp üyelerine ayrılmış beş özel villa. Hepsinde ısıtmalı özel havuz, jakuzi, barbekü alanı ve deniz manzarası var.',
+      'Kulüp üyelerine ayrılmış özel villalar. İlk destinasyonumuz Kalkan; yeni ülkelerdeki villalar, tesisler hizmete girdikçe burada yer alacak.',
+    destTitle: 'Destinasyonlar',
+    villaCount: (n: number) => `${n} villa`,
+    soon: 'Yakında',
+    groups: {
+      kalkan: {
+        lead: 'Beş villa, tek bir kulüp. Hepsi Kalkan’da, hepsi yalnızca üyelere ayrılmış.',
+        text: 'Hepsinde ısıtmalı özel havuz, jakuzi, barbekü alanı ve deniz manzarası var.',
+      },
+    } as Record<string, { lead: string; text: string }>,
+    plannedText:
+      'Bu destinasyon kulübün gelecek planları arasında. Tesisler hizmete girdiğinde buradaki villalar da bu sayfada yer alacak.',
+    seeOpen: 'Mevcut villaları gör',
     bedrooms: 'Yatak odası',
     bathrooms: 'Banyo',
     capacity: 'Kişi kapasitesi',
@@ -342,7 +354,6 @@ export const tr = {
       swipeHint: 'Kaydırarak gezin, büyütmek için fotoğrafa dokunun.',
       mapOpen: 'Haritada aç',
       mapCaption: 'Harita Kalkan’ı gösterir; villanın kesin konumu üyelere ayrıca bildirilir.',
-      mosaicLead: 'Beş villa, tek bir kulüp. Hepsi Kalkan’da, hepsi yalnızca üyelere ayrılmış.',
     },
   },
   footer: {

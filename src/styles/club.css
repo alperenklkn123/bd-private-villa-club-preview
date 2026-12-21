@@ -2977,3 +2977,186 @@ main > .home-packages {
   font-size: 15px;
   line-height: 1.7;
 }
+
+/* ======================================================================
+   Villas page: villas grouped by destination (tabs)
+   ====================================================================== */
+.dest-tabs-head .label {
+  margin: 0 0 14px;
+}
+
+.dest-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  margin: 0 calc(var(--gutter) * -1) clamp(36px, 5vw, 56px);
+  padding: 2px var(--gutter) 6px;
+}
+
+.dest-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.dest-tab {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 18px 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--anthracite);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.dest-tab:hover {
+  border-color: var(--gold);
+}
+
+.dest-tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dest-tab-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.dest-tab-meta {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.dest-tab.is-planned .dest-tab-name {
+  color: var(--muted);
+}
+
+.dest-tab.is-planned .dest-tab-meta {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.dest-tab.is-active {
+  background: var(--anthracite);
+  border-color: var(--anthracite);
+  color: var(--on-dark);
+}
+
+.dest-tab.is-active .dest-tab-name {
+  color: var(--on-dark);
+}
+
+.dest-tab.is-active .dest-tab-meta {
+  color: var(--gold-light);
+}
+
+.dest-panel {
+  animation: dest-in 0.5s var(--ease) both;
+}
+
+@keyframes dest-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.dest-panel-head {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.dest-panel-head .mosaic-lead {
+  margin-bottom: 12px;
+}
+
+.dest-panel-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.dest-panel-text {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.dest-planned {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 72px) clamp(22px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.dest-planned-icon {
+  color: var(--gold-ink);
+  margin-bottom: 18px;
+}
+
+.dest-planned-title {
+  font-size: clamp(36px, 5vw, 56px);
+  margin: 14px 0 12px;
+  color: var(--anthracite);
+}
+
+.dest-planned-text {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.dest-planned .fine-print {
+  margin: 0 0 28px;
+}
+
+.dest-planned-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .dest-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-panel {
+    animation: none;
+  }
+}
