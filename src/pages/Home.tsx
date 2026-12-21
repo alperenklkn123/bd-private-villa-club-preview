@@ -106,9 +106,25 @@ export function Home() {
           <p className="label">{t.home.villasEyebrow}</p>
           <h2 className="display villas-home-title">{t.home.villasTitle}</h2>
           <p className="villas-home-text">{t.home.villasText}</p>
-          <Link to="/villalar" className="text-link">
-            {t.home.allVillas} <IconArrow width={16} height={16} />
-          </Link>
+          <p className="label home-dest-label">{t.home.pickDestination}</p>
+          <nav className="dest-tabs home-dest-tabs" aria-label={t.villas.destTitle}>
+            {destinations.map((d) => {
+              const n = villas.filter((v) => v.destinationId === d.id).length
+              return (
+                <Link
+                  key={d.id}
+                  to={`/villalar?bolge=${d.id}`}
+                  className={`dest-tab${n ? '' : ' is-planned'}`}
+                >
+                  <span className="dest-tab-name">{t.destinations[d.id as keyof typeof t.destinations] ?? d.id}</span>
+                  <span className="dest-tab-meta">
+                    {n ? t.villas.villaCount(n) : t.villas.soon}
+                    {n ? <IconArrow width={13} height={13} /> : null}
+                  </span>
+                </Link>
+              )
+            })}
+          </nav>
         </div>
         <VillaRail villas={villas} />
       </section>

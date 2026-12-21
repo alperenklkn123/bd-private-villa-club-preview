@@ -3160,3 +3160,47 @@ main > .home-packages {
     animation: none;
   }
 }
+
+/* ======================================================================
+   Home: villas section, destination chips (each opens /villalar?bolge=ID)
+   ====================================================================== */
+.home-dest-label {
+  margin: 26px 0 14px;
+}
+
+.home-dest-tabs {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+/* Centred when they fit, still scrollable from the first chip when not. */
+.home-dest-tabs > :first-child {
+  margin-left: auto;
+}
+
+.home-dest-tabs > :last-child {
+  margin-right: auto;
+}
+
+a.dest-tab {
+  text-decoration: none;
+}
+
+.dest-tab-meta svg {
+  margin-left: 6px;
+  vertical-align: -2px;
+}
+
+@media (min-width: 900px) {
+  .home-dest-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .home-dest-tabs > :first-child,
+  .home-dest-tabs > :last-child {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
