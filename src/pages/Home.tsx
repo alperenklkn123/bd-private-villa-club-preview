@@ -1,12 +1,13 @@
 import { useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { sharedMedia, storyImage, villaCover } from '../data/media'
+import { destinationSlides, sharedMedia, villaCover } from '../data/media'
 import { villas, destinations } from '../data/villas'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
 import { PackageCard } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
+import { DestinationShow } from '../components/DestinationShow'
 import { glideTo } from '../lib/glide'
 import { useHeroDepth } from '../lib/useHeroDepth'
 import { IconArrow, IconCalendarLine, IconChat, IconGlobeLine, IconPin, IconSparkleLine, IconTransferLine, IconWalletLine } from '../components/Icons'
@@ -67,7 +68,7 @@ export function Home() {
             <Link to="/nasil-calisir" className="btn btn-pill btn-ink">{t.home.storyCta}</Link>
           </div>
           <figure className="story-arch" data-reveal="image">
-            <MediaFrame item={storyImage} label={t.common.villaName('103')} quiet className="story-arch-media" />
+            <DestinationShow slides={destinationSlides} className="story-arch-media" />
             <figcaption className="story-card">
               {t.home.storyFacts.map((f) => (
                 <span key={f.label} className="story-fact">

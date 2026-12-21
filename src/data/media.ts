@@ -245,3 +245,33 @@ export function villaCover(villaId: string): MediaItem | undefined {
 export function readyCount(items: MediaItem[]) {
   return items.filter((m) => m.src).length
 }
+
+/**
+ * Ana sayfa kemerindeki dönen destinasyon fotoğrafları. Kalkan'da kulübün
+ * kendi villa fotoğrafı; diğerleri Unsplash'ten atmosfer fotoğrafı (kaynaklar:
+ * public/media/destinasyon/KAYNAK.md). Henüz villa olmayan yerler sitede
+ * "Yakında" etiketiyle gösterilir.
+ */
+export interface DestinationSlide {
+  destinationId: string
+  src: string
+  focus?: string
+  alt: { tr: string; en: string }
+}
+
+const dest = (destinationId: string, file: string, tr: string, en: string, focus?: string): DestinationSlide => ({
+  destinationId,
+  src: asset(`/media/destinasyon/${file}.jpg`),
+  focus,
+  alt: { tr, en },
+})
+
+export const destinationSlides: DestinationSlide[] = [
+  { destinationId: 'kalkan', src: storyImage.src ?? '', focus: storyImage.focus, alt: storyImage.alt ?? { tr: '', en: '' } },
+  dest('greece', 'yunanistan', 'Santorini’de mavi kubbeler ve Ege', 'Blue domes above the Aegean in Santorini'),
+  dest('spain', 'ispanya', 'Mallorca’da turkuaz bir koy', 'A turquoise cove in Mallorca'),
+  dest('thailand', 'tayland', 'Tayland’da kumsalda uzun kuyruklu tekne', 'A longtail boat on a beach in Thailand'),
+  dest('bali', 'bali', 'Bali’de göl üstünde bir tapınak', 'A lakeside temple in Bali'),
+  dest('zanzibar', 'zanzibar', 'Zanzibar’da palmiyeler arasında hamak', 'A hammock between palms in Zanzibar'),
+  dest('dubai', 'dubai', 'Akşam Dubai Marina', 'Dubai Marina at dusk'),
+]
