@@ -3206,27 +3206,70 @@ a.dest-tab {
 }
 
 /* ======================================================================
-   Home story arch: destination photos cross-fade every 2 s, with a small
-   place label in the top corner
+   Home story arch: destination photos change every 3 s. The next photo
+   sweeps in over the last one like a soft-edged curtain (left to right) while
+   settling from a slow zoom; the place label slides in.
    ====================================================================== */
 .dest-show img {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.9s var(--ease), transform 2.8s var(--ease);
+}
+
+.dest-show img.is-prev {
+  opacity: 1;
+  z-index: 1;
 }
 
 .dest-show img.is-on {
   opacity: 1;
-  transform: scale(1);
+  z-index: 2;
+  /* Feathered curtain: a wide soft edge instead of a hard line. */
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation:
+    dest-sweep 1.3s cubic-bezier(0.65, 0, 0.35, 1) both,
+    dest-settle 4.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* First photo on page load: no sweep, only the slow settle. */
+.dest-show:not(.has-moved) img.is-on {
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: dest-settle 4.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dest-sweep {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    filter: brightness(1.15);
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    filter: brightness(1);
+  }
+}
+
+@keyframes dest-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .dest-show-tag {
   position: absolute;
   top: 44%;
   right: 0;
-  z-index: 1;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -3242,6 +3285,18 @@ a.dest-tab {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
+  animation: dest-tag-in 0.8s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dest-tag-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .dest-show-tag svg {
@@ -3255,9 +3310,23 @@ a.dest-tab {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dest-show img,
-  .dest-show img.is-on {
-    transform: none;
-    transition: opacity 0.9s var(--ease);
+  .dest-show img.is-on,
+  .dest-show:not(.has-moved) img.is-on {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: dest-fade 0.9s ease both;
+  }
+
+  .dest-show-tag {
+    animation: dest-fade 0.6s ease both;
+  }
+
+  @keyframes dest-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
