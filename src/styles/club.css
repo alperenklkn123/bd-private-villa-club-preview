@@ -3204,3 +3204,60 @@ a.dest-tab {
     margin-right: 0;
   }
 }
+
+/* ======================================================================
+   Home story arch: destination photos cross-fade every 2 s, with a small
+   place label in the top corner
+   ====================================================================== */
+.dest-show img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s var(--ease), transform 2.8s var(--ease);
+}
+
+.dest-show img.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dest-show-tag {
+  position: absolute;
+  top: 44%;
+  right: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 7px 12px 7px 11px;
+  border-radius: 999px 0 0 999px;
+  background: rgba(18, 19, 21, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dest-show-tag svg {
+  color: var(--gold);
+  flex: none;
+}
+
+.dest-show-soon {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-show img,
+  .dest-show img.is-on {
+    transform: none;
+    transition: opacity 0.9s var(--ease);
+  }
+}
