@@ -2,7 +2,7 @@
 
 Unsplash'ten indirildi (Unsplash Lisansı: ücretsiz, ticari kullanıma açık, isim yazmak zorunlu değil).
 900 px genişliğe küçültüldü. Yalnızca destinasyonun atmosferi içindir; kulübün villası değildir.
-Sitede bu ülkeler "Yakında" etiketiyle gösterilir.
+Sitede bu ülkeler "Planlanıyor" etiketiyle gösterilir.
 
 | Dosya | Ülke | Kaynak |
 |---|---|---|

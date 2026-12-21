@@ -101,7 +101,7 @@ export const tr = {
     visionText:
       'BD Private Villa Club’ın uzun vadeli hedefi, farklı ülkelerde seçkin villa tesislerinden oluşan bir tatil ağı kurmaktır. Yunanistan ve diğer destinasyonlar, tesislerin faaliyete geçmesi ve gerekli izinlerin alınmasıyla sisteme dahil edilebilir.',
     visionNow: 'İlk destinasyon',
-    visionLater: 'Gelecekte planlanıyor',
+    visionLater: 'Planlanıyor',
     visionNote:
       'Yurt dışı kullanım hakkı, henüz açılmamış tesisler için bugünden kesin bir konaklama garantisi oluşturmaz. Her yeni tesisin üyelerin kullanımına açılması, ilgili tesisin hizmete girmesine ve sözleşmedeki koşullara bağlıdır.',
     ctaTitle: 'Kulübü daha yakından tanıyın',
@@ -124,7 +124,7 @@ export const tr = {
       'Kulüp üyelerine ayrılmış özel villalar. İlk destinasyonumuz Kalkan; yeni ülkelerdeki villalar, tesisler hizmete girdikçe burada yer alacak.',
     destTitle: 'Destinasyonlar',
     villaCount: (n: number) => `${n} villa`,
-    soon: 'Yakında',
+    soon: 'Planlanıyor',
     groups: {
       kalkan: {
         lead: 'Beş villa, tek bir kulüp. Hepsi Kalkan’da, hepsi yalnızca üyelere ayrılmış.',
