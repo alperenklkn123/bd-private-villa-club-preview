@@ -2111,9 +2111,9 @@ body.no-scroll .contact-fab {
    ====================================================================== */
 :root {
   --page-bg: none;
-  --veil-light: rgba(251, 249, 245, 0.76);
-  --veil-cream: rgba(246, 240, 230, 0.82);
-  --veil-dark: rgba(18, 19, 21, 0.78);
+  --veil-light: rgba(251, 249, 245, 0.72);
+  --veil-cream: rgba(246, 240, 230, 0.76);
+  --veil-dark: rgba(18, 19, 21, 0.72);
   --veil: var(--veil-light);
 }
 
