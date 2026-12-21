@@ -1,7 +1,7 @@
 # Arka plan fotoğrafları
 
 Unsplash'ten indirildi (Unsplash Lisansı: ücretsiz, ticari kullanıma açık, isim yazmak zorunlu değil).
-Siteye konmadan önce 1600 px'e küçültülüp bulanıklaştırıldı. Yer adıyla etiketlenmez, yalnızca atmosfer içindir.
+Siteye konmadan önce 1600 px'e küçültüldü; çok hafif yumuşatıldı (gblur sigma 2.5), manzara seçilebilir kalsın diye. Yer adıyla etiketlenmez, yalnızca atmosfer içindir.
 
 | Dosya | Sayfa | Kaynak |
 |---|---|---|
