@@ -102,7 +102,7 @@ export const en: Dict = {
     visionText:
       'BD Private Villa Club’s long-term goal is to build a holiday network of select villa resorts in different countries. Greece and other destinations may join the network as resorts open and the necessary permits are granted.',
     visionNow: 'First destination',
-    visionLater: 'Planned for the future',
+    visionLater: 'Planned',
     visionNote:
       'The right to stay abroad is not a guarantee today of accommodation at resorts that have not yet opened. Each new resort opens to members once it is in service and subject to the terms of the agreement.',
     ctaTitle: 'Get to know the club',
@@ -125,7 +125,7 @@ export const en: Dict = {
       'Private villas reserved for club members. Our first destination is Kalkan; villas in new countries will appear here as their resorts open.',
     destTitle: 'Destinations',
     villaCount: (n: number) => `${n} ${n === 1 ? 'villa' : 'villas'}`,
-    soon: 'Coming soon',
+    soon: 'Planned',
     groups: {
       kalkan: {
         lead: 'Five villas, one club. All in Kalkan, all reserved for members.',

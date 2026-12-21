@@ -250,7 +250,7 @@ export function readyCount(items: MediaItem[]) {
  * Ana sayfa kemerindeki dönen destinasyon fotoğrafları. Kalkan'da kulübün
  * kendi villa fotoğrafı; diğerleri Unsplash'ten atmosfer fotoğrafı (kaynaklar:
  * public/media/destinasyon/KAYNAK.md). Henüz villa olmayan yerler sitede
- * "Yakında" etiketiyle gösterilir.
+ * "Planlanıyor" etiketiyle gösterilir.
  */
 export interface DestinationSlide {
   destinationId: string

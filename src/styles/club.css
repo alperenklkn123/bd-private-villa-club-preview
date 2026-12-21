@@ -2131,6 +2131,15 @@ main > .section-cream {
   --veil: var(--veil-cream);
 }
 
+/* Grey body text sits on a photo now, not on plain white: one shade darker
+   keeps it clearly readable over busy shots (Kalkan town, the bay). Dark
+   bands keep their own light text colours. */
+main > section:not(.hero):not(.page-hero-media):not(.home-steps):not(.planner),
+.member-shell,
+.club-footer {
+  --muted: #4f4a45;
+}
+
 main > .home-steps,
 main > .planner {
   --veil: var(--veil-dark);
