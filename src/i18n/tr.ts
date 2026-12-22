@@ -147,8 +147,7 @@ export const tr = {
     no: 'Yok',
     location: 'Konum',
     locationText:
-      'Kalkan, Antalya’nın Kaş ilçesine bağlı, Akdeniz kıyısında bir sahil kasabasıdır. Villanın kesin konumu üyelere ayrıca bildirilir.',
-    mapPending: 'Harita, villanın onaylı konum bilgisiyle eklenecek.',
+      'Kalkan, Antalya’nın Kaş ilçesine bağlı, Akdeniz kıyısında bir sahil kasabasıdır. Villanın konumunu haritada görebilirsiniz.',
     aboutTitle: 'Villa hakkında',
     about: {
       '101':
@@ -353,7 +352,7 @@ export const tr = {
       photos: (n: number) => (n === 1 ? 'Fotoğrafı büyüt' : `${n} fotoğrafı gör`),
       swipeHint: 'Kaydırarak gezin, büyütmek için fotoğrafa dokunun.',
       mapOpen: 'Haritada aç',
-      mapCaption: 'Harita Kalkan’ı gösterir; villanın kesin konumu üyelere ayrıca bildirilir.',
+      mapCaption: 'İşaret, villanın konumunu gösterir.',
     },
   },
   footer: {

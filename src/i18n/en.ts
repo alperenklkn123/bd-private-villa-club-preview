@@ -148,8 +148,7 @@ export const en: Dict = {
     no: 'No',
     location: 'Location',
     locationText:
-      'Kalkan is a coastal town on the Mediterranean in the Kaş district of Antalya. The exact villa location is shared with members.',
-    mapPending: 'A map will be added with the villa’s confirmed location.',
+      'Kalkan is a coastal town on the Mediterranean in the Kaş district of Antalya. You can see where the villa is on the map.',
     aboutTitle: 'About the villa',
     about: {
       '101':
@@ -352,7 +351,7 @@ export const en: Dict = {
       photos: (n: number) => (n === 1 ? 'View photo' : `View ${n} photos`),
       swipeHint: 'Swipe to browse, tap a photo to enlarge it.',
       mapOpen: 'Open in maps',
-      mapCaption: 'The map shows Kalkan; the exact villa location is shared with members.',
+      mapCaption: 'The pin marks the villa’s location.',
     },
   },
   footer: {
