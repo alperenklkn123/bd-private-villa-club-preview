@@ -5,9 +5,8 @@ import { useMember } from '../../member/MemberContext'
 import { villas } from '../../data/villas'
 import { villaCover } from '../../data/media'
 import { blocksCalendar, demoMember, NIGHTS_PER_WEEK, type StayRequest } from '../../data/demoMember'
-import { addDays, formatDate } from '../../dates'
+import { addDays, formatDate, isoOf, overlaps, todayISO } from '../../dates'
 import { MediaFrame } from '../../components/MediaFrame'
-import { StayCalendar } from './StayCalendar'
 import { IconBack, IconCheck, IconInfo } from '../../components/Icons'
 
 const MAX_GUESTS = 20
@@ -36,7 +35,17 @@ export function NewRequest() {
 
   const w = t.member.wizard
   const checkOut = checkIn ? addDays(checkIn, NIGHTS_PER_WEEK) : null
-  const canNext = [villaId !== null, checkIn !== null, adults >= 1, true][step]
+  const firstArrival = [todayISO(), isoOf(demoMember.usageYear, 0, 1)].sort()[1]
+  const lastArrival = addDays(isoOf(demoMember.usageYear + 1, 0, 1), -NIGHTS_PER_WEEK)
+  const dateError =
+    !checkIn || !checkOut
+      ? null
+      : checkIn < firstArrival || checkIn > lastArrival
+        ? w.outOfYear
+        : blocked.some((b) => overlaps(checkIn, checkOut, b.start, b.end))
+          ? w.overlap
+          : null
+  const canNext = [villaId !== null, checkIn !== null && !dateError, adults >= 1, true][step]
 
   if (created) {
     return (
@@ -108,18 +117,24 @@ export function NewRequest() {
             <div>
               <h2 className="panel-title">{w.chooseDate}</h2>
               <p className="muted">{w.dateHelp(NIGHTS_PER_WEEK, demoMember.usageYear)}</p>
-              <StayCalendar
-                year={demoMember.usageYear}
-                nights={NIGHTS_PER_WEEK}
-                blocked={blocked}
-                value={checkIn}
-                onChange={setCheckIn}
-              />
-              <p className="fine-print"><IconInfo width={14} height={14} /> {w.calendarNote}</p>
+              <div className="field">
+                <label className="field-label" htmlFor="f-checkin">{w.checkIn}</label>
+                <input
+                  id="f-checkin"
+                  type="date"
+                  min={firstArrival}
+                  max={lastArrival}
+                  value={checkIn ?? ''}
+                  onChange={(e) => setCheckIn(e.target.value || null)}
+                  aria-invalid={dateError !== null}
+                  aria-describedby={dateError ? 'f-checkin-error' : undefined}
+                />
+                {dateError && <p id="f-checkin-error" className="field-error">{dateError}</p>}
+              </div>
             </div>
             <div className="date-summary">
               <p className="eyebrow">{w.selected}</p>
-              {checkIn && checkOut ? (
+              {checkIn && checkOut && !dateError ? (
                 <dl>
                   <div><dt>{w.checkIn}</dt><dd>{formatDate(checkIn, lang, { weekday: 'short' })}</dd></div>
                   <div><dt>{w.checkOut}</dt><dd>{formatDate(checkOut, lang, { weekday: 'short' })}</dd></div>

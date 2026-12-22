@@ -333,21 +333,6 @@ export const en: Dict = {
     contactText: 'You can also reach us by phone, WhatsApp or Instagram.',
   },
   ui: {
-    planner: {
-      eyebrow: 'Plan your weeks',
-      title: 'What does your year look like?',
-      text: 'Choose your package and mark your holiday weeks on the calendar. See one year of membership at a glance.',
-      year: (y: number) => `${y} calendar`,
-      selected: (n: number, max: number) => `${n} of ${max} weeks selected`,
-      hint: 'Pick a week on the calendar.',
-      full: 'You have picked all weeks for this package.',
-      clear: 'Clear',
-      yourWeeks: 'Your weeks',
-      fiveYears: (w: number) => `${w} weeks in total over five years`,
-      cta: 'Ask about this plan',
-      note: 'This plan is not a booking. Holiday weeks start on Saturday; availability and seasons are set out in the membership agreement.',
-      week: (range: string) => `Week: ${range}`,
-    },
     contact: {
       label: 'Write to us',
       office: 'Office',
@@ -436,9 +421,6 @@ export const en: Dict = {
       chooseDate: 'Choose your arrival date',
       dateHelp: (n: number, year: number) =>
         `A ${n}-night stay is created from the arrival day you choose. You can pick dates in the ${year} usage year.`,
-      calendarNote:
-        'The calendar only shows clashes with your own requests. Actual villa availability is confirmed by our team.',
-      yourBooking: 'Your existing request',
       selected: 'Selected stay',
       checkIn: 'Arrival',
       checkOut: 'Departure',
@@ -459,8 +441,6 @@ export const en: Dict = {
       viewRequests: 'Go to my requests',
       overlap: 'These dates overlap with one of your requests.',
       outOfYear: 'This date is outside the usage year.',
-      prevMonth: 'Previous month',
-      nextMonth: 'Next month',
     },
     requests: {
       title: 'My Requests',

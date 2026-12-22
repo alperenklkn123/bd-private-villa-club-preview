@@ -334,21 +334,6 @@ export const tr = {
     contactText: 'Bize telefon, WhatsApp veya Instagram üzerinden de ulaşabilirsiniz.',
   },
   ui: {
-    planner: {
-      eyebrow: 'Haftalarınızı planlayın',
-      title: 'Bir yılınız nasıl görünür?',
-      text: 'Paketinizi seçin, takvimden tatil haftalarınızı işaretleyin. Üyeliğinizin bir yılını tek bakışta görün.',
-      year: (y: number) => `${y} takvimi`,
-      selected: (n: number, max: number) => `${n} / ${max} hafta seçildi`,
-      hint: 'Takvimden bir hafta seçin.',
-      full: 'Bu paketin tüm haftalarını seçtiniz.',
-      clear: 'Temizle',
-      yourWeeks: 'Seçtiğiniz haftalar',
-      fiveYears: (w: number) => `Beş yılda toplam ${w} hafta`,
-      cta: 'Bu planla bilgi al',
-      note: 'Bu plan bir rezervasyon değildir. Tatil haftaları cumartesi girişlidir; uygunluk ve sezon koşulları üyelik sözleşmesiyle belirlenir.',
-      week: (range: string) => `Hafta: ${range}`,
-    },
     contact: {
       label: 'Bize yazın',
       office: 'Ofis',
@@ -437,9 +422,6 @@ export const tr = {
       chooseDate: 'Giriş tarihini seçin',
       dateHelp: (n: number, year: number) =>
         `Seçtiğiniz giriş gününden itibaren ${n} gecelik konaklama oluşturulur. ${year} kullanım yılı için tarih seçebilirsiniz.`,
-      calendarNote:
-        'Takvim yalnızca kendi taleplerinizle çakışmayı gösterir. Villanın gerçek müsaitliği ekip tarafından teyit edilir.',
-      yourBooking: 'Mevcut talebiniz',
       selected: 'Seçilen konaklama',
       checkIn: 'Giriş',
       checkOut: 'Çıkış',
@@ -460,8 +442,6 @@ export const tr = {
       viewRequests: 'Taleplerime git',
       overlap: 'Bu tarihler mevcut talebinizle çakışıyor.',
       outOfYear: 'Bu tarih kullanım yılının dışında.',
-      prevMonth: 'Önceki ay',
-      nextMonth: 'Sonraki ay',
     },
     requests: {
       title: 'Taleplerim',
