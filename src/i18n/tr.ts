@@ -60,7 +60,7 @@ export const tr = {
     heroLead: { before: 'Villanız. Tatiliniz. ', accent: 'Kulübünüz.' },
     heroSub: 'Tatilinizi düşünmeyin. Sadece nereye gideceğinize karar verin.',
     heroVillas: 'Villaları keşfet',
-    heroCoords: '36°15′ K · 29°24′ D',
+    heroCoords: '36°15′ K · 29°20′ D',
     heroRange: 'Villa 101 — 105',
     heroLine: 'Villanız. Tatiliniz. Kulübünüz.',
     storyTitle: { before: 'Sıradan tatillerin ötesinde, ', accent: 'ayrıcalıklı', after: ' bir yaşam deneyimi.' },
