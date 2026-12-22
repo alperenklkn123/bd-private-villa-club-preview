@@ -18,7 +18,6 @@ export const contact = {
     'Selenium Retro Aşçıoğlu A Blok No: 182',
     'Bakırköy / İstanbul',
   ],
-  company: 'SOTA Group Eğitim Danışmanlık İnşaat Ltd. Şti.',
 }
 
 export function whatsappLink(message: string) {

@@ -3,7 +3,6 @@ import { useLang } from '../i18n/LangContext'
 import { LogoFull } from './Logo'
 import { LangSwitch } from './Header'
 import { ContactDetails } from './ContactDetails'
-import { contact } from '../data/contact'
 import { features } from '../config'
 
 const YEAR = new Date().getFullYear()
@@ -45,7 +44,7 @@ export function Footer() {
           <p className="club-footer-slogan">{t.brand.tagline}</p>
         </div>
         <div className="club-footer-bottom">
-          <p>© {YEAR} {t.footer.rights} · {contact.company}</p>
+          <p>© {YEAR} {t.footer.rights}</p>
         </div>
       </div>
     </footer>
