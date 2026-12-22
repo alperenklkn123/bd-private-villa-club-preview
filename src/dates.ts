@@ -1,3 +1,5 @@
+import { localeOf, type Lang } from './i18n/lang'
+
 /** Date helpers on plain "YYYY-MM-DD" strings, computed in UTC to avoid TZ drift. */
 export function toUTC(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
@@ -21,8 +23,8 @@ export function overlaps(aStart: string, aEnd: string, bStart: string, bEnd: str
   return aStart < bEnd && bStart < aEnd
 }
 
-export function formatDate(iso: string, lang: string, opts?: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {
+export function formatDate(iso: string, lang: Lang, opts?: Intl.DateTimeFormatOptions) {
+  return new Intl.DateTimeFormat(localeOf(lang), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -31,23 +33,23 @@ export function formatDate(iso: string, lang: string, opts?: Intl.DateTimeFormat
   }).format(new Date(toUTC(iso)))
 }
 
-export function formatRange(start: string, end: string, lang: string) {
+export function formatRange(start: string, end: string, lang: Lang) {
   const short: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }
   return `${formatDate(start, lang, short)} – ${formatDate(end, lang)}`
 }
 
-export function monthLabel(year: number, monthIndex: number, lang: string) {
-  return new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {
+export function monthLabel(year: number, monthIndex: number, lang: Lang) {
+  return new Intl.DateTimeFormat(localeOf(lang), {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(year, monthIndex, 1)))
 }
 
-export function weekdayLabels(lang: string) {
+export function weekdayLabels(lang: Lang) {
   // 2024-01-01 was a Monday.
   return Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {
+    new Intl.DateTimeFormat(localeOf(lang), {
       weekday: 'short',
       timeZone: 'UTC',
     }).format(new Date(Date.UTC(2024, 0, 1 + i))),

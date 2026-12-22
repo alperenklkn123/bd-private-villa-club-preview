@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
+import { localeOf, type Lang } from '../i18n/lang'
 import { getPackage, packages, type PackageId } from '../data/packages'
 import { addDays, formatDate, isoOf, toUTC } from '../dates'
 
@@ -23,11 +24,13 @@ function weeksByMonth(year: number): Week[][] {
 }
 
 /** "21 – 28 Haziran" within a month, "28 Haz – 5 Tem" across two. */
-function weekRange(start: string, end: string, lang: string) {
+function weekRange(start: string, end: string, lang: Lang) {
   const sameMonth = start.slice(0, 7) === end.slice(0, 7)
   const d = (iso: string, month: 'short' | 'long' | undefined) =>
     formatDate(iso, lang, { day: 'numeric', month, year: undefined })
-  return sameMonth ? `${Number(start.slice(8, 10))} – ${d(end, 'long')}` : `${d(start, 'short')} – ${d(end, 'short')}`
+  // German writes the day as an ordinal: "21. – 28. Juni"
+  const firstDay = `${Number(start.slice(8, 10))}${lang === 'de' ? '.' : ''}`
+  return sameMonth ? `${firstDay} – ${d(end, 'long')}` : `${d(start, 'short')} – ${d(end, 'short')}`
 }
 
 /** A sample selection so the planner opens looking alive (Gold: early summer and early autumn). */
@@ -63,7 +66,7 @@ export function WeekPlanner() {
   }
 
   const monthName = (m: number) =>
-    new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { month: 'long', timeZone: 'UTC' }).format(
+    new Intl.DateTimeFormat(localeOf(lang), { month: 'long', timeZone: 'UTC' }).format(
       new Date(Date.UTC(YEAR, m, 1)),
     )
 
