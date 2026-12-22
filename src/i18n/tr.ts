@@ -146,6 +146,16 @@ export const tr = {
     yes: 'Var',
     no: 'Yok',
     location: 'Konum',
+    calendar: {
+      title: 'Doluluk takvimi',
+      free: 'Boş',
+      full: 'Dolu',
+      prev: 'Önceki ay',
+      next: 'Sonraki ay',
+      loading: 'Takvim yükleniyor…',
+      error: 'Takvim şu anda yüklenemedi. Güncel durum için bize ulaşın.',
+      note: 'Takvim bilgi amaçlıdır. Tarihinizi ekibimiz teyit eder.',
+    },
     locationText:
       'Kalkan, Antalya’nın Kaş ilçesine bağlı, Akdeniz kıyısında bir sahil kasabasıdır. Villanın konumunu haritada görebilirsiniz.',
     aboutTitle: 'Villa hakkında',

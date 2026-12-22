@@ -1839,6 +1839,132 @@ main.has-hero {
   }
 }
 
+/* ---------- Villa detail: occupancy calendar ---------- */
+.vcal {
+  position: relative;
+  container-type: inline-size;
+  margin-top: 18px;
+  padding: 22px 22px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.vcal-status {
+  margin-top: 12px;
+}
+
+.vcal-nav {
+  position: absolute;
+  inset: 16px 14px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.vcal-nav .icon-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.vcal-months {
+  display: grid;
+  gap: 36px;
+}
+
+/* One month where there is no room for two */
+.vcal-month + .vcal-month {
+  display: none;
+}
+
+@container (min-width: 560px) {
+  .vcal-months {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vcal-month + .vcal-month {
+    display: block;
+  }
+}
+
+.vcal-name {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 34px;
+  text-align: center;
+}
+
+.vcal-name::first-letter {
+  text-transform: uppercase;
+}
+
+.vcal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.vcal-wd {
+  padding-bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.vcal-day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcal-day.is-past {
+  color: #a9a49c;
+}
+
+.vcal-day.is-free,
+.vcal-key.is-free {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.vcal-day.is-full,
+.vcal-key.is-full {
+  background: var(--anthracite);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.vcal-day.is-full {
+  text-decoration: line-through;
+}
+
+.vcal-legend {
+  display: flex;
+  gap: 22px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.vcal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vcal-key {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+}
+
+.vcal-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* ---------- Villa detail: map ---------- */
 .map-card {
   margin: 18px 0 0;

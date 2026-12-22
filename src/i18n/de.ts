@@ -150,6 +150,16 @@ export const de: Dict = {
     yes: 'Ja',
     no: 'Nein',
     location: 'Lage',
+    calendar: {
+      title: 'Belegungskalender',
+      free: 'Frei',
+      full: 'Belegt',
+      prev: 'Vorheriger Monat',
+      next: 'Nächster Monat',
+      loading: 'Kalender wird geladen …',
+      error: 'Der Kalender konnte nicht geladen werden. Bitte fragen Sie uns nach freien Terminen.',
+      note: 'Der Kalender dient nur zur Information. Unser Team bestätigt Ihren Termin.',
+    },
     locationText:
       'Kalkan ist ein Küstenort am Mittelmeer im Landkreis Kaş, Provinz Antalya. Wo die Villa liegt, sehen Sie auf der Karte.',
     aboutTitle: 'Über die Villa',
