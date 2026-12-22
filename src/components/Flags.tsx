@@ -43,3 +43,25 @@ export function FlagGB({ className }: FlagProps) {
     </svg>
   )
 }
+
+/** Germany: three equal bands (official RAL colours as sRGB). */
+export function FlagDE({ className }: FlagProps) {
+  return (
+    <svg viewBox="0 0 30 30" className={className} aria-hidden="true">
+      <rect width="30" height="10" fill="#000" />
+      <rect y="10" width="30" height="10" fill="#D00" />
+      <rect y="20" width="30" height="10" fill="#FFCE00" />
+    </svg>
+  )
+}
+
+/** Russia: three equal bands. */
+export function FlagRU({ className }: FlagProps) {
+  return (
+    <svg viewBox="0 0 30 30" className={className} aria-hidden="true">
+      <rect width="30" height="10" fill="#fff" />
+      <rect y="10" width="30" height="10" fill="#0039A6" />
+      <rect y="20" width="30" height="10" fill="#D52B1E" />
+    </svg>
+  )
+}

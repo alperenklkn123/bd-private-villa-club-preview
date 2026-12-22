@@ -1,43 +1,90 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, usePath } from '../router'
-import { useLang, type Lang } from '../i18n/LangContext'
+import { useLang } from '../i18n/LangContext'
+import { LANGS, type Lang } from '../i18n/lang'
 import { useMember } from '../member/MemberContext'
 import { features } from '../config'
 import { Logo } from './Logo'
 import { IconClose, IconMenu } from './Icons'
-import { FlagGB, FlagTR } from './Flags'
+import { FlagDE, FlagGB, FlagRU, FlagTR } from './Flags'
 import { hasImageHero } from '../lib/heroPages'
 import { toneUnder, type Tone } from '../lib/headerTone'
 
 const PHONE = '(max-width: 899px)'
 
-const FLAGS: { lang: Lang; name: string; Flag: typeof FlagTR }[] = [
-  { lang: 'tr', name: 'Türkçe', Flag: FlagTR },
-  { lang: 'en', name: 'English', Flag: FlagGB },
-]
+const CODE: Record<Lang, string> = { tr: 'TR', en: 'EN', de: 'DE', ru: 'RU' }
 
-/** Phones and tablets: a glass capsule with two flag coins; a gold ring slides to the active one. */
-function FlagSwitch() {
+const FLAGS: Record<Lang, typeof FlagTR> = { tr: FlagTR, en: FlagGB, de: FlagDE, ru: FlagRU }
+
+/** Header: the active flag as a coin; it opens a small list with all languages. */
+function LangMenu() {
   const { t, lang, setLang } = useLang()
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const Active = FLAGS[lang]
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
+    }
+    window.addEventListener('pointerdown', onPointer)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
   return (
-    <div className="flag-switch" role="group" aria-label={t.nav.language} data-lang={lang}>
-      <span className="flag-thumb" aria-hidden="true" />
-      {FLAGS.map(({ lang: l, name, Flag }) => (
-        <button
-          key={l}
-          type="button"
-          lang={l}
-          className={lang === l ? 'active' : ''}
-          aria-pressed={lang === l}
-          aria-label={name}
-          title={name}
-          onClick={() => setLang(l)}
-        >
-          <span className="flag-coin">
-            <Flag className="flag" />
-          </span>
-        </button>
-      ))}
+    <div
+      className="lang-menu"
+      ref={root}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
+      <button
+        ref={toggle}
+        type="button"
+        className="lang-menu-toggle"
+        aria-expanded={open}
+        aria-controls="lang-menu-list"
+        aria-label={`${t.nav.language}: ${LANGS.find((l) => l.lang === lang)?.name}`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="flag-coin"><Active className="flag" /></span>
+        <span className="lang-menu-code">{CODE[lang]}</span>
+        <span className="lang-menu-caret" aria-hidden="true" />
+      </button>
+      <ul id="lang-menu-list" className="lang-menu-list" hidden={!open}>
+        {LANGS.map(({ lang: l, name }) => {
+          const Flag = FLAGS[l]
+          return (
+            <li key={l}>
+              <button
+                type="button"
+                lang={l}
+                aria-pressed={lang === l}
+                onClick={() => {
+                  setLang(l)
+                  setOpen(false)
+                  toggle.current?.focus({ preventScroll: true })
+                }}
+              >
+                <span className="flag-coin"><Flag className="flag" /></span>
+                {name}
+              </button>
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }
@@ -46,15 +93,17 @@ export function LangSwitch({ className = '' }: { className?: string }) {
   const { t, lang, setLang } = useLang()
   return (
     <div className={`lang-switch ${className}`} role="group" aria-label={t.nav.language}>
-      {(['tr', 'en'] as Lang[]).map((l) => (
+      {LANGS.map(({ lang: l, name }) => (
         <button
           key={l}
           type="button"
+          aria-label={name}
+          title={name}
           className={lang === l ? 'active' : ''}
           aria-pressed={lang === l}
           onClick={() => setLang(l)}
         >
-          {l.toUpperCase()}
+          {CODE[l]}
         </button>
       ))}
     </div>
@@ -139,7 +188,7 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <LangSwitch className="desktop-only" />
+          <LangMenu />
           {features.memberPanel && (
             <Link to={memberTo} className="header-member desktop-only">
               {signedIn ? t.nav.memberPanel : t.nav.member}
@@ -148,7 +197,6 @@ export function Header() {
           <Link to="/bilgi-talebi" className="btn btn-pill btn-sm header-cta desktop-only">
             {t.nav.inquiryShort}
           </Link>
-          <FlagSwitch />
           <button
             type="button"
             className="menu-toggle"
