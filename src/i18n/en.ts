@@ -61,7 +61,7 @@ export const en: Dict = {
     heroLead: { before: 'Your Villa. Your Holiday. ', accent: 'Your Club.' },
     heroSub: 'Don’t worry about your holiday. Just decide where to go.',
     heroVillas: 'Explore the villas',
-    heroCoords: '36°15′ N · 29°24′ E',
+    heroCoords: '36°15′ N · 29°20′ E',
     heroRange: 'Villa 101 — 105',
     heroLine: 'Your Villa. Your Holiday. Your Club.',
     storyTitle: { before: 'Beyond the ordinary holiday, a ', accent: 'privileged', after: ' way of living.' },

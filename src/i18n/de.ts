@@ -64,7 +64,7 @@ export const de: Dict = {
     heroLead: { before: 'Ihre Villa. Ihr Urlaub. ', accent: 'Ihr Club.' },
     heroSub: 'Machen Sie sich keine Gedanken um Ihren Urlaub. Entscheiden Sie nur, wohin es geht.',
     heroVillas: 'Villen entdecken',
-    heroCoords: '36°15′ N · 29°24′ O',
+    heroCoords: '36°15′ N · 29°20′ O',
     heroRange: 'Villa 101 — 105',
     heroLine: 'Ihre Villa. Ihr Urlaub. Ihr Club.',
     storyTitle: { before: 'Mehr als gewöhnlicher Urlaub: ein ', accent: 'exklusives', after: ' Lebensgefühl.' },
