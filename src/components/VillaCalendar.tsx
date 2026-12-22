@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { isoOf, monthLabel, todayISO, weekdayLabels } from '../dates'
-import { loadOccupancy, type Stay } from '../data/occupancy'
+import { occupancy, type Stay } from '../data/occupancy'
 import { IconChevronL, IconChevronR } from './Icons'
 
 /** How far ahead visitors can look, counting the current month. */
@@ -38,23 +38,11 @@ function Month({ year, month, stays, today }: { year: number; month: number; sta
   )
 }
 
-/** Which days this villa is taken. Never shows days as free unless the data really arrived. */
+/** Which days this villa is taken, month by month. */
 export function VillaCalendar({ villaId }: { villaId: string }) {
   const { t } = useLang()
   const c = t.villas.calendar
-  const [state, setState] = useState<'loading' | 'error' | Record<string, Stay[]>>('loading')
   const [offset, setOffset] = useState(0)
-
-  useEffect(() => {
-    let live = true
-    loadOccupancy().then(
-      (data) => live && setState(data),
-      () => live && setState('error'),
-    )
-    return () => {
-      live = false
-    }
-  }, [villaId])
 
   const today = todayISO()
   const at = (n: number) => {
@@ -65,31 +53,27 @@ export function VillaCalendar({ villaId }: { villaId: string }) {
   return (
     <div className="detail-block">
       <h2 className="h-sub">{c.title}</h2>
-      {typeof state === 'string' ? (
-        <p className="vcal-status" role="status">{state === 'error' ? c.error : c.loading}</p>
-      ) : (
-        <div className="vcal">
-          <div className="vcal-nav">
-            <button type="button" className="icon-btn" disabled={offset === 0} onClick={() => setOffset((o) => o - 1)} aria-label={c.prev}>
-              <IconChevronL />
-            </button>
-            <button type="button" className="icon-btn" disabled={offset >= MONTHS_AHEAD - 2} onClick={() => setOffset((o) => o + 1)} aria-label={c.next}>
-              <IconChevronR />
-            </button>
-          </div>
-          <div className="vcal-months" aria-live="polite">
-            {[0, 1].map((n) => {
-              const m = at(offset + n)
-              return <Month key={`${m.year}-${m.month}`} {...m} stays={state[villaId] ?? []} today={today} />
-            })}
-          </div>
-          <div className="vcal-legend">
-            <span><i className="vcal-key is-free" /> {c.free}</span>
-            <span><i className="vcal-key is-full" /> {c.full}</span>
-          </div>
-          <p className="vcal-note">{c.note}</p>
+      <div className="vcal">
+        <div className="vcal-nav">
+          <button type="button" className="icon-btn" disabled={offset === 0} onClick={() => setOffset((o) => o - 1)} aria-label={c.prev}>
+            <IconChevronL />
+          </button>
+          <button type="button" className="icon-btn" disabled={offset >= MONTHS_AHEAD - 2} onClick={() => setOffset((o) => o + 1)} aria-label={c.next}>
+            <IconChevronR />
+          </button>
         </div>
-      )}
+        <div className="vcal-months" aria-live="polite">
+          {[0, 1].map((n) => {
+            const m = at(offset + n)
+            return <Month key={`${m.year}-${m.month}`} {...m} stays={occupancy[villaId] ?? []} today={today} />
+          })}
+        </div>
+        <div className="vcal-legend">
+          <span><i className="vcal-key is-free" /> {c.free}</span>
+          <span><i className="vcal-key is-full" /> {c.full}</span>
+        </div>
+        <p className="vcal-note">{c.note}</p>
+      </div>
     </div>
   )
 }

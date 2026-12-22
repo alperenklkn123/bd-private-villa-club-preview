@@ -10,7 +10,6 @@ import { PageHero, Spec } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
 import { VillaGallery } from '../components/VillaGallery'
 import { VillaCalendar } from '../components/VillaCalendar'
-import { hasOccupancy } from '../data/occupancy'
 import { IconBack, IconBath, IconBed, IconCamera, IconGrill, IconGuests, IconHeat, IconJacuzzi, IconPin, IconPool, IconSea } from '../components/Icons'
 import { NotFound } from './NotFound'
 
@@ -99,7 +98,7 @@ export function VillaDetail({ id }: { id: string }) {
               </ul>
             </div>
 
-            {hasOccupancy && <VillaCalendar key={villa.id} villaId={villa.id} />}
+            <VillaCalendar key={villa.id} villaId={villa.id} />
 
             <div className="detail-block">
               <h2 className="h-sub">{t.villas.location}</h2>

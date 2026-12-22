@@ -1850,10 +1850,6 @@ main.has-hero {
   background: rgba(255, 255, 255, 0.9);
 }
 
-.vcal-status {
-  margin-top: 12px;
-}
-
 .vcal-nav {
   position: absolute;
   inset: 16px 14px auto;

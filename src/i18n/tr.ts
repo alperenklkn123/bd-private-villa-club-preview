@@ -152,8 +152,6 @@ export const tr = {
       full: 'Dolu',
       prev: 'Önceki ay',
       next: 'Sonraki ay',
-      loading: 'Takvim yükleniyor…',
-      error: 'Takvim şu anda yüklenemedi. Güncel durum için bize ulaşın.',
       note: 'Takvim bilgi amaçlıdır. Tarihinizi ekibimiz teyit eder.',
     },
     locationText:
