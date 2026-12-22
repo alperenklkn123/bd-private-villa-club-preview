@@ -38,10 +38,12 @@ export function getVilla(id: string) {
 export interface Destination {
   id: string
   active: boolean
+  /** Bu destinasyondaki villaların harita konumu; yoksa villa sayfasında harita çıkmaz. */
+  location?: { lat: number; lng: number }
 }
 
 export const destinations: Destination[] = [
-  { id: 'kalkan', active: true },
+  { id: 'kalkan', active: true, location: { lat: 36.247879, lng: 29.3352833 } },
   { id: 'greece', active: false },
   { id: 'spain', active: false },
   { id: 'thailand', active: false },

@@ -3,7 +3,7 @@ import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
 import { features as siteFeatures } from '../config'
-import { getVilla, villas } from '../data/villas'
+import { destinations, getVilla, villas } from '../data/villas'
 import { villaCover, villaMedia } from '../data/media'
 import { Lightbox } from '../components/Lightbox'
 import { PageHero, Spec } from '../components/Blocks'
@@ -11,6 +11,15 @@ import { VillaRail } from '../components/VillaRail'
 import { VillaGallery } from '../components/VillaGallery'
 import { IconBack, IconBath, IconBed, IconCamera, IconGrill, IconGuests, IconHeat, IconJacuzzi, IconPin, IconPool, IconSea } from '../components/Icons'
 import { NotFound } from './NotFound'
+
+/**
+ * Static OpenStreetMap view centred on the villa; .map-pin sits at its centre.
+ * On desktop it is wide enough to show Gelemiş and Kalkan for orientation.
+ */
+function mapEmbedUrl({ lat, lng }: { lat: number; lng: number }) {
+  const bbox = [lng - 0.072, lat - 0.03, lng + 0.072, lat + 0.03].map((n) => n.toFixed(5)).join(',')
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik`
+}
 
 export function VillaDetail({ id }: { id: string }) {
   const { t } = useLang()
@@ -22,6 +31,8 @@ export function VillaDetail({ id }: { id: string }) {
 
   const name = t.common.villaName(villa.id)
   const media = (villaMedia[villa.id] ?? []).filter((item) => item.src)
+  const location = destinations.find((d) => d.id === villa.destinationId)?.location
+  const place = t.destinations[villa.destinationId as keyof typeof t.destinations] ?? villa.destinationId
   const cover = villaCover(villa.id)
   const others = villas.filter((v) => v.id !== villa.id).slice(0, 3)
   const features = [
@@ -89,36 +100,38 @@ export function VillaDetail({ id }: { id: string }) {
             <div className="detail-block">
               <h2 className="h-sub">{t.villas.location}</h2>
               <p>{t.villas.locationText}</p>
-              <figure className="map-card">
-                <div className="map-frame">
-                  <iframe
-                    title={`${t.villas.location} — Kalkan`}
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=29.3655%2C36.2420%2C29.4655%2C36.2900&layer=mapnik&marker=36.2655%2C29.4140"
-                    loading="lazy"
-                    tabIndex={-1}
-                    referrerPolicy="no-referrer"
-                  />
-                  <span className="map-pin" aria-hidden="true">
-                    <IconPin width={22} height={22} />
-                  </span>
-                </div>
-                <figcaption>
-                  <span>
-                    {t.ui.villa.mapCaption}{' '}
-                    <span className="map-credit">
-                      © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+              {location && (
+                <figure className="map-card">
+                  <div className="map-frame">
+                    <iframe
+                      title={`${t.villas.location} — ${place}`}
+                      src={mapEmbedUrl(location)}
+                      loading="lazy"
+                      tabIndex={-1}
+                      referrerPolicy="no-referrer"
+                    />
+                    <span className="map-pin" aria-hidden="true">
+                      <IconPin width={22} height={22} />
                     </span>
-                  </span>
-                  <a
-                    className="text-link"
-                    href="https://www.google.com/maps/search/?api=1&query=Kalkan%2C%20Ka%C5%9F%2C%20Antalya"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.ui.villa.mapOpen}
-                  </a>
-                </figcaption>
-              </figure>
+                  </div>
+                  <figcaption>
+                    <span>
+                      {t.ui.villa.mapCaption}{' '}
+                      <span className="map-credit">
+                        © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+                      </span>
+                    </span>
+                    <a
+                      className="text-link"
+                      href={`https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t.ui.villa.mapOpen}
+                    </a>
+                  </figcaption>
+                </figure>
+              )}
             </div>
           </div>
 
