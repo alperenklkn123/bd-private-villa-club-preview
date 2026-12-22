@@ -336,21 +336,6 @@ export const de: Dict = {
     contactText: 'Sie erreichen uns auch telefonisch, per WhatsApp oder über Instagram.',
   },
   ui: {
-    planner: {
-      eyebrow: 'Planen Sie Ihre Wochen',
-      title: 'Wie sieht Ihr Jahr aus?',
-      text: 'Wählen Sie Ihre Mitgliedschaft und markieren Sie Ihre Urlaubswochen im Kalender. So sehen Sie ein Mitgliedsjahr auf einen Blick.',
-      year: (y: number) => `Kalender ${y}`,
-      selected: (n: number, max: number) => `${n} von ${max} ${max === 1 ? 'Woche' : 'Wochen'} gewählt`,
-      hint: 'Wählen Sie eine Woche im Kalender.',
-      full: 'Sie haben alle Wochen dieser Mitgliedschaft gewählt.',
-      clear: 'Entfernen',
-      yourWeeks: 'Ihre Wochen',
-      fiveYears: (w: number) => `Insgesamt ${w} Wochen in fünf Jahren`,
-      cta: 'Mit diesem Plan anfragen',
-      note: 'Dieser Plan ist keine Buchung. Urlaubswochen beginnen am Samstag; Verfügbarkeit und Saisonzeiten regelt der Mitgliedsvertrag.',
-      week: (range: string) => `Woche: ${range}`,
-    },
     contact: {
       label: 'Schreiben Sie uns',
       office: 'Büro',

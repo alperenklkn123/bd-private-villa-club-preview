@@ -3315,110 +3315,6 @@ main.is-home {
   font-size: 20px;
 }
 
-/* Calendar */
-.cal {
-  max-width: 460px;
-  margin: 16px 0;
-}
-
-.cal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.cal-month {
-  font-family: var(--serif);
-  font-size: 22px;
-  text-transform: capitalize;
-}
-
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-}
-
-.cal-wd {
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 6px 0;
-}
-
-.cal-day {
-  aspect-ratio: 1;
-  min-height: 40px;
-  border: 0;
-  background: transparent;
-  font-size: 14px;
-  border-radius: 2px;
-  transition: background 0.15s;
-}
-
-.cal-day:hover:not(:disabled) {
-  background: var(--cream);
-}
-
-.cal-day:disabled {
-  color: #b9b4ad;
-  cursor: not-allowed;
-}
-
-.cal-day.in-range {
-  background: var(--cream-2);
-  color: var(--ink);
-}
-
-.cal-day.is-start,
-.cal-day.is-end {
-  background: var(--anthracite);
-  color: var(--white);
-}
-
-.cal-day.is-end {
-  background: var(--smoke-2);
-}
-
-.cal-day.is-own {
-  background: repeating-linear-gradient(135deg, #efe6d3 0 4px, #f7f2e8 4px 8px);
-  color: var(--gold-ink);
-  text-decoration: line-through;
-}
-
-.cal-legend {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-.cal-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.lg {
-  width: 14px;
-  height: 14px;
-  display: inline-block;
-}
-
-.lg-range {
-  background: var(--cream-2);
-  box-shadow: inset 3px 0 0 var(--anthracite);
-}
-
-.lg-own {
-  background: repeating-linear-gradient(135deg, #efe6d3 0 3px, #f7f2e8 3px 6px);
-}
-
 /* Guests */
 .guests-step {
   display: grid;
@@ -3687,7 +3583,7 @@ body,
 .spec-value,
 .year-num,
 .date-summary dd,
-.cal-month,
+.vcal-name,
 .member-card-tier,
 .media-caption strong,
 .villa-opt-name {

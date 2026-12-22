@@ -4,7 +4,6 @@ import { useLang } from '../i18n/LangContext'
 import { packages, paymentPlans, type PackageId, type PaymentPlanId } from '../data/packages'
 import { PackageCard, PageHero, SectionHead } from '../components/Blocks'
 import { IconCheck, IconInfo } from '../components/Icons'
-import { WeekPlanner } from '../components/WeekPlanner'
 import { villaCover } from '../data/media'
 
 export function Packages() {
@@ -35,8 +34,6 @@ export function Packages() {
           ))}
         </div>
       </section>
-
-      <WeekPlanner />
 
       <section className="section section-cream">
         <div className="container narrow">
