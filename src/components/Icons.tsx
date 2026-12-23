@@ -40,6 +40,9 @@ export const IconGrill = (p: P) => (
 export const IconPhone = (p: P) => (
   <svg {...base} {...p}><path d="M5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 7.7 7.7l1.3-2 4 1.5v3A2 2 0 0 1 18.5 21 16.5 16.5 0 0 1 3 5.5 2 2 0 0 1 5 3.5Z" /></svg>
 )
+export const IconMail = (p: P) => (
+  <svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+)
 export const IconInstagram = (p: P) => (
   <svg {...base} {...p}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></svg>
 )

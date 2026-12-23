@@ -266,7 +266,7 @@ export const en: Dict = {
       },
       {
         q: 'How much is membership?',
-        a: 'For membership fees and payment plans, call us or send us a message on Instagram.',
+        a: 'For membership fees and payment plans, call us, email us or send us a message on Instagram.',
       },
       {
         q: 'Why should I buy a membership?',
@@ -308,7 +308,7 @@ export const en: Dict = {
     eyebrow: 'Enquiry',
     title: 'Get to know the club',
     intro:
-      'For memberships, payment options and terms, reach us by phone or on Instagram. No obligation to purchase.',
+      'For memberships, payment options and terms, reach us by phone, email or Instagram. No obligation to purchase.',
     name: 'Full name',
     phone: 'Phone',
     email: 'Email',
@@ -324,13 +324,14 @@ export const en: Dict = {
     reachPkg: (name: string) => `Call us to learn more about the ${name} membership.`,
     reachVilla: (id: string) => `Call us to learn more about Villa ${id}.`,
     call: (n: string) => `Call ${n}`,
+    emailUs: 'Send us an email',
     instagram: 'Message us on Instagram',
     again: 'Show the form again',
     required: 'This field is required',
     invalidEmail: 'Enter a valid email address',
     consentRequired: 'Consent is required to continue',
     contactTitle: 'Contact',
-    contactText: 'You can also reach us by phone, WhatsApp or Instagram.',
+    contactText: 'You can also reach us by phone, WhatsApp, email or Instagram.',
   },
   ui: {
     contact: {
