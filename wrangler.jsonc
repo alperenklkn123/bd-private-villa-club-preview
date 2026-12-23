@@ -1,0 +1,15 @@
+{
+  // Cloudflare hosting: the built site in dist/ is served as static files, no server code.
+  // The name must match the Worker's name in the Cloudflare dashboard.
+  "name": "bd-private-villa-club",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./dist",
+    // Pages live behind "#/", so any other path simply opens the site.
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "bdprivatevillaclub.com", "custom_domain": true },
+    { "pattern": "www.bdprivatevillaclub.com", "custom_domain": true }
+  ]
+}
