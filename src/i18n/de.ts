@@ -72,7 +72,7 @@ export const de: Dict = {
       'Nie wieder jedes Jahr eine neue Villa suchen, Preise vergleichen und das Urlaubsbudget von vorn planen. Mit einer Mitgliedschaft im BD Private Villa Club planen Sie Ihren Jahresurlaub im Voraus und genießen das für Sie reservierte Nutzungsrecht in ausgewählten Villenanlagen.',
     storyFacts: [
       { value: '5 Jahre', label: 'Laufzeit' },
-      { value: '5 Villen', label: 'in Kalkan' },
+      { value: 'Kalkan', label: 'erstes Ziel' },
       { value: '1–3 Wochen', label: 'jedes Jahr' },
     ],
     storyCta: 'Zur Mitgliedschaft',

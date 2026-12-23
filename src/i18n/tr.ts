@@ -68,7 +68,7 @@ export const tr = {
       'Her yıl tatil için yeniden villa aramak, fiyat karşılaştırmak ve konaklama bütçesini baştan oluşturmak zorunda kalmayın. BD Private Villa Club üyeliğiyle yıllık tatil planınızı önceden yapın; seçkin villa tesislerinde size ayrılan kullanım hakkının keyfini çıkarın.',
     storyFacts: [
       { value: '5 yıl', label: 'üyelik' },
-      { value: '5 villa', label: 'Kalkan’da' },
+      { value: 'Kalkan', label: 'ilk durak' },
       { value: '1–3 hafta', label: 'her yıl' },
     ],
     storyCta: 'Üyelik hakkında',

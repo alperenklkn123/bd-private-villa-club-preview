@@ -69,7 +69,7 @@ export const en: Dict = {
       'No more searching for a villa, comparing prices and building your accommodation budget from scratch every year. With a BD Private Villa Club membership you plan your yearly holiday in advance and enjoy the usage right reserved for you in select villa resorts.',
     storyFacts: [
       { value: '5 years', label: 'membership' },
-      { value: '5 villas', label: 'in Kalkan' },
+      { value: 'Kalkan', label: 'first stop' },
       { value: '1–3 weeks', label: 'every year' },
     ],
     storyCta: 'About membership',
