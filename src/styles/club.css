@@ -2323,6 +2323,8 @@ main > .home-packages {
 
 .story-arch .story-arch-media {
   height: auto;
+  /* Keeps the changing photos' z-index inside the frame, below the facts card */
+  isolation: isolate;
   aspect-ratio: 4 / 5;
   border-radius: 50cqi 50cqi 20px 20px;
   overflow: hidden;
@@ -2370,6 +2372,28 @@ main > .home-packages {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* Narrowest phones: the longer English, German and Russian facts need the room */
+@media (max-width: 359px) {
+  .story-card {
+    left: 2%;
+    right: 2%;
+    padding: 16px 4px;
+  }
+
+  .story-fact {
+    padding: 0 4px;
+  }
+
+  .story-fact strong {
+    font-size: 18px;
+  }
+
+  .story-fact span {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
 }
 
 @media (min-width: 900px) {
