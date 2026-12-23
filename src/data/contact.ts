@@ -3,13 +3,13 @@
  *
  * whatsapp: ülke koduyla, yalnızca rakam (ör. '905321234567').
  * Boş kaldığı sürece sağ alttaki düğme WhatsApp yerine bilgi formuna gider.
+ * phones: sitede yalnızca 0850'li numara kullanılır (arama ve WhatsApp), 23 Aralık 2026 kararı.
  * email: kulübün Gmail kutusuna yönlenir (Cloudflare Email Routing); boşken sitede gösterilmez.
  */
 export const contact = {
   whatsapp: '908505102185',
   phones: [
     { display: '+90 850 510 21 85', tel: '+908505102185' },
-    { display: '+90 532 366 25 89', tel: '+905323662589' },
   ],
   email: 'info@bdprivatevillaclub.com',
   instagram: 'bdprivatevillaclub',
