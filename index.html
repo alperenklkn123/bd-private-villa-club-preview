@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="%ROBOTS%" />
+    <link rel="canonical" href="%SITE_URL%" />
     <meta name="theme-color" content="#1C1D1F" />
     <title>BD Private Villa Club — Villanız. Tatiliniz. Kulübünüz.</title>
     <meta
@@ -17,8 +18,7 @@
 
     <!--
       Link preview (WhatsApp, iMessage, Instagram, LinkedIn…). Messaging apps
-      need absolute URLs, so these point at the published GitHub Pages address.
-      Update them if the site moves to its own domain.
+      need absolute URLs; vite.config.ts fills in the address of the build.
     -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BD Private Villa Club" />
@@ -26,13 +26,13 @@
     <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:locale:alternate" content="ru_RU" />
-    <meta property="og:url" content="https://alperenklkn123.github.io/bd-private-villa-club-preview/" />
+    <meta property="og:url" content="%SITE_URL%" />
     <meta property="og:title" content="BD Private Villa Club — Villanız. Tatiliniz. Kulübünüz." />
     <meta
       property="og:description"
       content="Kalkan'daki özel villalarda 5 yıllık tatil üyeliği. Silver, Gold ve Premium paketlerle her yıl 1, 2 ya da 3 hafta."
     />
-    <meta property="og:image" content="https://alperenklkn123.github.io/bd-private-villa-club-preview/og-image.jpg" />
+    <meta property="og:image" content="%SITE_URL%og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BD Private Villa Club — Kalkan'da gün batımında havuzlu villa" />
