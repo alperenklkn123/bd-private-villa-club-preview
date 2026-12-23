@@ -1321,6 +1321,26 @@ html {
   }
 }
 
+/* Very narrow phones (first iPhone SE, folded Galaxy Fold): keep the menu button on screen */
+@media (max-width: 359px) {
+  .site-header .header-inner {
+    gap: 4px;
+  }
+
+  .site-header .logo {
+    gap: 8px;
+  }
+
+  .site-header .logo-name {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .site-header .lang-menu {
+    margin-right: 0;
+  }
+}
+
 /* =====================================================================
  * INNER PAGES — photo heroes, villa mosaic, occupancy, map, contact
  * ===================================================================== */
@@ -1379,6 +1399,13 @@ main.has-hero {
   margin: 0;
   max-width: 14ch;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Long German words ("Mitgliedschaften") fit the narrowest phones */
+@media (max-width: 359px) {
+  .page-hero-title {
+    font-size: 42px;
+  }
 }
 
 .page-hero-text {
@@ -1901,6 +1928,11 @@ body.no-scroll .contact-fab {
     backdrop-filter: blur(14px) saturate(1.3);
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+
+  /* Over photos: a light smoke tint, so the white logo also reads on a bright sky */
+  .site-header.is-glass.is-transparent::before {
+    background: rgba(18, 19, 20, 0.42);
   }
 }
 
@@ -2642,6 +2674,24 @@ main > .home-packages {
   margin-top: 16px;
 }
 
+/* Phones: 40px tap area per contact line, icon included (text size unchanged) */
+@media (max-width: 899px) {
+  .contact-list,
+  .club-footer-grid .contact-list {
+    gap: 18px;
+  }
+
+  .contact-list a {
+    position: relative;
+  }
+
+  .contact-list a::before {
+    content: '';
+    position: absolute;
+    inset: -9px -8px -9px -30px;
+  }
+}
+
 /* FAQ answers that are a short list */
 .faq-list {
   margin: 0;
@@ -2663,10 +2713,6 @@ main > .home-packages {
   .club-footer-grid .club-footer-contact {
     grid-column: 1 / -1;
     order: 1;
-  }
-
-  .club-footer-grid .contact-list {
-    gap: 14px;
   }
 }
 

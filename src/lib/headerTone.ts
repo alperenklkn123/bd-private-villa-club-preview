@@ -28,12 +28,13 @@ export function toneUnder(y: number): Tone {
   if (under.matches(PHOTO)) return 'dark'
   // A white card dimmed by the stack's veil never gets darker than mid-grey,
   // where the dark logo still reads better than the light one: use its own colour.
-  // The part of the block right under the header may be a dark panel inside it.
+  // Walk down through everything painted at this point inside the block: a dark
+  // panel, or the photo behind a card's text (.media has a dark background).
   const x = window.innerWidth / 2
-  for (let el: Element | null = document.elementsFromPoint(x, y).find((e) => under!.contains(e)) ?? under; el; el = el.parentElement) {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (!under.contains(el)) continue
     const l = luminance(getComputedStyle(el).backgroundColor)
     if (l !== null) return l < 0.45 ? 'dark' : 'light'
-    if (el === under) break
   }
   return 'light'
 }
