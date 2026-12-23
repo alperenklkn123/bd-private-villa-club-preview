@@ -8,7 +8,7 @@ import { Logo } from './Logo'
 import { IconClose, IconMenu } from './Icons'
 import { FlagDE, FlagGB, FlagRU, FlagTR } from './Flags'
 import { hasImageHero } from '../lib/heroPages'
-import { toneUnder, type Tone } from '../lib/headerTone'
+import { buttonUnder, toneUnder, type Tone } from '../lib/headerTone'
 
 const PHONE = '(max-width: 899px)'
 
@@ -126,6 +126,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches)
   const [tone, setTone] = useState<Tone>('light')
+  const [overButton, setOverButton] = useState(false)
 
   const overHero = hasImageHero(path) && !scrolled && !open
   // Phones: once scrolled, the header is see-through and takes its colours from what is under it.
@@ -145,7 +146,9 @@ export function Header() {
       frame = 0
       setScrolled(window.scrollY > 40)
       const header = document.querySelector<HTMLElement>('.site-header')
-      setTone(toneUnder((header?.offsetHeight ?? 72) / 2))
+      const height = header?.offsetHeight ?? 72
+      setTone(toneUnder(height / 2))
+      setOverButton(buttonUnder(height))
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -179,7 +182,7 @@ export function Header() {
   const memberTo = signedIn ? '/uye/panel' : '/uye'
 
   return (
-    <header className={`site-header ${look} ${glass ? 'is-glass' : ''} ${open ? 'menu-open' : ''}`}>
+    <header className={`site-header ${look} ${glass ? 'is-glass' : ''} ${glass && overButton ? 'over-button' : ''} ${open ? 'menu-open' : ''}`}>
       <div className="header-inner">
         <Logo />
         <nav className="main-nav" aria-label={t.nav.menu}>
