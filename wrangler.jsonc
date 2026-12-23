@@ -11,5 +11,7 @@
   "routes": [
     { "pattern": "bdprivatevillaclub.com", "custom_domain": true },
     { "pattern": "www.bdprivatevillaclub.com", "custom_domain": true }
-  ]
+  ],
+  // Lets Cloudflare publish a trial copy of every pull request.
+  "previews": {}
 }
