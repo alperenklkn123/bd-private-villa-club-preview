@@ -30,4 +30,6 @@ function siteMeta(): Plugin {
 export default defineConfig({
   base: onGitHubPages ? '/bd-private-villa-club-preview/' : '/',
   plugins: [react(), siteMeta()],
+  // Not "assets": some browsers hold a wrong year-long copy of a file from that folder.
+  build: { assetsDir: 'static' },
 })
