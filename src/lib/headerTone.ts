@@ -16,7 +16,8 @@ function luminance(color: string): number | null {
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
 }
 
-export function toneUnder(y: number): Tone {
+/** The page section painted at this height. */
+function blockAt(y: number): HTMLElement | null {
   const blocks = [...document.querySelectorAll<HTMLElement>('main > section, .site-footer')]
   // Later blocks are painted over earlier ones when the stack overlaps them.
   let under: HTMLElement | null = null
@@ -24,6 +25,20 @@ export function toneUnder(y: number): Tone {
     const r = b.getBoundingClientRect()
     if (r.top <= y && r.bottom > y) under = b
   }
+  return under
+}
+
+/** Whether a button is passing behind the header: its dark shape would hide the logo. */
+export function buttonUnder(height: number): boolean {
+  const buttons = blockAt(height / 2)?.querySelectorAll('.btn') ?? []
+  return [...buttons].some((b) => {
+    const r = b.getBoundingClientRect()
+    return r.bottom > 0 && r.top < height
+  })
+}
+
+export function toneUnder(y: number): Tone {
+  const under = blockAt(y)
   if (!under) return 'light'
   if (under.matches(PHOTO)) return 'dark'
   // A white card dimmed by the stack's veil never gets darker than mid-grey,
@@ -33,6 +48,8 @@ export function toneUnder(y: number): Tone {
   const x = window.innerWidth / 2
   for (const el of document.elementsFromPoint(x, y)) {
     if (!under.contains(el)) continue
+    // A button passing by is not the background (see buttonUnder): look behind it.
+    if (el.closest('.btn')) continue
     const l = luminance(getComputedStyle(el).backgroundColor)
     if (l !== null) return l < 0.45 ? 'dark' : 'light'
   }
