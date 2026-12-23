@@ -117,6 +117,8 @@ export function Header() {
   // Menu is tied to the path it was opened on, so navigating closes it.
   const [openAt, setOpenAt] = useState<string | null>(null)
   const open = openAt === path
+  // Forget it once the path changes, or going Back to that page would reopen the menu.
+  if (openAt !== null && !open) setOpenAt(null)
   const setOpen = (v: boolean | ((o: boolean) => boolean)) => {
     const next = typeof v === 'function' ? v(open) : v
     setOpenAt(next ? path : null)
@@ -212,20 +214,21 @@ export function Header() {
 
       <div id="mobile-menu" className={`mobile-menu ${open ? 'open' : ''}`} hidden={!open}>
         <nav aria-label={t.nav.menu}>
-          <Link to="/" className={path === '/' ? 'active' : ''}>{t.nav.home}</Link>
+          {/* Links close the menu themselves: the current page's own link changes no path. */}
+          <Link to="/" className={path === '/' ? 'active' : ''} onClick={() => setOpen(false)}>{t.nav.home}</Link>
           {items.map((i) => (
-            <Link key={i.to} to={i.to} className={isActive(i.to) ? 'active' : ''}>
+            <Link key={i.to} to={i.to} className={isActive(i.to) ? 'active' : ''} onClick={() => setOpen(false)}>
               {i.label}
             </Link>
           ))}
         </nav>
         <div className="mobile-menu-foot">
           {features.memberPanel ? (
-            <Link to={memberTo} className="btn btn-pill btn-ink btn-block">
+            <Link to={memberTo} className="btn btn-pill btn-ink btn-block" onClick={() => setOpen(false)}>
               {signedIn ? t.nav.memberPanel : t.nav.member}
             </Link>
           ) : (
-            <Link to="/bilgi-talebi" className="btn btn-pill btn-ink btn-block">
+            <Link to="/bilgi-talebi" className="btn btn-pill btn-ink btn-block" onClick={() => setOpen(false)}>
               {t.nav.inquiryShort}
             </Link>
           )}
