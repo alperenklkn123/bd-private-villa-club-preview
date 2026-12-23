@@ -4,7 +4,7 @@ import { useQuery } from '../router'
 import { packages, type PackageId } from '../data/packages'
 import { PageHero } from '../components/Blocks'
 import { villaCover } from '../data/media'
-import { IconCheck, IconInstagram, IconPhone } from '../components/Icons'
+import { IconCheck, IconInstagram, IconMail, IconPhone } from '../components/Icons'
 import { ContactDetails } from '../components/ContactDetails'
 import { contact } from '../data/contact'
 import { features } from '../config'
@@ -84,6 +84,11 @@ export function Inquiry() {
                     <IconPhone width={18} height={18} /> {t.inquiry.call(p.display)}
                   </a>
                 ))}
+                {contact.email && (
+                  <a href={`mailto:${contact.email}`} className="btn btn-block btn-line">
+                    <IconMail width={18} height={18} /> {t.inquiry.emailUs}
+                  </a>
+                )}
                 {contact.instagram && (
                   <a href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener noreferrer" className="btn btn-block btn-line">
                     <IconInstagram width={18} height={18} /> {t.inquiry.instagram}

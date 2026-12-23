@@ -1,8 +1,8 @@
 import { useLang } from '../i18n/LangContext'
 import { contact, whatsappLink } from '../data/contact'
-import { IconInstagram, IconPhone, IconPin, IconWhatsApp } from './Icons'
+import { IconInstagram, IconMail, IconPhone, IconPin, IconWhatsApp } from './Icons'
 
-/** Phone, WhatsApp, Instagram and office address, from data/contact.ts. */
+/** Phone, WhatsApp, email, Instagram and office address, from data/contact.ts. */
 export function ContactDetails() {
   const { t } = useLang()
   const wa = whatsappLink(t.ui.contact.prefill)
@@ -18,6 +18,12 @@ export function ContactDetails() {
         <li>
           <IconWhatsApp width={16} height={16} />
           <a href={wa} target="_blank" rel="noopener noreferrer">{t.ui.contact.whatsapp}</a>
+        </li>
+      )}
+      {contact.email && (
+        <li>
+          <IconMail width={16} height={16} />
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
         </li>
       )}
       {contact.instagram && (

@@ -266,7 +266,7 @@ export const tr = {
       },
       {
         q: 'Üyelik ücretleri ne kadar?',
-        a: 'Üyelik ücretleri ve ödeme planı için bizi telefonla arayabilir ya da Instagram üzerinden yazabilirsiniz.',
+        a: 'Üyelik ücretleri ve ödeme planı için bizi telefonla arayabilir, e-posta gönderebilir ya da Instagram üzerinden yazabilirsiniz.',
       },
       {
         q: 'Neden üyelik satın almalıyım?',
@@ -308,7 +308,7 @@ export const tr = {
     eyebrow: 'Bilgi Talebi',
     title: 'Kulübü tanıyın',
     intro:
-      'Paketler, ödeme seçenekleri ve kullanım koşulları hakkında bilgi almak için bize telefonla ya da Instagram üzerinden ulaşın. Satın alma zorunluluğu yoktur.',
+      'Paketler, ödeme seçenekleri ve kullanım koşulları hakkında bilgi almak için bize telefon, e-posta ya da Instagram üzerinden ulaşın. Satın alma zorunluluğu yoktur.',
     name: 'Ad Soyad',
     phone: 'Telefon',
     email: 'E-posta',
@@ -325,13 +325,14 @@ export const tr = {
     reachPkg: (name: string) => `${name} üyelik hakkında bilgi almak için bizi arayın.`,
     reachVilla: (id: string) => `Villa ${id} hakkında bilgi almak için bizi arayın.`,
     call: (n: string) => `Ara: ${n}`,
+    emailUs: 'E-posta gönderin',
     instagram: 'Instagram’dan yazın',
     again: 'Formu yeniden göster',
     required: 'Bu alan gerekli',
     invalidEmail: 'Geçerli bir e-posta girin',
     consentRequired: 'Devam etmek için onay gerekli',
     contactTitle: 'İletişim',
-    contactText: 'Bize telefon, WhatsApp veya Instagram üzerinden de ulaşabilirsiniz.',
+    contactText: 'Bize telefon, WhatsApp, e-posta veya Instagram üzerinden de ulaşabilirsiniz.',
   },
   ui: {
     contact: {

@@ -269,7 +269,7 @@ export const de: Dict = {
       },
       {
         q: 'Was kostet die Mitgliedschaft?',
-        a: 'Zu Mitgliedsbeiträgen und Zahlungsplänen rufen Sie uns bitte an oder schreiben Sie uns auf Instagram.',
+        a: 'Zu Mitgliedsbeiträgen und Zahlungsplänen rufen Sie uns bitte an oder schreiben Sie uns per E-Mail oder auf Instagram.',
       },
       {
         q: 'Warum sollte ich Mitglied werden?',
@@ -311,7 +311,7 @@ export const de: Dict = {
     eyebrow: 'Anfrage',
     title: 'Lernen Sie den Club kennen',
     intro:
-      'Zu Mitgliedschaften, Zahlungsmöglichkeiten und Nutzungsbedingungen erreichen Sie uns telefonisch oder über Instagram. Ohne Kaufverpflichtung.',
+      'Zu Mitgliedschaften, Zahlungsmöglichkeiten und Nutzungsbedingungen erreichen Sie uns telefonisch, per E-Mail oder über Instagram. Ohne Kaufverpflichtung.',
     name: 'Vor- und Nachname',
     phone: 'Telefon',
     email: 'E-Mail',
@@ -327,13 +327,14 @@ export const de: Dict = {
     reachPkg: (name: string) => `Rufen Sie uns an, um mehr über die ${name}-Mitgliedschaft zu erfahren.`,
     reachVilla: (id: string) => `Rufen Sie uns an, um mehr über Villa ${id} zu erfahren.`,
     call: (n: string) => `Anrufen: ${n}`,
+    emailUs: 'E-Mail schreiben',
     instagram: 'Auf Instagram schreiben',
     again: 'Formular erneut anzeigen',
     required: 'Dieses Feld ist erforderlich',
     invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
     consentRequired: 'Zum Fortfahren ist Ihre Zustimmung erforderlich',
     contactTitle: 'Kontakt',
-    contactText: 'Sie erreichen uns auch telefonisch, per WhatsApp oder über Instagram.',
+    contactText: 'Sie erreichen uns auch telefonisch, per WhatsApp, per E-Mail oder über Instagram.',
   },
   ui: {
     contact: {
