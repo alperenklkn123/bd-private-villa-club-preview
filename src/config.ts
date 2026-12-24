@@ -8,7 +8,7 @@ export const features = {
    * Sending and the verified info@ address in Cloudflare (see wrangler.jsonc).
    * While off, the enquiry page shows phone and Instagram contact instead.
    */
-  inquiryForm: false,
+  inquiryForm: true,
   /**
    * The member login and panel. They still run on sample data (data/demoMember.ts),
    * so the links and routes stay hidden until the real panel exists.
