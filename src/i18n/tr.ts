@@ -315,8 +315,8 @@ export const tr = {
     pkg: 'İlgilendiğiniz paket',
     pkgAny: 'Henüz karar vermedim',
     message: 'Mesajınız (isteğe bağlı)',
-    consent:
-      'Kişisel verilerimin bilgi talebim kapsamında işlenmesini kabul ediyorum.',
+    /** Reading confirmation, not consent: KVKK keeps the two apart. */
+    consent: { before: '', link: 'Aydınlatma metnini', after: ' okudum.' },
     submit: 'Bilgi Talebini Gönder',
     successTitle: 'Talebiniz bize ulaştı',
     successText: 'Ekibimiz en kısa sürede sizinle iletişime geçecek.',
@@ -330,7 +330,7 @@ export const tr = {
     again: 'Formu yeniden göster',
     required: 'Bu alan gerekli',
     invalidEmail: 'Geçerli bir e-posta girin',
-    consentRequired: 'Devam etmek için onay gerekli',
+    consentRequired: 'Devam etmek için bu kutuyu işaretleyin',
     contactTitle: 'İletişim',
     contactText: 'Bize telefon, WhatsApp, e-posta veya Instagram üzerinden de ulaşabilirsiniz.',
   },
@@ -356,6 +356,7 @@ export const tr = {
     colHelp: 'İletişim',
     colLang: 'Dil',
     rights: 'BD Private Villa Club',
+    privacy: 'KVKK Aydınlatma Metni',
   },
   member: {
     banner:

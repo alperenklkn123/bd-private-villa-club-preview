@@ -45,6 +45,7 @@ export function Footer() {
         </div>
         <div className="club-footer-bottom">
           <p>© {YEAR} {t.footer.rights}</p>
+          <Link to="/kvkk" className="club-footer-legal">{t.footer.privacy}</Link>
         </div>
       </div>
     </footer>

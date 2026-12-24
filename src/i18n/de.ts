@@ -318,7 +318,8 @@ export const de: Dict = {
     pkg: 'Gewünschte Mitgliedschaft',
     pkgAny: 'Noch nicht entschieden',
     message: 'Nachricht (optional)',
-    consent: 'Ich stimme der Verarbeitung meiner personenbezogenen Daten für diese Anfrage zu.',
+    /** Reading confirmation, not consent: KVKK keeps the two apart. */
+    consent: { before: 'Ich habe den ', link: 'Datenschutzhinweis', after: ' gelesen.' },
     submit: 'Anfrage senden',
     successTitle: 'Ihre Anfrage ist bei uns eingegangen',
     successText: 'Unser Team meldet sich in Kürze bei Ihnen.',
@@ -332,7 +333,7 @@ export const de: Dict = {
     again: 'Formular erneut anzeigen',
     required: 'Dieses Feld ist erforderlich',
     invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
-    consentRequired: 'Zum Fortfahren ist Ihre Zustimmung erforderlich',
+    consentRequired: 'Bitte markieren Sie dieses Feld, um fortzufahren',
     contactTitle: 'Kontakt',
     contactText: 'Sie erreichen uns auch telefonisch, per WhatsApp, per E-Mail oder über Instagram.',
   },
@@ -358,6 +359,7 @@ export const de: Dict = {
     colHelp: 'Kontakt',
     colLang: 'Sprache',
     rights: 'BD Private Villa Club',
+    privacy: 'Datenschutzhinweis (KVKK)',
   },
   // The member panel is a hidden demo (config.ts); translate it with the real panel.
   member: en.member,

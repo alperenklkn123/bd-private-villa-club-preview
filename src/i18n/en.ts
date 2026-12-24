@@ -315,7 +315,8 @@ export const en: Dict = {
     pkg: 'Membership of interest',
     pkgAny: 'Not decided yet',
     message: 'Message (optional)',
-    consent: 'I agree to my personal data being processed for this enquiry.',
+    /** Reading confirmation, not consent: KVKK keeps the two apart. */
+    consent: { before: 'I have read the ', link: 'privacy notice', after: '.' },
     submit: 'Send Enquiry',
     successTitle: 'Your enquiry has reached us',
     successText: 'Our team will be in touch with you shortly.',
@@ -329,7 +330,7 @@ export const en: Dict = {
     again: 'Show the form again',
     required: 'This field is required',
     invalidEmail: 'Enter a valid email address',
-    consentRequired: 'Consent is required to continue',
+    consentRequired: 'Please tick this box to continue',
     contactTitle: 'Contact',
     contactText: 'You can also reach us by phone, WhatsApp, email or Instagram.',
   },
@@ -355,6 +356,7 @@ export const en: Dict = {
     colHelp: 'Contact',
     colLang: 'Language',
     rights: 'BD Private Villa Club',
+    privacy: 'Privacy Notice (KVKK)',
   },
   member: {
     banner:

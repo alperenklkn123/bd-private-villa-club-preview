@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useLang } from '../i18n/LangContext'
-import { useQuery } from '../router'
+import { Link, useQuery } from '../router'
 import { packages, type PackageId } from '../data/packages'
 import { PageHero } from '../components/Blocks'
 import { villaCover } from '../data/media'
@@ -95,6 +95,7 @@ export function Inquiry() {
                   </a>
                 )}
               </div>
+              <p className="reach-privacy"><Link to="/kvkk">{t.footer.privacy}</Link></p>
             </div>
           ) : done ? (
             <div className="success-card" role="status">
@@ -140,7 +141,12 @@ export function Inquiry() {
               <div className="field">
                 <label className="check">
                   <input id="f-consent" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} aria-describedby={errors.consent ? 'e-consent' : undefined} />
-                  <span>{t.inquiry.consent}</span>
+                  <span>
+                    {t.inquiry.consent.before}
+                    {/* New tab, so what is already typed in the form is kept. */}
+                    <a href="#/kvkk" target="_blank" rel="noopener">{t.inquiry.consent.link}</a>
+                    {t.inquiry.consent.after}
+                  </span>
                 </label>
                 {errors.consent && <p className="field-error" id="e-consent">{errors.consent}</p>}
               </div>

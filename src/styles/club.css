@@ -3215,3 +3215,110 @@ a.dest-tab {
     }
   }
 }
+
+/* KVKK aydınlatma metni: uzun okuma sayfası */
+/* Düz beyaz zemin: uzun metin, sayfa fotoğrafının üstünde zor okunuyor. */
+main > section.legal:not(.hero):not(.page-hero-media) {
+  background: var(--white);
+  padding-top: 40px;
+}
+.legal-inner {
+  max-width: 820px;
+  line-height: 1.7;
+}
+.legal-inner p,
+.legal-inner ul,
+.legal-inner dl {
+  margin: 0 0 16px;
+}
+.legal-head .h-page {
+  overflow-wrap: break-word;
+}
+.legal-updated,
+.legal-binding {
+  font-size: 14px;
+  color: var(--muted);
+}
+.legal-section {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 28px;
+}
+.legal-section .h-sub {
+  margin: 0 0 16px;
+}
+.legal-section ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.legal-section li + li {
+  margin-top: 8px;
+}
+.legal-section dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.legal-section dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.legal-company > div + div,
+.legal-use dl > div + div {
+  margin-top: 10px;
+}
+.legal-section a {
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-uses {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.legal-use {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  padding: 18px 20px;
+}
+.legal-use h3 {
+  margin: 0 0 12px;
+  font: 600 16px/1.5 var(--sans);
+}
+.legal-use dl {
+  margin: 0;
+}
+@media (min-width: 700px) {
+  .legal-company > div,
+  .legal-use dl > div {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 16px;
+  }
+  .legal-section dt {
+    padding-top: 2px;
+  }
+}
+.club-footer-bottom {
+  justify-content: space-between;
+}
+.club-footer-legal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.check a,
+.reach-privacy a {
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reach-privacy {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
