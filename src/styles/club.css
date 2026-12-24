@@ -2571,6 +2571,29 @@ main > .home-packages {
   }
 }
 
+/* Short screens: the centred copy comes down to the scroll hint. Drop its word
+   first, then the whole hint, so it never sits on the buttons. */
+@media (max-height: 780px) {
+  .hero-down-label {
+    display: none;
+  }
+
+  .hero-premium .hero-down,
+  .hero-premium .hero-down:hover {
+    bottom: 16px;
+  }
+
+  .hero-down-line {
+    height: 36px;
+  }
+}
+
+@media (max-height: 640px) {
+  .hero-premium .hero-down {
+    display: none;
+  }
+}
+
 /* Entrance: each line rises out of a mask, one after another */
 .hero-premium .hero-center > * {
   animation: hero-rise 1.2s var(--ease-luxury) both;
