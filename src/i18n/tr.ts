@@ -309,6 +309,9 @@ export const tr = {
     title: 'Kulübü tanıyın',
     intro:
       'Paketler, ödeme seçenekleri ve kullanım koşulları hakkında bilgi almak için bize telefon, e-posta ya da Instagram üzerinden ulaşın. Satın alma zorunluluğu yoktur.',
+    /** Shown instead of intro while the form is on. */
+    introForm:
+      'Paketler, ödeme seçenekleri ve kullanım koşulları hakkında bilgi almak için formu doldurun, ekibimiz size dönsün. Satın alma zorunluluğu yoktur.',
     name: 'Ad Soyad',
     phone: 'Telefon',
     email: 'E-posta',
@@ -318,6 +321,8 @@ export const tr = {
     /** Reading confirmation, not consent: KVKK keeps the two apart. */
     consent: { before: '', link: 'Aydınlatma metnini', after: ' okudum.' },
     submit: 'Bilgi Talebini Gönder',
+    sending: 'Gönderiliyor…',
+    failed: 'Talebiniz gönderilemedi. Yazdıklarınız duruyor; biraz sonra yeniden deneyin ya da bizi arayın:',
     successTitle: 'Talebiniz bize ulaştı',
     successText: 'Ekibimiz en kısa sürede sizinle iletişime geçecek.',
     reachTitle: 'Bize ulaşın',
@@ -330,6 +335,7 @@ export const tr = {
     again: 'Formu yeniden göster',
     required: 'Bu alan gerekli',
     invalidEmail: 'Geçerli bir e-posta girin',
+    invalidPhone: 'Geçerli bir telefon numarası girin',
     consentRequired: 'Devam etmek için bu kutuyu işaretleyin',
     contactTitle: 'İletişim',
     contactText: 'Bize telefon, WhatsApp, e-posta veya Instagram üzerinden de ulaşabilirsiniz.',

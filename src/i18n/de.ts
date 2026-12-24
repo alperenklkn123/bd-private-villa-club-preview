@@ -312,6 +312,9 @@ export const de: Dict = {
     title: 'Lernen Sie den Club kennen',
     intro:
       'Zu Mitgliedschaften, Zahlungsmöglichkeiten und Nutzungsbedingungen erreichen Sie uns telefonisch, per E-Mail oder über Instagram. Ohne Kaufverpflichtung.',
+    /** Shown instead of intro while the form is on. */
+    introForm:
+      'Füllen Sie das Formular aus, und unser Team meldet sich zu Mitgliedschaften, Zahlungsmöglichkeiten und Nutzungsbedingungen. Ohne Kaufverpflichtung.',
     name: 'Vor- und Nachname',
     phone: 'Telefon',
     email: 'E-Mail',
@@ -321,6 +324,8 @@ export const de: Dict = {
     /** Reading confirmation, not consent: KVKK keeps the two apart. */
     consent: { before: 'Ich habe den ', link: 'Datenschutzhinweis', after: ' gelesen.' },
     submit: 'Anfrage senden',
+    sending: 'Wird gesendet …',
+    failed: 'Ihre Anfrage konnte nicht gesendet werden. Ihre Eingaben sind noch da; bitte versuchen Sie es gleich noch einmal oder rufen Sie uns an:',
     successTitle: 'Ihre Anfrage ist bei uns eingegangen',
     successText: 'Unser Team meldet sich in Kürze bei Ihnen.',
     reachTitle: 'So erreichen Sie uns',
@@ -333,6 +338,7 @@ export const de: Dict = {
     again: 'Formular erneut anzeigen',
     required: 'Dieses Feld ist erforderlich',
     invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
+    invalidPhone: 'Bitte geben Sie eine gültige Telefonnummer ein',
     consentRequired: 'Bitte markieren Sie dieses Feld, um fortzufahren',
     contactTitle: 'Kontakt',
     contactText: 'Sie erreichen uns auch telefonisch, per WhatsApp, per E-Mail oder über Instagram.',

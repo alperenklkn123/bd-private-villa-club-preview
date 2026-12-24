@@ -26,7 +26,7 @@ export interface PrivacyText {
   sections: { title: string; blocks: PrivacyBlock[] }[]
 }
 
-/** The form line appears only while the form is live, so the notice stays true. */
+/** What is said about the form appears only while it is live, so the notice stays true. */
 const whenForm = (text: string) => (features.inquiryForm ? [text] : [])
 
 const tr: PrivacyText = {
@@ -94,7 +94,7 @@ const tr: PrivacyText = {
         {
           list: [
             ['E-posta hizmeti sağlayıcımız (Google):', 'Talebinizin bize ulaşması ve yanıtlanması için.'],
-            ['Site barındırma ve güvenlik hizmeti sağlayıcımız (Cloudflare):', 'Sitenin çalışması ve korunması, ziyaret sayısının ve sayfa hızının ölçülmesi için.'],
+            ['Site barındırma ve güvenlik hizmeti sağlayıcımız (Cloudflare):', ['Sitenin çalışması ve korunması, ziyaret sayısının ve sayfa hızının ölçülmesi için.', ...whenForm('Bilgi talebi formunun bize iletilmesi için.')].join(' ')],
             [
               'Yazı tipi ve harita sağlayıcıları (Google Fonts, OpenStreetMap):',
               'Sayfadaki yazıların ve villa sayfasındaki haritanın görünmesi için. Bu sağlayıcılara yalnızca IP adresi gibi teknik bağlantı bilgileri gider.',
@@ -215,7 +215,7 @@ const en: PrivacyText = {
         {
           list: [
             ['Our email provider (Google):', 'So that your enquiry reaches us and can be answered.'],
-            ['Our hosting and security provider (Cloudflare):', 'To run and protect the site, and to measure visits and page speed.'],
+            ['Our hosting and security provider (Cloudflare):', ['To run and protect the site, and to measure visits and page speed.', ...whenForm('To deliver the enquiry form to us.')].join(' ')],
             [
               'Font and map providers (Google Fonts, OpenStreetMap):',
               'To display the text on the pages and the map on the villa pages. They receive only technical connection data such as your IP address.',
@@ -336,7 +336,7 @@ const de: PrivacyText = {
         {
           list: [
             ['Unser E-Mail-Anbieter (Google):', 'Damit Ihre Anfrage uns erreicht und beantwortet werden kann.'],
-            ['Unser Hosting- und Sicherheitsanbieter (Cloudflare):', 'Für Betrieb und Schutz der Website sowie zur Messung von Besuchen und Ladegeschwindigkeit.'],
+            ['Unser Hosting- und Sicherheitsanbieter (Cloudflare):', ['Für Betrieb und Schutz der Website sowie zur Messung von Besuchen und Ladegeschwindigkeit.', ...whenForm('Zur Übermittlung des Anfrageformulars an uns.')].join(' ')],
             [
               'Schrift- und Kartenanbieter (Google Fonts, OpenStreetMap):',
               'Damit die Texte und die Karte auf den Villa-Seiten angezeigt werden. Sie erhalten nur technische Verbindungsdaten wie Ihre IP-Adresse.',
@@ -457,7 +457,7 @@ const ru: PrivacyText = {
         {
           list: [
             ['Наш почтовый сервис (Google):', 'чтобы ваш запрос дошёл до нас и мы могли на него ответить.'],
-            ['Наш хостинг и сервис безопасности (Cloudflare):', 'для работы и защиты сайта, а также для измерения посещений и скорости страниц.'],
+            ['Наш хостинг и сервис безопасности (Cloudflare):', ['для работы и защиты сайта, а также для измерения посещений и скорости страниц.', ...whenForm('Для передачи нам формы запроса.')].join(' ')],
             [
               'Сервисы шрифтов и карт (Google Fonts, OpenStreetMap):',
               'для отображения текста на страницах и карты на страницах вилл. Они получают только технические данные подключения, например IP-адрес.',

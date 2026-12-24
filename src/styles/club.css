@@ -3322,3 +3322,21 @@ main > section.legal:not(.hero):not(.page-hero-media) {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Enquiry form: a field only scripts fill in, and the "could not be sent" note */
+.form-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.form-failed {
+  margin-top: 14px;
+}
+.form-failed a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
