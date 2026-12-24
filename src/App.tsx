@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { matchPath, usePath } from './router'
 import { useLang } from './i18n/LangContext'
 import { useMember } from './member/MemberContext'
+import { privacy } from './data/privacy'
 import { features } from './config'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
@@ -15,6 +16,7 @@ import { VillaDetail } from './pages/VillaDetail'
 import { Packages } from './pages/Packages'
 import { HowItWorks } from './pages/HowItWorks'
 import { Inquiry } from './pages/Inquiry'
+import { Privacy } from './pages/Privacy'
 import { NotFound } from './pages/NotFound'
 import { MemberLogin } from './pages/member/MemberLogin'
 import { MemberLayout } from './pages/member/MemberLayout'
@@ -24,7 +26,7 @@ import { Requests } from './pages/member/Requests'
 
 function useRoute(): { title: string; node: ReactNode } {
   const path = usePath()
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const { signedIn } = useMember()
 
   const villa = matchPath('/villalar/:id', path)
@@ -41,6 +43,8 @@ function useRoute(): { title: string; node: ReactNode } {
       return { title: t.nav.how, node: <HowItWorks /> }
     case '/bilgi-talebi':
       return { title: t.nav.inquiry, node: <Inquiry /> }
+    case '/kvkk':
+      return { title: privacy[lang].title, node: <Privacy /> }
     case '/uye':
       if (!features.memberPanel) break
       return signedIn

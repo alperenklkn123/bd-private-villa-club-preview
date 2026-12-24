@@ -325,7 +325,8 @@ export const ru: Dict = {
     pkg: 'Интересующий пакет',
     pkgAny: 'Ещё не решил(а)',
     message: 'Сообщение (необязательно)',
-    consent: 'Я согласен(на) на обработку моих персональных данных в рамках этого запроса.',
+    /** Reading confirmation, not consent: KVKK keeps the two apart. */
+    consent: { before: 'Я прочитал(а) ', link: 'уведомление о персональных данных', after: '.' },
     submit: 'Отправить запрос',
     successTitle: 'Мы получили ваш запрос',
     successText: 'Наша команда свяжется с вами в ближайшее время.',
@@ -339,7 +340,7 @@ export const ru: Dict = {
     again: 'Показать форму снова',
     required: 'Обязательное поле',
     invalidEmail: 'Введите действительный адрес эл. почты',
-    consentRequired: 'Чтобы продолжить, нужно ваше согласие',
+    consentRequired: 'Чтобы продолжить, отметьте это поле',
     contactTitle: 'Контакты',
     contactText: 'С нами также можно связаться по телефону, по электронной почте, в WhatsApp или Instagram.',
   },
@@ -365,6 +366,7 @@ export const ru: Dict = {
     colHelp: 'Контакты',
     colLang: 'Язык',
     rights: 'BD Private Villa Club',
+    privacy: 'Уведомление о персональных данных',
   },
   // The member panel is a hidden demo (config.ts); translate it with the real panel.
   member: en.member,
