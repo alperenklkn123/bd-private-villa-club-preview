@@ -63,6 +63,11 @@ const tr: PrivacyText = {
               purpose: 'Siteyi açmak, güvenliğini sağlamak ve saldırıları önlemek',
               basis: 'Meşru menfaat (md. 5/2-f)',
             },
+            {
+              data: 'Görüntülenen sayfa, siteye nereden gelindiği, ülke, tarayıcı ve cihaz türü, sayfanın açılma hızı',
+              purpose: 'Sitenin ne kadar ziyaret edildiğini ve hızlı çalışıp çalışmadığını görmek',
+              basis: 'Meşru menfaat (md. 5/2-f)',
+            },
           ],
         },
         'Bilgi talebi için sağlık, din gibi özel nitelikli verilere ihtiyacımız yoktur. Lütfen mesajınıza bu tür bilgileri, kimlik numaranızı veya kart bilgilerinizi yazmayın.',
@@ -89,7 +94,7 @@ const tr: PrivacyText = {
         {
           list: [
             ['E-posta hizmeti sağlayıcımız (Google):', 'Talebinizin bize ulaşması ve yanıtlanması için.'],
-            ['Site barındırma ve güvenlik hizmeti sağlayıcımız (Cloudflare):', 'Sitenin çalışması ve korunması için.'],
+            ['Site barındırma ve güvenlik hizmeti sağlayıcımız (Cloudflare):', 'Sitenin çalışması ve korunması, ziyaret sayısının ve sayfa hızının ölçülmesi için.'],
             [
               'Yazı tipi ve harita sağlayıcıları (Google Fonts, OpenStreetMap):',
               'Sayfadaki yazıların ve villa sayfasındaki haritanın görünmesi için. Bu sağlayıcılara yalnızca IP adresi gibi teknik bağlantı bilgileri gider.',
@@ -111,7 +116,7 @@ const tr: PrivacyText = {
     {
       title: 'Çerezler',
       blocks: [
-        'Sitemizde reklam veya ziyaretçi takip çerezi kullanmıyoruz. Seçtiğiniz dil ve açılış ekranını görüp görmediğiniz, yalnızca sitenin düzgün çalışması için kendi tarayıcınızda saklanır; bu bilgiler bize gönderilmez.',
+        'Sitemizde reklam veya ziyaretçi takip çerezi kullanmıyoruz. Ziyaret sayısını ve sayfa hızını Cloudflare’in çerez kullanmayan ölçüm aracıyla ölçüyoruz. Seçtiğiniz dil ve açılış ekranını görüp görmediğiniz, yalnızca sitenin düzgün çalışması için kendi tarayıcınızda saklanır; bu bilgiler bize gönderilmez.',
       ],
     },
     {
@@ -179,6 +184,11 @@ const en: PrivacyText = {
               purpose: 'To deliver the site, keep it secure and prevent attacks',
               basis: 'Legitimate interest (Art. 5/2-f)',
             },
+            {
+              data: 'Page viewed, where you came to the site from, country, browser and device type, page loading speed',
+              purpose: 'To see how much the site is visited and whether it runs fast',
+              basis: 'Legitimate interest (Art. 5/2-f)',
+            },
           ],
         },
         'We do not need special categories of data, such as health or religion, for an enquiry. Please do not include such information, your ID number or your card details in your message.',
@@ -205,7 +215,7 @@ const en: PrivacyText = {
         {
           list: [
             ['Our email provider (Google):', 'So that your enquiry reaches us and can be answered.'],
-            ['Our hosting and security provider (Cloudflare):', 'To run and protect the site.'],
+            ['Our hosting and security provider (Cloudflare):', 'To run and protect the site, and to measure visits and page speed.'],
             [
               'Font and map providers (Google Fonts, OpenStreetMap):',
               'To display the text on the pages and the map on the villa pages. They receive only technical connection data such as your IP address.',
@@ -227,7 +237,7 @@ const en: PrivacyText = {
     {
       title: 'Cookies',
       blocks: [
-        'We do not use advertising or visitor-tracking cookies. Your chosen language and whether you have already seen the opening screen are stored in your own browser, only so that the site works properly; this information is not sent to us.',
+        'We do not use advertising or visitor-tracking cookies. We measure visits and page speed with Cloudflare’s measurement tool, which does not use cookies. Your chosen language and whether you have already seen the opening screen are stored in your own browser, only so that the site works properly; this information is not sent to us.',
       ],
     },
     {
@@ -295,6 +305,11 @@ const de: PrivacyText = {
               purpose: 'Um die Website bereitzustellen, zu sichern und Angriffe zu verhindern',
               basis: 'Berechtigtes Interesse (Art. 5/2-f)',
             },
+            {
+              data: 'Aufgerufene Seite, Herkunft des Besuchs, Land, Browser- und Gerätetyp, Ladegeschwindigkeit der Seite',
+              purpose: 'Um zu sehen, wie oft die Website besucht wird und ob sie schnell läuft',
+              basis: 'Berechtigtes Interesse (Art. 5/2-f)',
+            },
           ],
         },
         'Für eine Anfrage benötigen wir keine besonderen Kategorien von Daten wie Gesundheit oder Religion. Bitte schreiben Sie solche Angaben, Ihre Ausweisnummer oder Ihre Kartendaten nicht in Ihre Nachricht.',
@@ -321,7 +336,7 @@ const de: PrivacyText = {
         {
           list: [
             ['Unser E-Mail-Anbieter (Google):', 'Damit Ihre Anfrage uns erreicht und beantwortet werden kann.'],
-            ['Unser Hosting- und Sicherheitsanbieter (Cloudflare):', 'Für Betrieb und Schutz der Website.'],
+            ['Unser Hosting- und Sicherheitsanbieter (Cloudflare):', 'Für Betrieb und Schutz der Website sowie zur Messung von Besuchen und Ladegeschwindigkeit.'],
             [
               'Schrift- und Kartenanbieter (Google Fonts, OpenStreetMap):',
               'Damit die Texte und die Karte auf den Villa-Seiten angezeigt werden. Sie erhalten nur technische Verbindungsdaten wie Ihre IP-Adresse.',
@@ -343,7 +358,7 @@ const de: PrivacyText = {
     {
       title: 'Cookies',
       blocks: [
-        'Wir verwenden keine Werbe- oder Tracking-Cookies. Ihre gewählte Sprache und die Information, ob Sie den Startbildschirm bereits gesehen haben, werden nur für die Funktion der Website in Ihrem eigenen Browser gespeichert und nicht an uns übermittelt.',
+        'Wir verwenden keine Werbe- oder Tracking-Cookies. Besuche und Ladegeschwindigkeit messen wir mit dem Messwerkzeug von Cloudflare, das ohne Cookies arbeitet. Ihre gewählte Sprache und die Information, ob Sie den Startbildschirm bereits gesehen haben, werden nur für die Funktion der Website in Ihrem eigenen Browser gespeichert und nicht an uns übermittelt.',
       ],
     },
     {
@@ -411,6 +426,11 @@ const ru: PrivacyText = {
               purpose: 'Обеспечить работу и безопасность сайта, предотвращать атаки',
               basis: 'Законный интерес (ст. 5/2-f)',
             },
+            {
+              data: 'Просмотренная страница, источник перехода на сайт, страна, тип браузера и устройства, скорость загрузки страницы',
+              purpose: 'Чтобы видеть, сколько посещений у сайта и быстро ли он работает',
+              basis: 'Законный интерес (ст. 5/2-f)',
+            },
           ],
         },
         'Для запроса нам не нужны особые категории данных, например сведения о здоровье или религии. Пожалуйста, не указывайте в сообщении такие сведения, номер удостоверения личности или данные карты.',
@@ -437,7 +457,7 @@ const ru: PrivacyText = {
         {
           list: [
             ['Наш почтовый сервис (Google):', 'чтобы ваш запрос дошёл до нас и мы могли на него ответить.'],
-            ['Наш хостинг и сервис безопасности (Cloudflare):', 'для работы и защиты сайта.'],
+            ['Наш хостинг и сервис безопасности (Cloudflare):', 'для работы и защиты сайта, а также для измерения посещений и скорости страниц.'],
             [
               'Сервисы шрифтов и карт (Google Fonts, OpenStreetMap):',
               'для отображения текста на страницах и карты на страницах вилл. Они получают только технические данные подключения, например IP-адрес.',
@@ -459,7 +479,7 @@ const ru: PrivacyText = {
     {
       title: 'Файлы cookie',
       blocks: [
-        'Мы не используем рекламные и отслеживающие файлы cookie. Выбранный язык и отметка о том, что вы уже видели начальную заставку, хранятся только в вашем браузере, чтобы сайт работал правильно; нам эти сведения не отправляются.',
+        'Мы не используем рекламные и отслеживающие файлы cookie. Посещения и скорость страниц мы измеряем инструментом Cloudflare, который не использует файлы cookie. Выбранный язык и отметка о том, что вы уже видели начальную заставку, хранятся только в вашем браузере, чтобы сайт работал правильно; нам эти сведения не отправляются.',
       ],
     },
     {

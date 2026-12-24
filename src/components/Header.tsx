@@ -154,6 +154,9 @@ export function Header() {
       if (!frame) frame = requestAnimationFrame(update)
     }
     update()
+    // The header can hear about a new path before the page itself is swapped, and
+    // would then keep the old page's colours: measure again once it is painted.
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {

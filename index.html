@@ -2,6 +2,62 @@
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // For a minute or so after a release, some servers still hand out the previous
+      // page, whose script and styles are already gone: the visitor would see nothing.
+      // Wait behind the opening logo until a complete version is there, then reload.
+      ;(function () {
+        var KEY = 'bd-heal'
+        var waiting = false
+        function count(next) {
+          try {
+            if (next !== undefined) sessionStorage.setItem(KEY, String(next))
+            return Number(sessionStorage.getItem(KEY)) || 0
+          } catch (e) {
+            return 99 // no storage, no safe way to count reloads: leave the page alone
+          }
+        }
+        function check(left) {
+          if (!left) return
+          var again = function () { setTimeout(function () { check(left - 1) }, 3000) }
+          fetch(location.pathname, { cache: 'no-store' })
+            .then(function (r) { return r.text() })
+            .then(function (html) {
+              var files = html.match(/[^"]*\/static\/[^"]+\.(js|css)(?=")/g)
+              if (!files) throw 0
+              return Promise.all(files.map(function (f) {
+                return fetch(f, { cache: 'no-store' }).then(function (r) {
+                  // A missing file is answered with the page itself, so look at the type.
+                  if (!r.ok || /html/.test(r.headers.get('content-type') || 'html')) throw 0
+                })
+              }))
+            })
+            .then(function () {
+              count(count() + 1)
+              location.reload()
+            })
+            .catch(again)
+        }
+        function heal() {
+          if (waiting || count() >= 5) return
+          waiting = true
+          document.documentElement.classList.remove('intro-skip')
+          check(30)
+        }
+        addEventListener('error', function (e) {
+          var t = e.target
+          if (t && t.tagName === 'SCRIPT' && t.src.indexOf(location.origin) === 0 && t.src.indexOf('/static/') > 0) heal()
+        }, true)
+        addEventListener('load', function () {
+          // Styles answered with a page raise no error: they just come out empty.
+          var css = document.querySelector('link[rel=stylesheet][href*="/static/"]')
+          try {
+            if (css && !(css.sheet && css.sheet.cssRules.length)) heal()
+          } catch (e) { /* can't tell: leave it */ }
+          if (!waiting) try { sessionStorage.removeItem(KEY) } catch (e) { /* private mode */ }
+        })
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="%ROBOTS%" />
     <link rel="canonical" href="%SITE_URL%" />
