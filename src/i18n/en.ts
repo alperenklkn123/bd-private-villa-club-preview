@@ -309,6 +309,9 @@ export const en: Dict = {
     title: 'Get to know the club',
     intro:
       'For memberships, payment options and terms, reach us by phone, email or Instagram. No obligation to purchase.',
+    /** Shown instead of intro while the form is on. */
+    introForm:
+      'For memberships, payment options and terms, fill in the form and our team will get back to you. No obligation to purchase.',
     name: 'Full name',
     phone: 'Phone',
     email: 'Email',
@@ -318,6 +321,8 @@ export const en: Dict = {
     /** Reading confirmation, not consent: KVKK keeps the two apart. */
     consent: { before: 'I have read the ', link: 'privacy notice', after: '.' },
     submit: 'Send Enquiry',
+    sending: 'Sending…',
+    failed: 'Your enquiry could not be sent. What you wrote is still here; please try again shortly or call us:',
     successTitle: 'Your enquiry has reached us',
     successText: 'Our team will be in touch with you shortly.',
     reachTitle: 'Get in touch',
@@ -330,6 +335,7 @@ export const en: Dict = {
     again: 'Show the form again',
     required: 'This field is required',
     invalidEmail: 'Enter a valid email address',
+    invalidPhone: 'Enter a valid phone number',
     consentRequired: 'Please tick this box to continue',
     contactTitle: 'Contact',
     contactText: 'You can also reach us by phone, WhatsApp, email or Instagram.',

@@ -4,8 +4,8 @@
  */
 export const features = {
   /**
-   * The enquiry form. It needs a mailbox to deliver to, and its submit handler
-   * must be wired to it before this is turned on: today it sends nothing.
+   * The enquiry form. worker/index.ts mails it to the club; that needs Email
+   * Sending and the verified info@ address in Cloudflare (see wrangler.jsonc).
    * While off, the enquiry page shows phone and Instagram contact instead.
    */
   inquiryForm: false,

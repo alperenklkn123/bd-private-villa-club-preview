@@ -1,12 +1,27 @@
 {
-  // Cloudflare hosting: the built site in dist/ is served as static files, no server code.
+  // Cloudflare hosting: the built site in dist/ is served as static files. The only
+  // server code is worker/index.ts, which mails the enquiry form to the club.
   // The name must match the Worker's name in the Cloudflare dashboard.
   "name": "bd-private-villa-club",
   "compatibility_date": "2026-12-23",
+  "main": "./worker/index.ts",
+  // Can only ever write to the club's own mailbox, which must stay a verified
+  // destination address in Cloudflare (free plan, no charge per email).
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "info@bdprivatevillaclub.com"
+    }
+  ],
+  // Enquiries per visitor (IP address) per minute.
+  "ratelimits": [
+    { "name": "FORM_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
   "assets": {
     "directory": "./dist",
     // Pages live behind "#/", so any other path simply opens the site.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
   "routes": [
     { "pattern": "bdprivatevillaclub.com", "custom_domain": true },

@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { Link, useQuery } from '../router'
 import { packages, type PackageId } from '../data/packages'
@@ -12,11 +12,11 @@ import { features } from '../config'
 type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
 
 /**
- * Enquiry page. Until the form has a mailbox to deliver to (see config.ts),
- * the page offers phone and Instagram contact instead of the form.
+ * Enquiry page. The form is mailed to the club by worker/index.ts. While it is
+ * switched off in config.ts, the page offers phone and Instagram contact instead.
  */
 export function Inquiry() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const query = useQuery()
   const preset = query.get('paket')
   const villa = query.get('villa')
@@ -32,17 +32,28 @@ export function Inquiry() {
   })
   const [errors, setErrors] = useState<Errors>({})
   const [done, setDone] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  // Two quiet signs of a script: a field nobody sees, and an instant submit.
+  const trap = useRef<HTMLInputElement>(null)
+  const openedAt = useRef(0)
+  useEffect(() => {
+    openedAt.current = performance.now()
+  }, [])
 
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => {
     setForm((f) => ({ ...f, [k]: v }))
     setErrors((e) => ({ ...e, [k]: undefined }))
   }
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
+    if (sending) return
+    setFailed(false)
     const errs: Errors = {}
     if (!form.name.trim()) errs.name = t.inquiry.required
     if (!form.phone.trim()) errs.phone = t.inquiry.required
+    else if (form.phone.replace(/\D/g, '').length < 7) errs.phone = t.inquiry.invalidPhone
     if (!form.email.trim()) errs.email = t.inquiry.required
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = t.inquiry.invalidEmail
     if (!form.consent) errs.consent = t.inquiry.consentRequired
@@ -52,7 +63,20 @@ export function Inquiry() {
       document.getElementById(`f-${first}`)?.focus()
       return
     }
-    // Not wired yet: features.inquiryForm stays off until this sends the enquiry.
+    setSending(true)
+    const ok = await fetch('/api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...form, lang, trap: trap.current?.value ?? '', took: Math.round(performance.now() - openedAt.current) }),
+    })
+      // Without the worker, the address answers with the page itself: only its own "ok" counts.
+      .then(async (res) => res.ok && (await res.json()).ok === true)
+      .catch(() => false)
+    setSending(false)
+    if (!ok) {
+      setFailed(true)
+      return
+    }
     setForm({ name: '', phone: '', email: '', pkg: '', message: '', consent: false })
     setDone(true)
     // Bring the confirmation into view (the page opens with a tall photo).
@@ -65,7 +89,7 @@ export function Inquiry() {
 
   return (
     <>
-      <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={t.inquiry.intro} media={villaCover('101')} short />
+      <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={features.inquiryForm ? t.inquiry.introForm : t.inquiry.intro} media={villaCover('101')} short />
       <section className="section section-tight">
         <div className="container inquiry-layout">
           {!features.inquiryForm ? (
@@ -109,14 +133,14 @@ export function Inquiry() {
           ) : (
             <form className="form-card" onSubmit={submit} noValidate>
               <Field id="name" label={t.inquiry.name} error={errors.name}>
-                <input id="f-name" autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} />
+                <input id="f-name" autoComplete="name" maxLength={100} value={form.name} onChange={(e) => set('name', e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} />
               </Field>
               <div className="form-row">
                 <Field id="phone" label={t.inquiry.phone} error={errors.phone}>
-                  <input id="f-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'e-phone' : undefined} />
+                  <input id="f-phone" type="tel" autoComplete="tel" maxLength={40} value={form.phone} onChange={(e) => set('phone', e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'e-phone' : undefined} />
                 </Field>
                 <Field id="email" label={t.inquiry.email} error={errors.email}>
-                  <input id="f-email" type="email" autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'e-email' : undefined} />
+                  <input id="f-email" type="email" autoComplete="email" maxLength={200} value={form.email} onChange={(e) => set('email', e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'e-email' : undefined} />
                 </Field>
               </div>
               <fieldset className="field">
@@ -136,7 +160,7 @@ export function Inquiry() {
                 </div>
               </fieldset>
               <Field id="message" label={t.inquiry.message}>
-                <textarea id="f-message" rows={3} value={form.message} onChange={(e) => set('message', e.target.value)} />
+                <textarea id="f-message" rows={3} maxLength={3000} value={form.message} onChange={(e) => set('message', e.target.value)} />
               </Field>
               <div className="field">
                 <label className="check">
@@ -150,7 +174,17 @@ export function Inquiry() {
                 </label>
                 {errors.consent && <p className="field-error" id="e-consent">{errors.consent}</p>}
               </div>
-              <button type="submit" className="btn btn-gold btn-block">{t.inquiry.submit}</button>
+              <input ref={trap} className="form-trap" name="bd-extra" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <button type="submit" className="btn btn-gold btn-block" disabled={sending}>
+                {sending ? t.inquiry.sending : t.inquiry.submit}
+              </button>
+              <div role="alert">
+                {failed && (
+                  <p className="field-error form-failed">
+                    {t.inquiry.failed} <a href={`tel:${contact.phones[0].tel}`}>{contact.phones[0].display}</a>
+                  </p>
+                )}
+              </div>
             </form>
           )}
 
