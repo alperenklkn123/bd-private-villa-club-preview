@@ -1,7 +1,7 @@
 /**
  * Üyelik paketleri — müşterinin ilettiği model.
- * Fiyat, giriş bedeli ve taksit tutarları henüz belirlenmedi; bu dosyada
- * tutar alanı bilerek yok. Arayüz "bilgi alın" çağrısı gösterir.
+ * Ücretler sitede gösterilmez (müşterinin kararı); bu dosyada tutar alanı
+ * bilerek yok. Arayüz "bizimle iletişime geçin" çağrısı gösterir.
  */
 export type PackageId = 'silver' | 'gold' | 'premium'
 
@@ -22,6 +22,6 @@ export function getPackage(id: PackageId) {
   return packages.find((p) => p.id === id)!
 }
 
-/** Müşterinin belirttiği ödeme seçenekleri (tutarlar belirlenmedi). */
+/** Müşterinin belirttiği ödeme seçenekleri (tutarlar sitede gösterilmez). */
 export type PaymentPlanId = 'upfront' | 'm24' | 'm36'
 export const paymentPlans: PaymentPlanId[] = ['upfront', 'm24', 'm36']
