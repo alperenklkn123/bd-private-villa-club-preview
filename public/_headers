@@ -1,5 +1,5 @@
 # No long Cache-Control here on purpose: while a new version rolls out, a file that
-# isn't there yet is answered with index.html, and a long cache would keep that wrong
+# isn't there yet is answered with a page, and a long cache would keep that wrong
 # answer in the visitor's browser (blank page). Cloudflare's default revalidates.
 /*
   X-Content-Type-Options: nosniff

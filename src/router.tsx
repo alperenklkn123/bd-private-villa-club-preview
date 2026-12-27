@@ -1,44 +1,64 @@
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react'
 
 /**
- * Minimal hash router. Hash routing keeps the demo working from any static
- * preview server without rewrite rules.
+ * Minimal router on real addresses ("/villalar/101"). The build writes one HTML
+ * file per page (see vite.config.ts), so each address also opens directly.
  */
-function subscribe(cb: () => void) {
-  window.addEventListener('hashchange', cb)
-  return () => window.removeEventListener('hashchange', cb)
-}
 
-function getFull() {
-  const raw = window.location.hash.replace(/^#/, '')
-  return raw.startsWith('/') ? raw : '/'
+/** Where the site is mounted, without the trailing slash: '' on the real domain. */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
+const listeners = new Set<() => void>()
+const notify = () => listeners.forEach((cb) => cb())
+
+/** Address of a site page for a plain link, e.g. "/kvkk". */
+export const hrefTo = (to: string) => `${BASE}${to}`
+
+/** Pages used to live behind "#/": links already sent to people keep working. */
+function adoptOldAddress() {
+  const old = window.location.hash
+  if (old.startsWith('#/')) window.history.replaceState(null, '', hrefTo(old.slice(1)))
+}
+adoptOldAddress()
+
+window.addEventListener('popstate', notify)
+window.addEventListener('hashchange', () => {
+  adoptOldAddress()
+  notify()
+})
+
+function subscribe(cb: () => void) {
+  listeners.add(cb)
+  return () => {
+    listeners.delete(cb)
+  }
 }
 
 function getPath() {
-  return getFull().split('?')[0]
+  const { pathname } = window.location
+  const path = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname
+  return path.replace(/\/+$/, '') || '/'
 }
 
-function getSearch() {
-  return getFull().split('?')[1] ?? ''
-}
+const getSearch = () => window.location.search
 
 /** Current route path without the query part, e.g. "/villalar/101". */
 export function usePath() {
   return useSyncExternalStore(subscribe, getPath, () => '/')
 }
 
-/** Query parameters inside the hash, e.g. "#/bilgi-talebi?paket=gold". */
+/** Query parameters, e.g. "/bilgi-talebi?paket=gold". */
 export function useQuery() {
   const search = useSyncExternalStore(subscribe, getSearch, () => '')
   return new URLSearchParams(search)
 }
 
 export function navigate(to: string) {
-  if (getFull() === to) {
+  if (getPath() + getSearch() === to) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     return
   }
-  window.location.hash = to
+  window.history.pushState(null, '', hrefTo(to))
+  notify()
 }
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
@@ -50,7 +70,7 @@ export function Link({ to, onClick, ...rest }: LinkProps) {
     e.preventDefault()
     navigate(to)
   }
-  return <a href={`#${to}`} onClick={handle} {...rest} />
+  return <a href={hrefTo(to)} onClick={handle} {...rest} />
 }
 
 /** Matches "/villalar/:id" style patterns. */
@@ -60,8 +80,13 @@ export function matchPath(pattern: string, path: string): Record<string, string>
   if (p.length !== s.length) return null
   const params: Record<string, string> = {}
   for (let i = 0; i < p.length; i++) {
-    if (p[i].startsWith(':')) params[p[i].slice(1)] = decodeURIComponent(s[i])
-    else if (p[i] !== s[i]) return null
+    if (p[i].startsWith(':')) {
+      try {
+        params[p[i].slice(1)] = decodeURIComponent(s[i])
+      } catch {
+        return null // a mangled address: not one of ours
+      }
+    } else if (p[i] !== s[i]) return null
   }
   return params
 }

@@ -4,7 +4,11 @@ import { en } from './en'
 const weeks = (n: number) => `${n} ${n === 1 ? 'Woche' : 'Wochen'}`
 
 export const de: Dict = {
-  meta: { locale: 'de' },
+  meta: {
+    locale: 'de',
+    /** Shown under the site's name in search results. */
+    home: '5 Jahre Urlaubsmitgliedschaft in privaten Villen in Kalkan. Mit Silver, Gold und Premium jedes Jahr 1, 2 oder 3 Wochen.',
+  },
   brand: {
     name: 'BD PRIVATE VILLA CLUB',
     sub: 'BEYOND ORDINARY HOLIDAYS',

@@ -19,8 +19,9 @@
   ],
   "assets": {
     "directory": "./dist",
-    // Pages live behind "#/", so any other path simply opens the site.
-    "not_found_handling": "single-page-application",
+    // The build writes one HTML file per page ("/villalar/101" is villalar/101.html).
+    // Anything else gets 404.html, the same app showing "page not found".
+    "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
   "routes": [

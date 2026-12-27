@@ -14,7 +14,11 @@ const weeks = (n: number) => `${n} ${weekWord(n)}`
 const nights = (n: number) => `${n} ${plural(n, 'ночь', 'ночи', 'ночей')}`
 
 export const ru: Dict = {
-  meta: { locale: 'ru' },
+  meta: {
+    locale: 'ru',
+    /** Shown under the site's name in search results. */
+    home: 'Клубное членство на 5 лет: отдых на частных виллах в Калкане. Silver, Gold и Premium — 1, 2 или 3 недели каждый год.',
+  },
   brand: {
     name: 'BD PRIVATE VILLA CLUB',
     sub: 'BEYOND ORDINARY HOLIDAYS',
