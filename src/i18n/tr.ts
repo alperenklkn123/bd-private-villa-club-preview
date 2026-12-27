@@ -22,7 +22,8 @@ export const tr = {
     close: 'Kapat',
     prev: 'Önceki',
     nextImg: 'Sonraki',
-    priceCta: 'Üyelik ücretleri ve ödeme planı için bilgi alın',
+    priceCta: 'Üyelik ücretleri için bizimle iletişime geçin',
+    contactUs: 'Bizimle iletişime geçin',
     weeks: (n: number) => `${n} hafta`,
     nights: (n: number) => `${n} gece`,
     weeksNights: (w: number) => `${w} hafta (${w * 7} gece)`,
@@ -204,7 +205,7 @@ export const tr = {
       m24: { label: '24 ay', text: 'Giriş ödemesi sonrası 24 aylık taksit planı.' },
       m36: { label: '36 ay', text: 'Giriş ödemesi sonrası 36 aylık taksit planı.' },
     },
-    plansPriceNote: 'Tutarlar ve taksit planı için bizimle iletişime geçin.',
+    plansPriceNote: 'Üyelik ücretleri ve ödeme planı için',
     duesTitle: 'Yıllık kulüp aidatı',
     duesText:
       'Bütün üyelik seviyelerinde aynı tutarda uygulanır. Aidat tutarı, kapsadığı hizmetler ve hangi şartlarda değiştirilebileceği üyelik sözleşmesinde açıkça belirtilir.',

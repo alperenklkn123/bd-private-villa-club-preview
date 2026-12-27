@@ -23,7 +23,8 @@ export const en: Dict = {
     close: 'Close',
     prev: 'Previous',
     nextImg: 'Next',
-    priceCta: 'Request information on membership fees and payment plans',
+    priceCta: 'Contact us for membership fees',
+    contactUs: 'Contact us',
     weeks: (n: number) => `${n} ${n === 1 ? 'week' : 'weeks'}`,
     nights: (n: number) => `${n} nights`,
     weeksNights: (w: number) => `${w} ${w === 1 ? 'week' : 'weeks'} (${w * 7} nights)`,
@@ -205,7 +206,7 @@ export const en: Dict = {
       m24: { label: '24 months', text: 'A 24-month instalment plan after the entry payment.' },
       m36: { label: '36 months', text: 'A 36-month instalment plan after the entry payment.' },
     },
-    plansPriceNote: 'Contact us for amounts and instalment details.',
+    plansPriceNote: 'For membership fees and payment plans',
     duesTitle: 'Annual club dues',
     duesText:
       'The same amount applies to every membership level. The amount, the services it covers and the conditions under which it may change are set out clearly in the membership agreement.',

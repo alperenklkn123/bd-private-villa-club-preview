@@ -3,7 +3,7 @@ import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { packages, paymentPlans, type PackageId, type PaymentPlanId } from '../data/packages'
 import { PackageCard, PageHero, SectionHead } from '../components/Blocks'
-import { IconCheck, IconInfo } from '../components/Icons'
+import { IconCheck } from '../components/Icons'
 import { villaCover } from '../data/media'
 
 export function Packages() {
@@ -54,18 +54,9 @@ export function Packages() {
           </div>
           <div className="plan-panel" role="tabpanel">
             <p className="plan-text">{t.packages.plans[plan].text}</p>
-            <div className="plan-figures">
-              {packages.map((p) => (
-                <div key={p.id} className={`plan-fig pkg-accent-${p.id}`}>
-                  <span className="plan-fig-name">{p.name}</span>
-                  <span className="plan-fig-amount">—</span>
-                </div>
-              ))}
-            </div>
-            <p className="plan-note">
-              <IconInfo width={16} height={16} /> {t.packages.plansPriceNote}
-            </p>
-            <Link to="/bilgi-talebi" className="btn btn-dark">{t.common.priceCta}</Link>
+            {/* No amounts on the site: the client gives them out personally. */}
+            <p className="plan-note">{t.packages.plansPriceNote}</p>
+            <Link to="/bilgi-talebi" className="btn btn-dark">{t.common.contactUs}</Link>
           </div>
           <div className="dues-card">
             <h3 className="h-card">{t.packages.duesTitle}</h3>

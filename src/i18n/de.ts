@@ -26,7 +26,8 @@ export const de: Dict = {
     close: 'Schließen',
     prev: 'Vorheriges',
     nextImg: 'Nächstes',
-    priceCta: 'Informieren Sie sich über Mitgliedsbeiträge und Zahlungspläne',
+    priceCta: 'Mitgliedsbeiträge auf Anfrage – kontaktieren Sie uns',
+    contactUs: 'Kontaktieren Sie uns',
     weeks,
     nights: (n: number) => `${n} Nächte`,
     weeksNights: (w: number) => `${weeks(w)} (${w * 7} Nächte)`,
@@ -208,7 +209,7 @@ export const de: Dict = {
       m24: { label: '24 Monate', text: 'Ratenplan über 24 Monate nach der Anzahlung.' },
       m36: { label: '36 Monate', text: 'Ratenplan über 36 Monate nach der Anzahlung.' },
     },
-    plansPriceNote: 'Beträge und Ratenplan erfahren Sie auf Anfrage.',
+    plansPriceNote: 'Zu Mitgliedsbeiträgen und Zahlungsplänen',
     duesTitle: 'Jährlicher Clubbeitrag',
     duesText:
       'Er ist für alle Mitgliedschaften gleich hoch. Höhe, enthaltene Leistungen und die Voraussetzungen für eine Änderung sind im Mitgliedsvertrag klar geregelt.',
