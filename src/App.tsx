@@ -1,14 +1,14 @@
 import { useEffect, type ReactNode } from 'react'
-import { matchPath, usePath } from './router'
+import { hrefTo, matchPath, usePath } from './router'
 import { useLang } from './i18n/LangContext'
 import { useMember } from './member/MemberContext'
-import { privacy } from './data/privacy'
 import { features } from './config'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { useStackedSections } from './lib/useStackedSections'
 import { backdropFor } from './lib/backdrops'
 import { hasImageHero } from './lib/heroPages'
+import { notFoundTitle, pageMeta } from './lib/pageMeta'
 import { ContactButton } from './components/ContactButton'
 import { Home } from './pages/Home'
 import { Villas } from './pages/Villas'
@@ -24,42 +24,50 @@ import { Overview } from './pages/member/Overview'
 import { NewRequest } from './pages/member/NewRequest'
 import { Requests } from './pages/member/Requests'
 
-function useRoute(): { title: string; node: ReactNode } {
+function useRoute(): ReactNode {
   const path = usePath()
-  const { t, lang } = useLang()
   const { signedIn } = useMember()
 
   const villa = matchPath('/villalar/:id', path)
-  if (villa) return { title: t.common.villaName(villa.id), node: <VillaDetail key={villa.id} id={villa.id} /> }
+  if (villa) return <VillaDetail key={villa.id} id={villa.id} />
 
   switch (path) {
     case '/':
-      return { title: '', node: <Home /> }
+      return <Home />
     case '/villalar':
-      return { title: t.nav.villas, node: <Villas /> }
+      return <Villas />
     case '/paketler':
-      return { title: t.nav.packages, node: <Packages /> }
+      return <Packages />
     case '/nasil-calisir':
-      return { title: t.nav.how, node: <HowItWorks /> }
+      return <HowItWorks />
     case '/bilgi-talebi':
-      return { title: t.nav.inquiry, node: <Inquiry /> }
+      return <Inquiry />
     case '/kvkk':
-      return { title: privacy[lang].title, node: <Privacy /> }
-    case '/uye':
-      if (!features.memberPanel) break
-      return signedIn
-        ? { title: t.member.nav.overview, node: <MemberLayout><Overview /></MemberLayout> }
-        : { title: t.nav.member, node: <MemberLogin /> }
+      return <Privacy />
   }
 
-  if (features.memberPanel && path.startsWith('/uye/')) {
-    if (!signedIn) return { title: t.nav.member, node: <MemberLogin /> }
-    if (path === '/uye/panel') return { title: t.member.nav.overview, node: <MemberLayout><Overview /></MemberLayout> }
-    if (path === '/uye/talep') return { title: t.member.nav.request, node: <MemberLayout><NewRequest /></MemberLayout> }
-    if (path === '/uye/taleplerim') return { title: t.member.nav.requests, node: <MemberLayout><Requests /></MemberLayout> }
+  if (features.memberPanel && (path === '/uye' || path.startsWith('/uye/'))) {
+    if (!signedIn) return <MemberLogin />
+    if (path === '/uye' || path === '/uye/panel') return <MemberLayout><Overview /></MemberLayout>
+    if (path === '/uye/talep') return <MemberLayout><NewRequest /></MemberLayout>
+    if (path === '/uye/taleplerim') return <MemberLayout><Requests /></MemberLayout>
   }
 
-  return { title: '404', node: <NotFound /> }
+  return <NotFound />
+}
+
+/** Keeps the browser tab and what search engines read in step with the page. */
+function usePageMeta(path: string) {
+  const { t, lang } = useLang()
+  useEffect(() => {
+    const meta = pageMeta(path, lang, t)
+    document.title = meta?.title ?? (path.startsWith('/uye') ? `${t.nav.member} · BD Private Villa Club` : notFoundTitle)
+    if (!meta) return
+    document.querySelector('meta[name=description]')?.setAttribute('content', meta.description)
+    // The 404 page has no canonical address; the built one is right on a first visit.
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')
+    if (canonical) canonical.href = new URL(hrefTo(path), canonical.href).href
+  }, [path, lang, t])
 }
 
 const AUTO_REVEAL = [
@@ -79,8 +87,8 @@ const AUTO_REVEAL = [
 
 export default function App() {
   const path = usePath()
-  const { t } = useLang()
-  const { title, node } = useRoute()
+  const node = useRoute()
+  usePageMeta(path)
   useStackedSections(path)
 
   useEffect(() => {
@@ -91,10 +99,6 @@ export default function App() {
   useEffect(() => {
     document.documentElement.style.setProperty('--page-bg', `url("${backdropFor(path)}")`)
   }, [path])
-
-  useEffect(() => {
-    document.title = title ? `${title} · BD Private Villa Club` : `BD Private Villa Club — ${t.brand.slogan}`
-  }, [title, t])
 
   // Reveal content as it enters the viewport (fade + rise, images unveil).
   // Without JS every section stays visible. With reduced motion the reveal is

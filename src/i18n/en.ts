@@ -1,7 +1,11 @@
 import type { Dict } from './tr'
 
 export const en: Dict = {
-  meta: { locale: 'en' },
+  meta: {
+    locale: 'en',
+    /** Shown under the site's name in search results. */
+    home: 'A 5-year holiday membership in private villas in Kalkan. 1, 2 or 3 weeks every year with Silver, Gold and Premium.',
+  },
   brand: {
     name: 'BD PRIVATE VILLA CLUB',
     sub: 'BEYOND ORDINARY HOLIDAYS',

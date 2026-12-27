@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useLang } from '../i18n/LangContext'
-import { Link, useQuery } from '../router'
+import { hrefTo, Link, useQuery } from '../router'
 import { packages, type PackageId } from '../data/packages'
 import { PageHero } from '../components/Blocks'
 import { villaCover } from '../data/media'
@@ -168,7 +168,7 @@ export function Inquiry() {
                   <span>
                     {t.inquiry.consent.before}
                     {/* New tab, so what is already typed in the form is kept. */}
-                    <a href="#/kvkk" target="_blank" rel="noopener">{t.inquiry.consent.link}</a>
+                    <a href={hrefTo('/kvkk')} target="_blank" rel="noopener">{t.inquiry.consent.link}</a>
                     {t.inquiry.consent.after}
                   </span>
                 </label>

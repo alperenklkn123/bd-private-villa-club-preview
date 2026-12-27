@@ -1,5 +1,9 @@
 export const tr = {
-  meta: { locale: 'tr' },
+  meta: {
+    locale: 'tr',
+    /** Shown under the site's name in search results. */
+    home: 'Kalkan’daki özel villalarda 5 yıllık tatil üyeliği. Silver, Gold ve Premium paketlerle her yıl 1, 2 ya da 3 hafta.',
+  },
   brand: {
     name: 'BD PRIVATE VILLA CLUB',
     sub: 'BEYOND ORDINARY HOLIDAYS',
