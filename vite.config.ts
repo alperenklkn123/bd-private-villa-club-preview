@@ -12,9 +12,9 @@ const siteUrl = onGitHubPages
   ? 'https://alperenklkn123.github.io/bd-private-villa-club-preview/'
   : 'https://bdprivatevillaclub.com/'
 
-// Only the real site may show up in search engines: not the old address, not branch previews.
+// Only the real site may show up in search engines: not the old address, the trial site or branch previews.
 const branch = process.env.WORKERS_CI_BRANCH
-const indexable = !onGitHubPages && (branch === undefined || branch === 'main')
+const indexable = !onGitHubPages && process.env.TRIAL_SITE !== '1' && (branch === undefined || branch === 'main')
 
 /** Fills in %SITE_URL% and %ROBOTS% in index.html. */
 function siteMeta(): Plugin {

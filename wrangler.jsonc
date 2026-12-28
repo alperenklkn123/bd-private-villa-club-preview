@@ -29,5 +29,27 @@
     { "pattern": "www.bdprivatevillaclub.com", "custom_domain": true }
   ],
   // Lets Cloudflare publish a trial copy of every pull request.
-  "previews": {}
+  "previews": {},
+
+  // The trial site: its own Worker and database, so nothing tried there reaches the
+  // real site. Built with "npm run build:deneme", deployed with "--env deneme".
+  // The whole address sits behind the login. It has no send_email on purpose:
+  // the enquiry form must not mail the club from here.
+  "env": {
+    "deneme": {
+      "routes": [{ "pattern": "deneme.bdprivatevillaclub.com", "custom_domain": true }],
+      "workers_dev": false,
+      "assets": {
+        "directory": "./dist",
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*", "/yonetim/*"]
+      },
+      "ratelimits": [
+        { "name": "FORM_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+      ],
+      "d1_databases": [{ "binding": "DB", "database_name": "bd-villa-deneme", "migrations_dir": "migrations" }],
+      // Filled in once the login exists; until then the panel answers nobody.
+      "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" }
+    }
+  }
 }
