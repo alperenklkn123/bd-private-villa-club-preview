@@ -22,6 +22,9 @@ export const occupancy: Occupancy = {
   '105': [],
 }
 
+/** How many months the calendars show, counting the current one. */
+export const MONTHS_AHEAD = 18
+
 /** Longer than any stay: a mistyped year. */
 const MAX_NIGHTS = 366
 

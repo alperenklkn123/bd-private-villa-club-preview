@@ -2,6 +2,7 @@
  * Villa verileri — müşterinin 19 Aralık 2026'da dokümana yazdığı bilgiler.
  * layout: oda planı (1+1, 3+1 …); bedrooms bundan gelir.
  * capacity: kişi aralığı, ör. '2–4'.
+ * Yönetim panelinden değiştirilen bilgiler bunların yerine geçer.
  */
 export interface Villa {
   id: string
@@ -17,15 +18,66 @@ export interface Villa {
   seaView: boolean | null
 }
 
+/** What the club can change about a villa in its panel. */
+export interface VillaFacts {
+  bedrooms: number
+  bathrooms: number
+  guestsMin: number
+  guestsMax: number
+  privatePool: boolean
+  heatedPool: boolean
+  jacuzzi: boolean
+  bbq: boolean
+  seaView: boolean
+}
+export type AllVillaFacts = Record<string, VillaFacts>
+
 const allAmenities = { privatePool: true, heatedPool: true, jacuzzi: true, bbq: true, seaView: true }
 
-export const villas: Villa[] = [
-  { id: '101', destinationId: 'kalkan', layout: '1+1', bedrooms: 1, bathrooms: 1, capacity: '2–4', ...allAmenities },
-  { id: '102', destinationId: 'kalkan', layout: '3+1', bedrooms: 3, bathrooms: 3, capacity: '6–8', ...allAmenities },
-  { id: '103', destinationId: 'kalkan', layout: '2+1', bedrooms: 2, bathrooms: 3, capacity: '4–6', ...allAmenities },
-  { id: '104', destinationId: 'kalkan', layout: '3+1', bedrooms: 3, bathrooms: 3, capacity: '8–10', ...allAmenities },
-  { id: '105', destinationId: 'kalkan', layout: '3+1', bedrooms: 3, bathrooms: 3, capacity: '6–8', ...allAmenities },
-]
+export const villaFacts: AllVillaFacts = {
+  '101': { bedrooms: 1, bathrooms: 1, guestsMin: 2, guestsMax: 4, ...allAmenities },
+  '102': { bedrooms: 3, bathrooms: 3, guestsMin: 6, guestsMax: 8, ...allAmenities },
+  '103': { bedrooms: 2, bathrooms: 3, guestsMin: 4, guestsMax: 6, ...allAmenities },
+  '104': { bedrooms: 3, bathrooms: 3, guestsMin: 8, guestsMax: 10, ...allAmenities },
+  '105': { bedrooms: 3, bathrooms: 3, guestsMin: 6, guestsMax: 8, ...allAmenities },
+}
+
+/** Limits of the number fields, also used by the panel's buttons. */
+export const FACT_LIMITS = { bedrooms: [1, 12], bathrooms: [1, 12], guestsMin: [1, 30], guestsMax: [1, 30] } as const
+const NUMBERS = Object.keys(FACT_LIMITS) as (keyof typeof FACT_LIMITS)[]
+const SWITCHES = ['privatePool', 'heatedPool', 'jacuzzi', 'bbq', 'seaView'] as const
+
+/** Checks villa details from the panel or the server; one wrong value refuses everything. */
+export function parseVillaFacts(v: unknown): AllVillaFacts | null {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return null
+  const given = v as Record<string, unknown>
+  if (Object.keys(given).some((id) => !Object.hasOwn(villaFacts, id))) return null
+  const result: AllVillaFacts = {}
+  for (const id of Object.keys(villaFacts)) {
+    const facts = Object.hasOwn(given, id) ? given[id] : villaFacts[id]
+    if (typeof facts !== 'object' || facts === null) return null
+    const f = facts as VillaFacts
+    const numbersOk = NUMBERS.every((k) => Number.isInteger(f[k]) && f[k] >= FACT_LIMITS[k][0] && f[k] <= FACT_LIMITS[k][1])
+    if (!numbersOk || f.guestsMin > f.guestsMax || !SWITCHES.every((k) => typeof f[k] === 'boolean')) return null
+    if (Object.keys(facts).length !== NUMBERS.length + SWITCHES.length) return null
+    result[id] = { ...f }
+  }
+  return result
+}
+
+/** The villas as the pages show them. */
+export function toVillas(all: AllVillaFacts): Villa[] {
+  return Object.entries(all).map(([id, { guestsMin, guestsMax, ...f }]) => ({
+    id,
+    destinationId: 'kalkan',
+    layout: `${f.bedrooms}+1`,
+    capacity: guestsMin === guestsMax ? `${guestsMin}` : `${guestsMin}–${guestsMax}`,
+    ...f,
+  }))
+}
+
+/** For what doesn't change in the panel (addresses, page list). Details: useContent() in lib/liveContent.ts. */
+export const villas: Villa[] = toVillas(villaFacts)
 
 export function getVilla(id: string) {
   return villas.find((v) => v.id === id)

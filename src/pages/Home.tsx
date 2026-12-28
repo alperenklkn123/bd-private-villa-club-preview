@@ -2,7 +2,8 @@ import { useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { destinationSlides, kalkanView, sharedMedia } from '../data/media'
-import { villas, destinations } from '../data/villas'
+import { destinations } from '../data/villas'
+import { useContent } from '../lib/liveContent'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
 import { PackageCard } from '../components/Blocks'
@@ -16,6 +17,7 @@ import { IconArrow, IconCalendarLine, IconChat, IconGlobeLine, IconPin, IconSpar
 const PROMISE_ICONS = [IconCalendarLine, IconSparkleLine, IconWalletLine, IconChat, IconGlobeLine, IconTransferLine]
 
 export function Home() {
+  const { villas } = useContent()
   const { t } = useLang()
   const heroRef = useRef<HTMLElement>(null)
 

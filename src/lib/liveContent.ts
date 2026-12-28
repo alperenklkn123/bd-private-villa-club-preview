@@ -1,5 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react'
+import { contactDefaults, parseContact, type Contact } from '../data/contact'
 import { occupancy, parseOccupancy, type Occupancy, type Stay } from '../data/occupancy'
+import { parseVillaFacts, toVillas, villas, type Villa } from '../data/villas'
+import { readStore, writeStore } from '../storage'
 
 /**
  * Content the club changes in its panel, fetched while the page is already open.
@@ -7,34 +10,57 @@ import { occupancy, parseOccupancy, type Occupancy, type Stay } from '../data/oc
  * then shows what is in src/data.
  */
 const live = import.meta.env.VITE_PANEL === '1'
+const LAST = 'bdvc-content'
 
-type State = { status: 'loading' | 'unavailable' } | { status: 'ready'; occupancy: Occupancy }
+interface Content {
+  villas: Villa[]
+  contact: Contact
+}
+interface State extends Content {
+  stays: Occupancy | 'loading' | 'unavailable'
+}
 
-let state: State = live ? { status: 'loading' } : { status: 'ready', occupancy }
+/** Anything missing or damaged falls back to what is in the code. */
+function readContent(v: unknown): Content {
+  const given = (typeof v === 'object' && v !== null ? v : {}) as Record<string, unknown>
+  const facts = given.villas === undefined ? null : parseVillaFacts(given.villas)
+  return {
+    villas: facts ? toVillas(facts) : villas,
+    contact: (given.contact === undefined ? null : parseContact(given.contact)) ?? contactDefaults,
+  }
+}
+
+// Start with what this visitor saw last, so a changed phone number doesn't flip on screen.
+let state: State = live
+  ? { ...readContent(readStore<unknown>(LAST, null)), stays: 'loading' }
+  : { villas, contact: contactDefaults, stays: occupancy }
 let started = false
 const listeners = new Set<() => void>()
 
 async function load(): Promise<State> {
+  // Old booked dates would mislead, so those are never kept.
+  const failed: State = { ...state, stays: 'unavailable' }
   try {
     const res = await fetch('/api/content', { signal: AbortSignal.timeout(8000) })
-    if (!res.ok) return { status: 'unavailable' }
-    const { content } = (await res.json()) as { content?: { occupancy?: unknown } }
-    if (!content) return { status: 'unavailable' }
+    if (!res.ok) return failed
+    const { content } = (await res.json()) as { content?: Record<string, unknown> }
+    if (!content) return failed
+    writeStore(LAST, { villas: content.villas, contact: content.contact })
     // Nothing saved yet: what the code says still holds.
-    const checked = content.occupancy === undefined ? occupancy : parseOccupancy(content.occupancy)
-    return checked ? { status: 'ready', occupancy: checked } : { status: 'unavailable' }
+    const stays = content.occupancy === undefined ? occupancy : parseOccupancy(content.occupancy)
+    return { ...readContent(content), stays: stays ?? 'unavailable' }
   } catch {
-    return { status: 'unavailable' }
+    return failed
   }
 }
 
-function start() {
+export function loadContent() {
   if (!live || started) return
   started = true
   void load().then((next) => {
     state = next
     // Try again on the next page that needs it.
-    if (next.status === 'unavailable') started = false
+    if (next.stays === 'unavailable') started = false
     listeners.forEach((l) => l())
   })
 }
@@ -46,9 +72,13 @@ const subscribe = (l: () => void) => {
   }
 }
 
+export function useContent(): Content {
+  return useSyncExternalStore(subscribe, () => state)
+}
+
 /** A villa's booked dates. Never guesses: without fresh data it says so. */
 export function useStays(villaId: string): Stay[] | 'loading' | 'unavailable' {
-  const now = useSyncExternalStore(subscribe, () => state)
-  useEffect(start, [])
-  return now.status === 'ready' ? (now.occupancy[villaId] ?? []) : now.status
+  const { stays } = useSyncExternalStore(subscribe, () => state)
+  useEffect(loadContent, [])
+  return typeof stays === 'string' ? stays : (stays[villaId] ?? [])
 }

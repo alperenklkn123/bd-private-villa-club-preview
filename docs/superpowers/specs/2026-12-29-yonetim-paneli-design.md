@@ -56,5 +56,6 @@ geçerken R2'ye haftalık dışa aktarma eklenir.
 1. **Temel:** veritabanı, giriş denetimi, içerik adresi, doluluğun siteye bağlanması
 2. Panel: ana menü, doluluk, villa bilgileri, iletişim, geçmiş
 3. Fotoğraflar
-4. Yazılar, otomatik çeviri taslağı, önizleme
+4. Yazılar, otomatik çeviri taslağı, önizleme. Villa tanıtım yazılarında oda, banyo ve kişi
+   sayısı da geçiyor: canlıya geçmeden panelden değiştirilebilir olmalı
 5. Yeni villa ve ülke, sonra canlıya geçiş

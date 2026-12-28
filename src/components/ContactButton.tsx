@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, usePath } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { whatsappLink } from '../data/contact'
+import { useContent } from '../lib/liveContent'
 import { IconChat, IconWhatsApp } from './Icons'
 
 /**
@@ -13,6 +14,7 @@ import { IconChat, IconWhatsApp } from './Icons'
 export function ContactButton() {
   const { t } = useLang()
   const path = usePath()
+  const { contact } = useContent()
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function ContactButton() {
 
   if (path === '/bilgi-talebi' || path === '/uye' || path.startsWith('/uye/')) return null
 
-  const wa = whatsappLink(t.ui.contact.prefill)
+  const wa = whatsappLink(contact, t.ui.contact.prefill)
   const label = wa ? t.ui.contact.whatsapp : t.ui.contact.label
   const className = `contact-fab ${wa ? 'is-whatsapp' : ''} ${shown ? 'is-shown' : ''}`
   const inner = (

@@ -1,4 +1,4 @@
-import { localeOf, type Lang } from './i18n/lang'
+import { localeOf, type Lang } from './i18n/lang.ts'
 
 /** Date helpers on plain "YYYY-MM-DD" strings, computed in UTC to avoid TZ drift. */
 export function toUTC(iso: string) {

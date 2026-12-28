@@ -61,16 +61,17 @@ export interface HistoryItem {
   at: string
   by: string
   restoredFrom: number | null
+  value: unknown
 }
 
 /** Newest first. */
 export async function history(db: Database, section: string): Promise<HistoryItem[]> {
   const { results } = await db
     .prepare(
-      `SELECT version, saved_at AS at, saved_by AS "by", restored_from AS restoredFrom
-       FROM revisions WHERE section = ? ORDER BY version DESC LIMIT 100`,
+      `SELECT version, saved_at AS at, saved_by AS "by", restored_from AS restoredFrom, value
+       FROM revisions WHERE section = ? ORDER BY version DESC LIMIT 50`,
     )
     .bind(section)
-    .all<HistoryItem>()
-  return results
+    .all<HistoryItem & { value: string }>()
+  return results.map((r) => ({ ...r, value: JSON.parse(r.value) as unknown }))
 }

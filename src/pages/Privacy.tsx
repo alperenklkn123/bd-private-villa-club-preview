@@ -1,5 +1,6 @@
 import { useLang } from '../i18n/LangContext'
-import { contact } from '../data/contact'
+import { COMPANY, phoneDisplay, phoneLink } from '../data/contact'
+import { useContent } from '../lib/liveContent'
 import { privacy, type PrivacyBlock, type PrivacyText } from '../data/privacy'
 
 /** KVKK privacy notice. The text lives in data/privacy.ts. */
@@ -28,14 +29,13 @@ export function Privacy() {
 }
 
 function Controller({ text }: { text: PrivacyText }) {
+  const { contact } = useContent()
   return (
     <dl className="legal-company">
-      <div><dt>{text.company.name}</dt><dd>{contact.company}</dd></div>
+      <div><dt>{text.company.name}</dt><dd>{COMPANY}</dd></div>
       <div><dt>{text.company.address}</dt><dd>{contact.address.join(', ')}</dd></div>
       <div><dt>{text.company.email}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-      {contact.phones.map((p) => (
-        <div key={p.tel}><dt>{text.company.phone}</dt><dd><a href={`tel:${p.tel}`}>{p.display}</a></dd></div>
-      ))}
+      <div><dt>{text.company.phone}</dt><dd><a href={phoneLink(contact.phone)}>{phoneDisplay(contact.phone)}</a></dd></div>
     </dl>
   )
 }
