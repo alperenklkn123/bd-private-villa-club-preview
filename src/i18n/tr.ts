@@ -90,7 +90,7 @@ export const tr = {
       { title: 'Üyelik devri', text: 'Kulüp onayıyla üyeliği başka bir kişiye devredebilme imkânı.' },
     ],
     villasEyebrow: 'Koleksiyon',
-    villasTitle: "Kalkan'da beş özel villa",
+    villasTitle: 'Kalkan’da beş özel villa',
     villasText: 'Kulübün ilk koleksiyonu Kalkan’daki 101–105 numaralı villalardan oluşur.',
     pickDestination: 'Destinasyon seçin',
     prev: 'Önceki villalar',
@@ -271,7 +271,7 @@ export const tr = {
       },
       {
         q: 'Üyelik ücretleri ne kadar?',
-        a: 'Üyelik ücretleri ve ödeme planı için bizi telefonla arayabilir, e-posta gönderebilir ya da Instagram üzerinden yazabilirsiniz.',
+        a: 'Üyelik ücretleri ve ödeme planı için bilgi talebi formunu doldurabilir, bizi telefonla arayabilir ya da WhatsApp, e-posta veya Instagram üzerinden yazabilirsiniz.',
       },
       {
         q: 'Neden üyelik satın almalıyım?',
