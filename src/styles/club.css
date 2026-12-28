@@ -1618,6 +1618,10 @@ main.has-hero {
   font-variant-numeric: tabular-nums;
 }
 
+.vcal-day.is-loading {
+  opacity: 0.45;
+}
+
 .vcal-day.is-past {
   color: #a9a49c;
 }

@@ -162,6 +162,7 @@ export const de: Dict = {
       prev: 'Vorheriger Monat',
       next: 'Nächster Monat',
       note: 'Der Kalender dient nur zur Information. Unser Team bestätigt Ihren Termin.',
+      unavailable: 'Der Kalender kann gerade nicht angezeigt werden. Bitte fragen Sie freie Termine bei uns an.',
     },
     locationText:
       'Kalkan ist ein Küstenort am Mittelmeer im Landkreis Kaş, Provinz Antalya. Wo die Villa liegt, sehen Sie auf der Karte.',

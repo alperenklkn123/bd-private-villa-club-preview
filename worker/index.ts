@@ -1,9 +1,11 @@
 /**
- * The only server code of the site: turns the enquiry form into an email to the
- * club's own mailbox. Nothing is stored here. Every other address is a static file.
+ * The server code of the site. The enquiry form becomes an email to the club's own
+ * mailbox and is not stored; the panel's content is in panel.ts. Every other
+ * address is a static file.
  */
 import { packages } from '../src/data/packages.ts'
 import { LANGS } from '../src/i18n/lang.ts'
+import { panel, publicContent, type PanelEnv } from './panel.ts'
 
 const TO = 'info@bdprivatevillaclub.com'
 // Not a mailbox: replies go to the visitor (replyTo), bounces to Cloudflare.
@@ -13,7 +15,7 @@ const MAX_BODY = 10_000
 /** Faster than anyone types: a script. */
 const MIN_FILL_MS = 2_000
 
-export interface Env {
+export interface Env extends PanelEnv {
   EMAIL: {
     send(message: {
       to: string
@@ -106,7 +108,10 @@ async function inquiry(request: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (new URL(request.url).pathname === '/api/inquiry') return inquiry(request, env)
+    const { pathname } = new URL(request.url)
+    if (pathname === '/api/inquiry') return inquiry(request, env)
+    if (pathname === '/api/content') return publicContent(request, env)
+    if (pathname.startsWith('/yonetim/api/')) return panel(request, env)
     return reply(404, 'not-found')
   },
 }

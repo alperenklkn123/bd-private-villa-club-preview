@@ -159,6 +159,7 @@ export const en: Dict = {
       prev: 'Previous month',
       next: 'Next month',
       note: 'The calendar is for information only. Our team confirms your dates.',
+      unavailable: 'The calendar can’t be shown right now. Please contact us for available dates.',
     },
     locationText:
       'Kalkan is a coastal town on the Mediterranean in the Kaş district of Antalya. You can see where the villa is on the map.',

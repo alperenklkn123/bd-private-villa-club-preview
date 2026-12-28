@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { isoOf, monthLabel, todayISO, weekdayLabels } from '../dates'
-import { occupancy, type Stay } from '../data/occupancy'
+import type { Stay } from '../data/occupancy'
+import { useStays } from '../lib/liveContent'
+import { Link } from '../router'
 import { IconChevronL, IconChevronR } from './Icons'
 
 /** How far ahead visitors can look, counting the current month. */
 const MONTHS_AHEAD = 18
 
-function Month({ year, month, stays, today }: { year: number; month: number; stays: Stay[]; today: string }) {
+function Month({ year, month, stays, today }: { year: number; month: number; stays: Stay[] | null; today: string }) {
   const { t, lang } = useLang()
   const lead = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7 // Monday-first
   const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
@@ -21,11 +23,11 @@ function Month({ year, month, stays, today }: { year: number; month: number; sta
         {Array.from({ length: days }, (_, i) => {
           const iso = isoOf(year, month, i + 1)
           const past = iso < today
-          const full = !past && stays.some((s) => iso >= s.start && iso < s.end)
+          const full = !past && !!stays?.some((s) => iso >= s.start && iso < s.end)
           return (
             <span
               key={iso}
-              className={`vcal-day ${past ? 'is-past' : full ? 'is-full' : 'is-free'}`}
+              className={`vcal-day ${past ? 'is-past' : !stays ? 'is-loading' : full ? 'is-full' : 'is-free'}`}
               style={i === 0 ? { gridColumnStart: lead + 1 } : undefined}
             >
               {i + 1}
@@ -43,11 +45,22 @@ export function VillaCalendar({ villaId }: { villaId: string }) {
   const { t } = useLang()
   const c = t.villas.calendar
   const [offset, setOffset] = useState(0)
+  const stays = useStays(villaId)
 
   const today = todayISO()
   const at = (n: number) => {
     const d = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1 + n, 1))
     return { year: d.getUTCFullYear(), month: d.getUTCMonth() }
+  }
+
+  if (stays === 'unavailable') {
+    return (
+      <div className="detail-block">
+        <h2 className="h-sub">{c.title}</h2>
+        <p role="status">{c.unavailable}</p>
+        <Link to="/bilgi-talebi" className="btn btn-dark">{t.nav.inquiry}</Link>
+      </div>
+    )
   }
 
   return (
@@ -62,10 +75,10 @@ export function VillaCalendar({ villaId }: { villaId: string }) {
             <IconChevronR />
           </button>
         </div>
-        <div className="vcal-months" aria-live="polite">
+        <div className="vcal-months" aria-live="polite" aria-busy={stays === 'loading'}>
           {[0, 1].map((n) => {
             const m = at(offset + n)
-            return <Month key={`${m.year}-${m.month}`} {...m} stays={occupancy[villaId] ?? []} today={today} />
+            return <Month key={`${m.year}-${m.month}`} {...m} stays={stays === 'loading' ? null : stays} today={today} />
           })}
         </div>
         <div className="vcal-legend">
