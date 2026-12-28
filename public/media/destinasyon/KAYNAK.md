@@ -1,11 +1,12 @@
-# Destinasyon fotoğrafları (ana sayfa, dönen kemer)
+# Destinasyon fotoğrafları (ana sayfa)
 
 Unsplash'ten indirildi (Unsplash Lisansı: ücretsiz, ticari kullanıma açık, isim yazmak zorunlu değil).
 900 px genişliğe küçültüldü. Yalnızca destinasyonun atmosferi içindir; kulübün villası değildir.
-Sitede bu ülkeler "Planlanıyor" etiketiyle gösterilir.
+Kalkan dışındaki yerler sitede "Planlanıyor" etiketiyle gösterilir.
 
 | Dosya | Ülke | Kaynak |
 |---|---|---|
+| kalkan.jpg (1400 px, renkleri hafif yumuşatıldı; "Kalkan’dan başlayan bir kulüp" bölümü) | Kalkan | https://unsplash.com/photos/gasa-cN0Yws (Hayrullah Gozcu) |
 | yunanistan.jpg | Yunanistan | https://unsplash.com/photos/vF0l0bqLRKY (Tânia Mousinho) |
 | ispanya.jpg | İspanya | https://unsplash.com/photos/aue3vSw8DQQ (Reiseuhu) |
 | tayland.jpg | Tayland | https://unsplash.com/photos/ZrDSEgdqzfY (Spenser Sembrat) |
