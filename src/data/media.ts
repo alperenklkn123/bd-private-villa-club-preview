@@ -300,6 +300,14 @@ const dest = (destinationId: string, file: string, alt: Text, focus?: string): D
   alt,
 })
 
+/** Ana sayfanın "Kalkan’dan başlayan bir kulüp" bölümündeki manzara (Unsplash). */
+export const kalkanView = dest('kalkan', 'kalkan', {
+  tr: 'Kalkan limanı, plajı ve koyu',
+  en: 'Kalkan harbour, beach and bay',
+  de: 'Hafen, Strand und Bucht von Kalkan',
+  ru: 'Гавань, пляж и бухта Калкана',
+}, '38%')
+
 export const destinationSlides: DestinationSlide[] = [
   { destinationId: 'kalkan', src: storyImage.src ?? '', focus: storyImage.focus, alt: storyImage.alt ?? { tr: '', en: '', de: '', ru: '' } },
   dest('greece', 'yunanistan', {

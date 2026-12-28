@@ -3207,6 +3207,12 @@ a.dest-tab {
   }
 }
 
+/* Single Kalkan view: keep the label off the middle of the photo. */
+.collage-main .dest-show-tag {
+  top: auto;
+  bottom: 20px;
+}
+
 .dest-show-tag svg {
   color: var(--gold);
   flex: none;

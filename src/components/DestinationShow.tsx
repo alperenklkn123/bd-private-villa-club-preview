@@ -9,6 +9,8 @@ interface Props {
   className?: string
   /** Time each photo stays before the next one sweeps in. */
   interval?: number
+  /** Further down the page: load the first photo only when it comes near. */
+  lazy?: boolean
 }
 
 /**
@@ -18,7 +20,7 @@ interface Props {
  * never suggests a villa that doesn't exist. With reduced motion the photos
  * only fade; the show pauses while the tab is hidden.
  */
-export function DestinationShow({ slides, className = '', interval = 3000 }: Props) {
+export function DestinationShow({ slides, className = '', interval = 3000, lazy }: Props) {
   const { t, lang } = useLang()
   const [index, setIndex] = useState(0)
   const [prev, setPrev] = useState<number | null>(null)
@@ -50,7 +52,7 @@ export function DestinationShow({ slides, className = '', interval = 3000 }: Pro
           className={i === index ? 'is-on' : i === prev ? 'is-prev' : undefined}
           data-focus={s.focus ? '' : undefined}
           style={s.focus ? ({ '--focus-x': s.focus } as CSSProperties) : undefined}
-          loading={i === 0 ? 'eager' : 'lazy'}
+          loading={i === 0 && !lazy ? 'eager' : 'lazy'}
           decoding="async"
         />
       ))}

@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { destinationSlides, sharedMedia, villaCover } from '../data/media'
+import { destinationSlides, kalkanView, sharedMedia } from '../data/media'
 import { villas, destinations } from '../data/villas'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
@@ -188,7 +188,7 @@ export function Home() {
             <p className="fine-print">{t.home.visionNote}</p>
           </div>
           <div className="story-collage" data-reveal="image">
-            <MediaFrame item={villaCover('105')} label={t.common.villaName('105')} className="collage-main" />
+            <DestinationShow slides={[kalkanView]} lazy className="collage-main" />
           </div>
         </div>
       </section>
