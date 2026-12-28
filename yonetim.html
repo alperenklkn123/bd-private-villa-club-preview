@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // While a new version rolls out, a server may not have this page's files yet:
+      // say so and try again, instead of waiting forever.
+      addEventListener('error', function (e) {
+        var t = e.target
+        if (!t || !/\/static\//.test(t.src || t.href || '') || window.bdRetry) return
+        var tries = 99
+        try {
+          tries = Number(sessionStorage.getItem('bd-panel-retry')) || 0
+          sessionStorage.setItem('bd-panel-retry', String(tries + 1))
+        } catch (err) { /* no storage, no safe way to count */ }
+        window.bdRetry = true
+        var say = function () {
+          document.querySelector('.boot').textContent =
+            tries < 20 ? 'Panel güncelleniyor, birazdan kendiliğinden açılır…' : 'Panel açılamadı. Birkaç dakika sonra sayfayı yenileyin.'
+        }
+        if (document.readyState === 'loading') addEventListener('DOMContentLoaded', say)
+        else say()
+        if (tries < 20) setTimeout(function () { location.reload() }, 4000)
+      }, true)
+      addEventListener('load', function () {
+        if (!window.bdRetry) try { sessionStorage.removeItem('bd-panel-retry') } catch (err) { /* private mode */ }
+      })
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1C1D1F" />
+    <title>Yönetim, BD Private Villa Club</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="BD Yönetim" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"><p class="boot">Yönetim açılıyor…</p></div>
+    <script type="module" src="/src/panel/main.tsx"></script>
+  </body>
+</html>

@@ -6,6 +6,9 @@ import App from './App.tsx'
 import { LangProvider } from './i18n/LangContext'
 import { MemberProvider } from './member/MemberContext'
 import { liftIntro } from './lib/intro'
+import { loadContent } from './lib/liveContent'
+
+loadContent()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

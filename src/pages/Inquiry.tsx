@@ -6,7 +6,8 @@ import { PageHero } from '../components/Blocks'
 import { villaCover } from '../data/media'
 import { IconCheck, IconInstagram, IconMail, IconPhone } from '../components/Icons'
 import { ContactDetails } from '../components/ContactDetails'
-import { contact } from '../data/contact'
+import { instagramLink, phoneDisplay, phoneLink } from '../data/contact'
+import { useContent } from '../lib/liveContent'
 import { features } from '../config'
 
 type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
@@ -16,6 +17,7 @@ type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
  * switched off in config.ts, the page offers phone and Instagram contact instead.
  */
 export function Inquiry() {
+  const { contact } = useContent()
   const { t, lang } = useLang()
   const query = useQuery()
   const preset = query.get('paket')
@@ -103,18 +105,16 @@ export function Inquiry() {
                     : t.inquiry.reachText}
               </p>
               <div className="reach-actions">
-                {contact.phones.map((p, i) => (
-                  <a key={p.tel} href={`tel:${p.tel}`} className={`btn btn-block ${i === 0 ? 'btn-gold' : 'btn-dark'}`}>
-                    <IconPhone width={18} height={18} /> {t.inquiry.call(p.display)}
-                  </a>
-                ))}
+                <a href={phoneLink(contact.phone)} className="btn btn-block btn-gold">
+                  <IconPhone width={18} height={18} /> {t.inquiry.call(phoneDisplay(contact.phone))}
+                </a>
                 {contact.email && (
                   <a href={`mailto:${contact.email}`} className="btn btn-block btn-line">
                     <IconMail width={18} height={18} /> {t.inquiry.emailUs}
                   </a>
                 )}
                 {contact.instagram && (
-                  <a href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener noreferrer" className="btn btn-block btn-line">
+                  <a href={instagramLink(contact.instagram)} target="_blank" rel="noopener noreferrer" className="btn btn-block btn-line">
                     <IconInstagram width={18} height={18} /> {t.inquiry.instagram}
                   </a>
                 )}
@@ -181,7 +181,7 @@ export function Inquiry() {
               <div role="alert">
                 {failed && (
                   <p className="field-error form-failed">
-                    {t.inquiry.failed} <a href={`tel:${contact.phones[0].tel}`}>{contact.phones[0].display}</a>
+                    {t.inquiry.failed} <a href={phoneLink(contact.phone)}>{phoneDisplay(contact.phone)}</a>
                   </p>
                 )}
               </div>

@@ -1,6 +1,7 @@
 import { useLang } from '../i18n/LangContext'
 import { Link, navigate, useQuery } from '../router'
-import { villas, destinations } from '../data/villas'
+import { destinations } from '../data/villas'
+import { useContent } from '../lib/liveContent'
 import { villaCover } from '../data/media'
 import { PageHero, VillaCard } from '../components/Blocks'
 import { IconGlobeLine, IconPin } from '../components/Icons'
@@ -11,6 +12,7 @@ import { IconGlobeLine, IconPin } from '../components/Icons'
  * Adding villas elsewhere only needs their destinationId in data/villas.ts.
  */
 export function Villas() {
+  const { villas } = useContent()
   const { t } = useLang()
   const query = useQuery()
   const countOf = (id: string) => villas.filter((v) => v.destinationId === id).length

@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { beforeEach, test } from 'node:test'
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose'
+import { contactDefaults } from '../src/data/contact.ts'
 import { parseOccupancy } from '../src/data/occupancy.ts'
+import { villaFacts } from '../src/data/villas.ts'
 import { adminEmail } from './access.ts'
 import worker, { type Env } from './index.ts'
 import type { Database } from './store.ts'
@@ -156,6 +158,18 @@ test('undo brings an old version back and loses nothing', async () => {
   const { json } = await call('/yonetim/api/history/occupancy')
   assert.deepEqual(json.history.map((h: any) => [h.version, h.restoredFrom, h.by]), [[3, 1, EDITOR], [2, null, EDITOR], [1, null, EDITOR]])
   assert.equal((await call('/yonetim/api/restore/occupancy', { method: 'POST', body: { base: 3, version: 99 } })).status, 404)
+})
+
+test('villa and contact details are checked and tidied before they are saved', async () => {
+  const save = (section: string, value: unknown) => call(`/yonetim/api/content/${section}`, { method: 'PUT', body: { base: 0, value } })
+  assert.equal((await save('villas', { '101': { bedrooms: 0 } })).json.error, 'value')
+  assert.equal((await save('contact', { ...contactDefaults, phone: '12' })).json.error, 'value')
+  assert.equal((await save('contact', { ...contactDefaults, phone: '0532 123 45 67' })).status, 200)
+  assert.equal((await save('villas', { '101': { ...villaFacts['101'], bathrooms: 2 } })).status, 200)
+  const { content } = (await call('/api/content', { jwt: null })).json
+  assert.equal(content.contact.phone, '905321234567')
+  assert.equal(content.villas['101'].bathrooms, 2)
+  assert.equal((await call('/yonetim/api/history/contact')).json.history[0].value.phone, '905321234567')
 })
 
 test('wrong data and requests from elsewhere change nothing', async () => {

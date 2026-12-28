@@ -3,7 +3,9 @@
  * behind the login. The site's pages never pass through here, so they stay up
  * whatever happens to the panel or its database.
  */
+import { parseContact } from '../src/data/contact.ts'
 import { parseOccupancy } from '../src/data/occupancy.ts'
+import { parseVillaFacts } from '../src/data/villas.ts'
 import { adminEmail, type AccessEnv } from './access.ts'
 import { history, latest, revision, save, type Database } from './store.ts'
 
@@ -15,7 +17,11 @@ export interface PanelEnv extends AccessEnv {
 const MAX_BODY = 200_000
 
 /** What can be edited, and the check each value must pass before it is saved. */
-const sections = new Map<string, (value: unknown) => unknown>([['occupancy', parseOccupancy]])
+const sections = new Map<string, (value: unknown) => unknown>([
+  ['occupancy', parseOccupancy],
+  ['villas', parseVillaFacts],
+  ['contact', parseContact],
+])
 
 const answer = (status: number, body: Record<string, unknown>) =>
   Response.json({ ok: status < 300, ...body }, { status, headers: { 'Cache-Control': 'no-store' } })

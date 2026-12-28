@@ -1,13 +1,10 @@
 import { useState } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { isoOf, monthLabel, todayISO, weekdayLabels } from '../dates'
-import type { Stay } from '../data/occupancy'
+import { MONTHS_AHEAD, type Stay } from '../data/occupancy'
 import { useStays } from '../lib/liveContent'
 import { Link } from '../router'
 import { IconChevronL, IconChevronR } from './Icons'
-
-/** How far ahead visitors can look, counting the current month. */
-const MONTHS_AHEAD = 18
 
 function Month({ year, month, stays, today }: { year: number; month: number; stays: Stay[] | null; today: string }) {
   const { t, lang } = useLang()

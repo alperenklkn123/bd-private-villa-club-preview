@@ -3,7 +3,8 @@ import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
 import { features as siteFeatures } from '../config'
-import { destinations, getVilla, villas } from '../data/villas'
+import { destinations } from '../data/villas'
+import { useContent } from '../lib/liveContent'
 import { villaCover, villaMedia } from '../data/media'
 import { Lightbox } from '../components/Lightbox'
 import { PageHero, Spec } from '../components/Blocks'
@@ -27,7 +28,8 @@ export function VillaDetail({ id }: { id: string }) {
   const { signedIn } = useMember()
   const [lightbox, setLightbox] = useState<number | null>(null)
   const closeLb = useCallback(() => setLightbox(null), [])
-  const villa = getVilla(id)
+  const { villas } = useContent()
+  const villa = villas.find((v) => v.id === id)
   if (!villa) return <NotFound />
 
   const name = t.common.villaName(villa.id)
