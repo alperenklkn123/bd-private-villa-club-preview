@@ -274,7 +274,7 @@ export const de: Dict = {
       },
       {
         q: 'Was kostet die Mitgliedschaft?',
-        a: 'Zu Mitgliedsbeiträgen und Zahlungsplänen rufen Sie uns bitte an oder schreiben Sie uns per E-Mail oder auf Instagram.',
+        a: 'Zu Mitgliedsbeiträgen und Zahlungsplänen füllen Sie bitte das Anfrageformular aus, rufen Sie uns an oder schreiben Sie uns per WhatsApp, E-Mail oder Instagram.',
       },
       {
         q: 'Warum sollte ich Mitglied werden?',

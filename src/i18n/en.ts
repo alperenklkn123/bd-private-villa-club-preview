@@ -271,7 +271,7 @@ export const en: Dict = {
       },
       {
         q: 'How much is membership?',
-        a: 'For membership fees and payment plans, call us, email us or send us a message on Instagram.',
+        a: 'For membership fees and payment plans, fill in the enquiry form, call us, or write to us on WhatsApp, by email or on Instagram.',
       },
       {
         q: 'Why should I buy a membership?',
