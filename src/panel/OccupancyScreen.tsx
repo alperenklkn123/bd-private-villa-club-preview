@@ -97,67 +97,69 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
       <h1>Doluluk</h1>
       <VillaTabs ids={Object.keys(api.saved.occupancy.value)} current={villaId} screen="doluluk" />
 
-      <section ref={cal} className="cal" aria-label={`Villa ${villaId} takvimi`}>
-        <div className="cal-head">
-          <button type="button" className="round" disabled={offset === 0} onClick={() => setOffset(offset - 1)} aria-label="Önceki ay"><IconChevronL /></button>
-          <h2 aria-live="polite">{monthLabel(year, index, 'tr')}</h2>
-          <button type="button" className="round" disabled={offset >= lastOffset} onClick={() => setOffset(offset + 1)} aria-label="Sonraki ay"><IconChevronR /></button>
-        </div>
-        <div className="cal-days" aria-hidden="true">{WEEKDAYS.map((w) => <span key={w}>{w}</span>)}</div>
-        {weeks.map((week) => {
-          const days = Array.from({ length: 7 }, (_, i) => addDays(week.start, i))
-          if (byDay) {
-            return (
-              <div key={week.start} className="week">
-                {days.map((iso) => {
-                  const s = stateOf(iso)
-                  return (
-                    <button key={iso} type="button" className={dayClass(iso)} disabled={s.past} aria-pressed={s.picked} onClick={() => tapDay(iso)} aria-label={`${formatDate(iso, 'tr')}, ${s.full ? 'dolu' : 'boş'}`}>
-                      {Number(iso.slice(8))}
-                    </button>
-                  )
-                })}
-              </div>
-            )
-          }
-          const n = bookedNights(stays, week)
-          const on = picked !== null && week.end > picked.start && week.start < picked.end
-          return (
-            <button key={week.start} type="button" className="week" disabled={week.end <= today} aria-pressed={on} onClick={() => tapWeek(week)} aria-label={`${stayLabel(week)}, ${n === 0 ? 'boş' : n === 7 ? 'dolu' : `${n} gece dolu`}`}>
-              {days.map((iso) => <span key={iso} className={dayClass(iso)}>{Number(iso.slice(8))}</span>)}
-            </button>
-          )
-        })}
-        <div className="cal-foot">
-          <p className="season-key"><i className="key is-full" /> Dolu <i className="key" /> Boş</p>
-          <div className="switch-two" role="group" aria-label="Seçim şekli">
-            <button type="button" aria-pressed={!byDay} onClick={() => { setByDay(false); clear() }}>Hafta seç</button>
-            <button type="button" aria-pressed={byDay} onClick={() => { setByDay(true); clear() }}>Gün seç</button>
+      <div className="split">
+        <section ref={cal} className="card cal" aria-label={`Villa ${villaId} takvimi`}>
+          <div className="cal-head">
+            <button type="button" className="round" disabled={offset === 0} onClick={() => setOffset(offset - 1)} aria-label="Önceki ay"><IconChevronL /></button>
+            <h2 aria-live="polite">{monthLabel(year, index, 'tr')}</h2>
+            <button type="button" className="round" disabled={offset >= lastOffset} onClick={() => setOffset(offset + 1)} aria-label="Sonraki ay"><IconChevronR /></button>
           </div>
-        </div>
-        <p className="hint">
-          {byDay
-            ? 'Önce giriş gününe, sonra çıkış gününe dokunun.'
-            : 'Bir satır, cumartesiden cumartesiye bir haftadır. Haftaya dokunun. Daha uzun süre için hemen yanındaki haftaya da dokunun.'}
-        </p>
-      </section>
+          <div className="cal-days" aria-hidden="true">{WEEKDAYS.map((w) => <span key={w}>{w}</span>)}</div>
+          {weeks.map((week) => {
+            const days = Array.from({ length: 7 }, (_, i) => addDays(week.start, i))
+            if (byDay) {
+              return (
+                <div key={week.start} className="week">
+                  {days.map((iso) => {
+                    const s = stateOf(iso)
+                    return (
+                      <button key={iso} type="button" className={dayClass(iso)} disabled={s.past} aria-pressed={s.picked} onClick={() => tapDay(iso)} aria-label={`${formatDate(iso, 'tr')}, ${s.full ? 'dolu' : 'boş'}`}>
+                        {Number(iso.slice(8))}
+                      </button>
+                    )
+                  })}
+                </div>
+              )
+            }
+            const n = bookedNights(stays, week)
+            const on = picked !== null && week.end > picked.start && week.start < picked.end
+            return (
+              <button key={week.start} type="button" className="week" disabled={week.end <= today} aria-pressed={on} onClick={() => tapWeek(week)} aria-label={`${stayLabel(week)}, ${n === 0 ? 'boş' : n === 7 ? 'dolu' : `${n} gece dolu`}`}>
+                {days.map((iso) => <span key={iso} className={dayClass(iso)}>{Number(iso.slice(8))}</span>)}
+              </button>
+            )
+          })}
+          <div className="cal-foot">
+            <p className="season-key"><i className="key is-full" /> Dolu <i className="key" /> Boş</p>
+            <div className="switch-two" role="group" aria-label="Seçim şekli">
+              <button type="button" aria-pressed={!byDay} onClick={() => { setByDay(false); clear() }}>Hafta seç</button>
+              <button type="button" aria-pressed={byDay} onClick={() => { setByDay(true); clear() }}>Gün seç</button>
+            </div>
+          </div>
+          <p className="hint">
+            {byDay
+              ? 'Önce giriş gününe, sonra çıkış gününe dokunun.'
+              : 'Bir satır, cumartesiden cumartesiye bir haftadır. Haftaya dokunun. Daha uzun süre için hemen yanındaki haftaya da dokunun.'}
+          </p>
+        </section>
 
-      <section className="booked">
-        <h2>Villa {villaId} için dolu tarihler</h2>
-        {upcoming.length === 0 ? (
-          <p className="hint">Dolu tarih yok. Site bütün haftaları boş gösteriyor.</p>
-        ) : (
-          <ul>
-            {upcoming.map((s) => (
-              <li key={s.start}>
-                <button type="button" onClick={() => show(s)}>
-                  <span>{stayLabel(s)}</span> <small>{lengthOf(s)}</small> <IconChevronR width={18} height={18} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <section className="card booked">
+          <h2>Villa {villaId} için dolu tarihler</h2>
+          {upcoming.length === 0 ? (
+            <p className="hint">Dolu tarih yok. Site bütün haftaları boş gösteriyor.</p>
+          ) : (
+            <ul>
+              {upcoming.map((s) => (
+                <li key={s.start}>
+                  <button type="button" onClick={() => show(s)}>
+                    <span>{stayLabel(s)}</span> <small>{lengthOf(s)}</small> <IconChevronR width={18} height={18} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
 
       {(picked || arrival) && (
         <Dock><div className="bar" role="region" aria-label="Seçilen tarihler">

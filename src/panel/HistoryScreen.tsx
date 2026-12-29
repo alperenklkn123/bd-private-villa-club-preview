@@ -1,49 +1,13 @@
-import { useEffect, useState } from 'react'
-import { loadHistory, parseSection, type HistoryEntry } from './api'
-import { defaults, describe, type Section } from './describe'
+import { useState } from 'react'
+import type { HistoryEntry } from './api'
+import { defaults, type Section } from './describe'
+import { NAMES, SECTIONS, useHistory, when } from './history'
 import { same } from './merge'
 import type { PanelApi } from './Panel'
 
-const NAMES: Record<Section, string> = { occupancy: 'Doluluk', villas: 'Villa bilgileri', contact: 'İletişim bilgileri' }
-const SECTIONS = Object.keys(NAMES) as Section[]
-
-interface Row {
-  section: Section
-  entry: HistoryEntry
-  changes: string[]
-}
-
-function rowsOf<S extends Section>(section: S, entries: HistoryEntry[]): Row[] {
-  return entries.flatMap((entry, i) => {
-    const before = entries[i + 1]
-    // The list ends at the 50 newest: without the one before it, the oldest can't be described.
-    if (!before && entry.version > 1) return []
-    const from = before ? parseSection(section, before.value) : defaults[section]
-    const to = parseSection(section, entry.value)
-    return from && to ? [{ section, entry, changes: describe(section, from, to) }] : []
-  })
-}
-
-const when = (iso: string) => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-
 export function HistoryScreen({ api }: { api: PanelApi }) {
-  const [rows, setRows] = useState<Row[] | 'loading' | 'failed'>('loading')
+  const rows = useHistory(api)
   const [asking, setAsking] = useState<string | null>(null)
-  const versions = SECTIONS.map((s) => api.saved[s].version).join()
-
-  useEffect(() => {
-    let current = true
-    const load = async () => {
-      const lists = await Promise.all(SECTIONS.map(loadHistory))
-      if (!current) return
-      const found = lists.flatMap((res, i) => (res.ok ? rowsOf(SECTIONS[i], res.data) : []))
-      setRows(lists.every((l) => l.ok) ? found.sort((a, b) => (a.entry.at < b.entry.at ? 1 : -1)) : 'failed')
-    }
-    void load()
-    return () => {
-      current = false
-    }
-  }, [versions])
 
   const back = async (section: Section, entry: HistoryEntry) => {
     const ok = await api.restore(section, entry.version, `${NAMES[section]} ${when(entry.at)} haline döndü.`)
@@ -61,7 +25,7 @@ export function HistoryScreen({ api }: { api: PanelApi }) {
       {rows === 'failed' && <p className="hint" role="alert">Kayıtlar getirilemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</p>}
       {Array.isArray(rows) && rows.length === 0 && <p className="hint">Henüz bir değişiklik yapılmadı. Kaydettiğiniz her şey burada görünecek.</p>}
       {Array.isArray(rows) && rows.length > 0 && (
-        <ol className="log">
+        <ol className="card log">
           {rows.map(({ section, entry, changes }) => {
             const key = `${section}-${entry.version}`
             const now = entry.version === api.saved[section].version
@@ -89,7 +53,7 @@ export function HistoryScreen({ api }: { api: PanelApi }) {
         </ol>
       )}
       {Array.isArray(rows) && changed.length > 0 && (
-        <section className="first-state">
+        <section className="card first-state">
           <h2>Panelden önceki hal</h2>
           <p className="hint">Sitenin, panelde hiçbir şey değişmeden önceki bilgilerine döner. Kayıtlar burada durur.</p>
           {changed.map((s) => (

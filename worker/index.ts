@@ -111,7 +111,7 @@ export default {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/inquiry') return inquiry(request, env)
     if (pathname === '/api/content') return publicContent(request, env)
-    if (pathname.startsWith('/yonetim/api/')) return panel(request, env)
+    if (pathname.startsWith('/admin/api/')) return panel(request, env)
     return reply(404, 'not-found')
   },
 }

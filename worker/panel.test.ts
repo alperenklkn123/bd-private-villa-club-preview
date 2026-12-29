@@ -78,7 +78,7 @@ async function call(path: string, o: Call = {}) {
   return { status: res.status, json: await res.json() as Record<string, any>, headers: res.headers }
 }
 const week = (villa: string, start: string, end: string) => ({ [villa]: [{ start, end }] })
-const put = (base: number, value: unknown, o: Call = {}) => call('/yonetim/api/content/occupancy', { method: 'PUT', body: { base, value }, ...o })
+const put = (base: number, value: unknown, o: Call = {}) => call('/admin/api/content/occupancy', { method: 'PUT', body: { base, value }, ...o })
 
 test('occupancy: good stays are kept, in order', () => {
   assert.deepEqual(
@@ -122,11 +122,11 @@ test('login: only a valid, current token for this panel opens it', async () => {
 
 test('every panel address is closed without a login', async () => {
   for (const [path, method] of [['me', 'GET'], ['content', 'GET'], ['content/occupancy', 'PUT'], ['history/occupancy', 'GET'], ['restore/occupancy', 'POST'], ['yok', 'GET']]) {
-    const { status, json } = await call(`/yonetim/api/${path}`, { method, jwt: null, body: method === 'GET' ? undefined : {} })
+    const { status, json } = await call(`/admin/api/${path}`, { method, jwt: null, body: method === 'GET' ? undefined : {} })
     assert.equal(status, 403, path)
     assert.deepEqual(json, { ok: false, error: 'login' })
   }
-  assert.equal((await call('/yonetim/api/me')).json.email, EDITOR)
+  assert.equal((await call('/admin/api/me')).json.email, EDITOR)
 })
 
 test('a saved change is on the site at once, without who saved it', async () => {
@@ -146,22 +146,22 @@ test('two people saving at once: the second is told, the first is kept', async (
   assert.deepEqual(results.map((r) => r.status).sort(), [200, 409])
   assert.equal(results.find((r) => r.status === 409)!.json.error, 'conflict')
   assert.equal((await put(7, a)).status, 409)
-  assert.equal((await call('/yonetim/api/content')).json.content.occupancy.version, 1)
+  assert.equal((await call('/admin/api/content')).json.content.occupancy.version, 1)
 })
 
 test('undo brings an old version back and loses nothing', async () => {
   await put(0, week('101', '2027-06-19', '2027-06-26'))
   await put(1, {})
-  const back = await call('/yonetim/api/restore/occupancy', { method: 'POST', body: { base: 2, version: 1 } })
+  const back = await call('/admin/api/restore/occupancy', { method: 'POST', body: { base: 2, version: 1 } })
   assert.equal(back.status, 200)
   assert.equal((await call('/api/content')).json.content.occupancy['101'].length, 1)
-  const { json } = await call('/yonetim/api/history/occupancy')
+  const { json } = await call('/admin/api/history/occupancy')
   assert.deepEqual(json.history.map((h: any) => [h.version, h.restoredFrom, h.by]), [[3, 1, EDITOR], [2, null, EDITOR], [1, null, EDITOR]])
-  assert.equal((await call('/yonetim/api/restore/occupancy', { method: 'POST', body: { base: 3, version: 99 } })).status, 404)
+  assert.equal((await call('/admin/api/restore/occupancy', { method: 'POST', body: { base: 3, version: 99 } })).status, 404)
 })
 
 test('villa and contact details are checked and tidied before they are saved', async () => {
-  const save = (section: string, value: unknown) => call(`/yonetim/api/content/${section}`, { method: 'PUT', body: { base: 0, value } })
+  const save = (section: string, value: unknown) => call(`/admin/api/content/${section}`, { method: 'PUT', body: { base: 0, value } })
   assert.equal((await save('villas', { '101': { bedrooms: 0 } })).json.error, 'value')
   assert.equal((await save('contact', { ...contactDefaults, phone: '12' })).json.error, 'value')
   assert.equal((await save('contact', { ...contactDefaults, phone: '0532 123 45 67' })).status, 200)
@@ -169,7 +169,7 @@ test('villa and contact details are checked and tidied before they are saved', a
   const { content } = (await call('/api/content', { jwt: null })).json
   assert.equal(content.contact.phone, '905321234567')
   assert.equal(content.villas['101'].bathrooms, 2)
-  assert.equal((await call('/yonetim/api/history/contact')).json.history[0].value.phone, '905321234567')
+  assert.equal((await call('/admin/api/history/contact')).json.history[0].value.phone, '905321234567')
 })
 
 test('wrong data and requests from elsewhere change nothing', async () => {
@@ -181,8 +181,8 @@ test('wrong data and requests from elsewhere change nothing', async () => {
   assert.equal((await put(0, ok, { type: 'text/plain' })).status, 415)
   assert.equal((await put(0, ok, { body: '{' })).status, 400)
   assert.equal((await put(0, ok, { body: 'x'.repeat(300_000) })).status, 413)
-  for (const s of ['yok', 'constructor', '__proto__']) assert.equal((await call(`/yonetim/api/content/${s}`, { method: 'PUT', body: { base: 0, value: {} } })).status, 404, s)
-  assert.equal((await call('/yonetim/api/content/occupancy', { method: 'DELETE' })).status, 405)
+  for (const s of ['yok', 'constructor', '__proto__']) assert.equal((await call(`/admin/api/content/${s}`, { method: 'PUT', body: { base: 0, value: {} } })).status, 404, s)
+  assert.equal((await call('/admin/api/content/occupancy', { method: 'DELETE' })).status, 405)
   assert.deepEqual((await call('/api/content')).json.content, {})
 })
 

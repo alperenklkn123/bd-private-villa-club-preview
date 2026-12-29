@@ -22,7 +22,7 @@ geri alınamaması; izinsiz birinin girebilmesi; ziyaretçiye yanlış doluluk g
 ```
 Ziyaretçi ─> sabit sayfalar (veritabanından bağımsız)
           └> GET /api/content ─> Worker ─> D1
-Yönetici  ─> Cloudflare Access (e-postaya kod) ─> /yonetim ─> Worker imzayı doğrular ─> D1
+Yönetici  ─> Cloudflare Access (e-postaya kod) ─> /admin ─> Worker imzayı doğrular ─> D1
 ```
 
 1. **Sayfalar sabit kalır.** Güncel içerik ayrıca istenir. Sayfaları Worker'dan geçirmek,

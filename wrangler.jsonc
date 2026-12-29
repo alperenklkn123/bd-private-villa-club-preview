@@ -42,7 +42,7 @@
       "assets": {
         "directory": "./dist",
         "not_found_handling": "404-page",
-        "run_worker_first": ["/api/*", "/yonetim/*"]
+        "run_worker_first": ["/api/*", "/admin/*"]
       },
       "ratelimits": [
         { "name": "FORM_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }

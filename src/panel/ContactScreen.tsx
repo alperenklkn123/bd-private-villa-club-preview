@@ -46,7 +46,7 @@ export function ContactScreen({ api }: { api: PanelApi }) {
   return (
     <>
       <h1>İletişim</h1>
-      <form className="fields" noValidate onSubmit={(e) => { e.preventDefault(); save() }}>
+      <form className="card fields" noValidate onSubmit={(e) => { e.preventDefault(); save() }}>
         {FIELDS.map((f) => (
           <div key={f.key} className="field">
             <label htmlFor={`f-${f.key}`}>{f.label}</label>

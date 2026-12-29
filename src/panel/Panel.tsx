@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { IconBack, IconClose } from '../components/Icons'
+import { IconArrow, IconClose } from '../components/Icons'
 import { loadContent, restoreVersion, saveSection, whoAmI, type Answer, type Reason, type Saved } from './api'
 import { ContactScreen } from './ContactScreen'
 import type { Content, Section } from './describe'
@@ -7,6 +7,7 @@ import { Dock } from './Dock'
 import { HistoryScreen } from './HistoryScreen'
 import { HomeScreen } from './HomeScreen'
 import { merge, same } from './merge'
+import { Nav, SCREENS } from './Nav'
 import { OccupancyScreen } from './OccupancyScreen'
 import { VillasScreen } from './VillasScreen'
 
@@ -17,8 +18,8 @@ const subscribe = (cb: () => void) => {
 }
 const getRoute = () => window.location.hash.slice(1)
 
-const TITLES = { doluluk: 'Doluluk', villalar: 'Villalar', iletisim: 'İletişim', gecmis: 'Geçmiş' }
-type Screen = keyof typeof TITLES
+/** An unknown address opens the summary. */
+const screenOf = (name: string) => SCREENS.find((s) => s.to === name) ?? SCREENS[0]
 
 const REASONS: Record<Reason, string> = {
   login: 'Oturumunuz kapanmış. Yeni sekmede girip buraya dönün, sonra yeniden deneyin.',
@@ -51,7 +52,8 @@ export interface PanelApi {
 }
 
 export function Panel() {
-  const [screen = '', ...args] = useSyncExternalStore(subscribe, getRoute).split('/')
+  const [name, ...args] = useSyncExternalStore(subscribe, getRoute).split('/')
+  const { to: screen, title } = screenOf(name)
   const [saved, setSaved] = useState<Saved | null>(null)
   const [failed, setFailed] = useState<Reason | null>(null)
   const [drafts, setDrafts] = useState<Drafts>({})
@@ -97,8 +99,8 @@ export function Panel() {
   const route = [screen, ...args].join('/')
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = `${TITLES[screen as Screen] ?? 'Yönetim'}, BD Private Villa Club`
-  }, [screen])
+    document.title = `${title}, BD Private Villa Club yönetim`
+  }, [title])
   const lastScreen = useRef(screen)
   useEffect(() => {
     if (lastScreen.current !== screen) setNotice(null)
@@ -107,7 +109,7 @@ export function Panel() {
 
   if (!saved) {
     return (
-      <Shell email={null}>
+      <Shell>
         {failed ? (
           <div className="blocked" role="alert">
             <h1>{failed === 'login' ? 'Giriş gerekiyor' : 'Panel şu an açılamıyor'}</h1>
@@ -203,13 +205,13 @@ export function Panel() {
   else page = <HomeScreen api={api} />
 
   return (
-    <Shell email={email} back={screen in TITLES}>
+    <Shell email={email} nav={<Nav screen={screen} isDirty={api.isDirty} />}>
       {page}
       {notice && (
         <Dock><div className={`notice is-${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>
           <p>{notice.text}</p>
           {notice.undo && <button type="button" className="notice-act" disabled={busy} onClick={notice.undo}>Geri al</button>}
-          {notice.login && <a className="notice-act" href="/yonetim" target="_blank" rel="noopener">Yeniden gir</a>}
+          {notice.login && <a className="notice-act" href="/admin" target="_blank" rel="noopener">Yeniden gir</a>}
           <button type="button" className="notice-close" onClick={() => setNotice(null)} aria-label="Bildirimi kapat">
             <IconClose width={18} height={18} />
           </button>
@@ -221,26 +223,36 @@ export function Panel() {
 
 const trial = /^(deneme\.|localhost$|127\.)/.test(window.location.hostname)
 
-function Shell({ email, back, children }: { email: string | null; back?: boolean; children: ReactNode }) {
+function Shell({ email, nav, children }: { email?: string | null; nav?: ReactNode; children: ReactNode }) {
   return (
     <div className="panel">
-      <header className="top">
-        {back ? (
-          <a href="#" className="top-back"><IconBack width={20} height={20} /> Ana menü</a>
-        ) : (
-          <span className="top-brand"><img src="/brand/logo.png" alt="" width="34" height="34" /> Yönetim</span>
-        )}
-        <a href="/" target="_blank" rel="noopener" className="top-site">Siteyi aç</a>
+      <header className="side">
+        <a href="#" className="brand">
+          <img src="/brand/logo.png" alt="" width="40" height="40" />
+          <span>BD Private Villa Club <small>Yönetim paneli</small></span>
+        </a>
+        {nav}
+        <div className="side-foot">
+          <a href="/" target="_blank" rel="noopener">Siteyi aç <IconArrow width={16} height={16} /></a>
+          {email && (
+            <p className="account">
+              <span>{email}</span>
+              <a href="/cdn-cgi/access/logout">Çıkış yap</a>
+            </p>
+          )}
+        </div>
       </header>
-      {trial && <p className="trial">Deneme sitesindesiniz. Buradaki değişiklikler gerçek siteyi etkilemez.</p>}
-      <main className="page">{children}</main>
+      <div className="body">
+        {trial && <p className="trial">Deneme sitesindesiniz. Buradaki değişiklikler gerçek siteyi etkilemez.</p>}
+        <main className="page">{children}</main>
+        {email && (
+          <p className="account is-phone">
+            <span>{email}</span>
+            <a href="/cdn-cgi/access/logout">Çıkış yap</a>
+          </p>
+        )}
+      </div>
       <div id="dock" />
-      {email && !back && (
-        <footer className="foot">
-          <span>{email}</span>
-          <a href="/cdn-cgi/access/logout">Çıkış yap</a>
-        </footer>
-      )}
     </div>
   )
 }
