@@ -32,7 +32,7 @@
   "previews": {},
 
   // The trial site: its own Worker and database, so nothing tried there reaches the
-  // real site. Built with "npm run build:deneme", deployed with "--env deneme".
+  // real site. Built with "npm run build:deneme", deployed with "npm run deploy:deneme".
   // The whole address sits behind the login. It has no send_email on purpose:
   // the enquiry form must not mail the club from here.
   "env": {
@@ -47,9 +47,20 @@
       "ratelimits": [
         { "name": "FORM_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
       ],
-      "d1_databases": [{ "binding": "DB", "database_name": "bd-villa-deneme", "migrations_dir": "migrations" }],
-      // Filled in once the login exists; until then the panel answers nobody.
-      "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" }
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "bd-villa-deneme",
+          "database_id": "58e0e50a-77b9-4d0e-8cf3-b45b6ac183f7",
+          "migrations_dir": "migrations"
+        }
+      ],
+      // Which login to trust (Cloudflare Zero Trust, application "deneme"). Neither is
+      // a secret; who may sign in is set only there. Empty means nobody gets in.
+      "vars": {
+        "ACCESS_TEAM": "https://bdprivatevillaclub.cloudflareaccess.com",
+        "ACCESS_AUD": "a06edd5cc356f67140c6e27e41943a0603a9b3201ca4dcf751e4ef8312efed0c"
+      }
     }
   }
 }
