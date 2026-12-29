@@ -1,5 +1,5 @@
-import type { Lang } from '../i18n/lang'
-import { features } from '../config'
+import type { Lang } from '../i18n/lang.ts'
+import { features } from '../config.ts'
 
 /**
  * KVKK AYDINLATMA METNİ — asıl metin Türkçedir, diğer diller çeviridir.

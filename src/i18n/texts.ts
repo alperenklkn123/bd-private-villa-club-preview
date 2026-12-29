@@ -1,5 +1,8 @@
 import { isLang, type Lang } from './lang.ts'
-import { tr } from './tr.ts'
+import type { Collection } from '../data/collection.ts'
+import type { Villa } from '../data/villas.ts'
+import { aboutFromFacts, anyNumber } from './collectionTexts.ts'
+import { tr, type Dict } from './tr.ts'
 
 /**
  * Texts the club changed in its panel: "home.heroSub" -> the new text, per language.
@@ -55,4 +58,29 @@ export function parseTexts(v: unknown): Texts | null {
     result[lang] = texts
   }
   return result
+}
+
+export interface Site {
+  collection: Collection
+  altered: boolean
+  villas: Villa[]
+  texts: Texts
+}
+
+/** A dictionary with the club's own changes, villas and places in it. */
+export function dress(dict: Dict, lang: Lang, { collection, altered, villas, texts }: Site, mark?: (path: string, text: string) => string): Dict {
+  const changed = texts[lang]
+  const added = villas.filter((v) => Object.hasOwn(collection.villas, v.id))
+  if (!changed && !mark && !altered && !added.length) return dict
+  const t = mapTexts(dict, (path, text) => {
+    const now = changed?.[path] ?? (altered ? anyNumber[lang][path] : undefined) ?? text
+    return mark ? mark(path, now) : now
+  })
+  if (!added.length) return t
+  const about = added.map((v) => [v.id, lang === 'tr' ? collection.villas[v.id].about : aboutFromFacts(v, lang)])
+  return {
+    ...t,
+    destinations: { ...t.destinations, ...collection.places },
+    villas: { ...t.villas, about: { ...t.villas.about, ...Object.fromEntries(about) as Record<string, string> } },
+  }
 }

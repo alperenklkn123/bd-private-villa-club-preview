@@ -6,9 +6,9 @@ import App from './App.tsx'
 import { LangProvider } from './i18n/LangContext'
 import { MemberProvider } from './member/MemberContext'
 import { liftIntro } from './lib/intro'
-import { editing, loadContent } from './lib/liveContent'
+import { editing, loadContent, previewing } from './lib/liveContent'
 
-if (import.meta.env.VITE_PANEL === '1' && editing) void import('./edit/frame').then((m) => m.startEditing())
+if (import.meta.env.VITE_PANEL === '1' && (editing || previewing)) void import('./edit/frame').then((m) => (editing ? m.startEditing() : m.startPreview()))
 else loadContent()
 
 createRoot(document.getElementById('root')!).render(

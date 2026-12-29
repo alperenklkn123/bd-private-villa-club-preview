@@ -8,6 +8,7 @@ import { Logo } from './Logo'
 import { IconClose, IconMenu } from './Icons'
 import { FlagDE, FlagGB, FlagRU, FlagTR } from './Flags'
 import { hasImageHero } from '../lib/heroPages'
+import { useContent } from '../lib/liveContent'
 import { buttonUnder, toneUnder, type Tone } from '../lib/headerTone'
 
 const PHONE = '(max-width: 899px)'
@@ -112,6 +113,7 @@ export function LangSwitch({ className = '' }: { className?: string }) {
 
 export function Header() {
   const { t } = useLang()
+  const { villas } = useContent()
   const { signedIn } = useMember()
   const path = usePath()
   // Menu is tied to the path it was opened on, so navigating closes it.
@@ -128,7 +130,7 @@ export function Header() {
   const [tone, setTone] = useState<Tone>('light')
   const [overButton, setOverButton] = useState(false)
 
-  const overHero = hasImageHero(path) && !scrolled && !open
+  const overHero = hasImageHero(path, villas) && !scrolled && !open
   // Phones: once scrolled, the header is see-through and takes its colours from what is under it.
   const glass = phone && !overHero && !open
   const look = overHero || (glass && tone === 'dark') ? 'is-transparent' : 'is-solid'

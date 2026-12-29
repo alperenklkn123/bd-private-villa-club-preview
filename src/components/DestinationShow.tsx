@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useLang } from '../i18n/LangContext'
 import type { DestinationSlide } from '../data/media'
-import { villas } from '../data/villas'
+import { useContent } from '../lib/liveContent'
 import { IconPin } from './Icons'
 
 interface Props {
@@ -22,6 +22,7 @@ interface Props {
  */
 export function DestinationShow({ slides, className = '', interval = 3000, lazy }: Props) {
   const { t, lang } = useLang()
+  const { villas } = useContent()
   const [index, setIndex] = useState(0)
   const [prev, setPrev] = useState<number | null>(null)
 

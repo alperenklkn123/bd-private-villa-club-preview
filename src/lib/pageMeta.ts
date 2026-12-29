@@ -1,13 +1,13 @@
-import type { Dict } from '../i18n/tr'
-import type { Lang } from '../i18n/lang'
-import { privacy } from '../data/privacy'
-import { villas } from '../data/villas'
+import type { Dict } from '../i18n/tr.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { privacy } from '../data/privacy.ts'
+import { villas as firstVillas, type Villa } from '../data/villas.ts'
 
 /** Every public page. The build writes an HTML file and a sitemap line for each. */
 export const PAGES = [
   '/',
   '/villalar',
-  ...villas.map((v) => `/villalar/${v.id}`),
+  ...firstVillas.map((v) => `/villalar/${v.id}`),
   '/paketler',
   '/nasil-calisir',
   '/bilgi-talebi',
@@ -26,7 +26,7 @@ export interface PageMeta {
  * What search engines and link previews show for a page; null for an unknown one.
  * Also runs at build time (vite.config.ts), so nothing here may need a browser.
  */
-export function pageMeta(path: string, lang: Lang, t: Dict): PageMeta | null {
+export function pageMeta(path: string, lang: Lang, t: Dict, villas: Villa[] = firstVillas): PageMeta | null {
   const villa = villas.find((v) => path === `/villalar/${v.id}`)
   if (villa) {
     const place = t.destinations[villa.destinationId as keyof typeof t.destinations]

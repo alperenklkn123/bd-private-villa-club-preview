@@ -1,6 +1,5 @@
 import { useLang } from '../i18n/LangContext'
 import { Link, navigate, useQuery } from '../router'
-import { destinations } from '../data/villas'
 import { useContent } from '../lib/liveContent'
 import { villaCover } from '../data/media'
 import { PageHero, VillaCard } from '../components/Blocks'
@@ -12,7 +11,7 @@ import { IconGlobeLine, IconPin } from '../components/Icons'
  * Adding villas elsewhere only needs their destinationId in data/villas.ts.
  */
 export function Villas() {
-  const { villas } = useContent()
+  const { villas, destinations } = useContent()
   const { t } = useLang()
   const query = useQuery()
   const countOf = (id: string) => villas.filter((v) => v.destinationId === id).length
@@ -58,7 +57,8 @@ export function Villas() {
                     <IconPin width={16} height={16} /> {name(current)}
                   </p>
                   <p className="mosaic-lead">{t.villas.groups[current]?.lead ?? t.villas.villaCount(list.length)}</p>
-                  {t.villas.groups[current]?.text && <p className="dest-panel-text">{t.villas.groups[current].text}</p>}
+                  {/* The text says every villa here has everything. */}
+                  {t.villas.groups[current]?.text && list.every((v) => v.privatePool && v.heatedPool && v.jacuzzi && v.bbq && v.seaView) && <p className="dest-panel-text">{t.villas.groups[current].text}</p>}
                 </div>
                 <div className="villa-mosaic">
                   {list.map((v, i) => (

@@ -1,4 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { isAltered } from '../data/collection'
+import { anyNumber } from '../i18n/collectionTexts'
 import { originals, tidy } from '../i18n/texts'
 import type { PanelApi } from './Panel'
 import { Sheet } from './Sheet'
@@ -22,16 +24,19 @@ function groupOf(path: string): { path: string; label: string }[] {
 export function TextSheet({ api, path, onClose }: { api: PanelApi; path: string; onClose: () => void }) {
   const all = api.draftOf('texts')
   const fields = groupOf(path)
-  const now = (p: string) => all.tr?.[p] ?? originals.get(p) ?? ''
+  const altered = isAltered(api.saved.collection.value)
+  /** What the site shows without a change of the club's own. */
+  const standing = (p: string) => (altered ? anyNumber.tr[p] : undefined) ?? originals.get(p) ?? ''
+  const now = (p: string) => all.tr?.[p] ?? standing(p)
   const [typed, setTyped] = useState<Record<string, string>>(() => Object.fromEntries(fields.map((f) => [f.path, now(f.path).trim()])))
   const empty = fields.filter((f) => !typed[f.path].trim())
-  const changed = fields.some((f) => now(f.path) !== originals.get(f.path))
+  const changed = fields.some((f) => now(f.path) !== standing(f.path))
 
   const set = (p: string, text: string) => {
     setTyped((t) => ({ ...t, [p]: text }))
     const clean = tidy(p, text)
     const tr = { ...all.tr }
-    if (!clean || clean === originals.get(p)) delete tr[p]
+    if (!clean || clean === standing(p)) delete tr[p]
     else tr[p] = clean
     api.edit('texts', { ...all, tr })
   }
@@ -40,7 +45,7 @@ export function TextSheet({ api, path, onClose }: { api: PanelApi; path: string;
     const tr = { ...all.tr }
     for (const f of fields) delete tr[f.path]
     api.edit('texts', { ...all, tr })
-    setTyped(Object.fromEntries(fields.map((f) => [f.path, (originals.get(f.path) ?? '').trim()])))
+    setTyped(Object.fromEntries(fields.map((f) => [f.path, standing(f.path).trim()])))
   }
 
   return (
@@ -60,12 +65,12 @@ export function TextSheet({ api, path, onClose }: { api: PanelApi; path: string;
   )
 }
 
-function Growing({ id, value, invalid, onChange }: { id: string; value: string; invalid: boolean; onChange: (v: string) => void }) {
+export function Growing({ id, value, invalid, max = 3000, onChange }: { id: string; value: string; invalid: boolean; max?: number; onChange: (v: string) => void }) {
   const box = useRef<HTMLTextAreaElement>(null)
   useLayoutEffect(() => {
     if (!box.current) return
     box.current.style.height = 'auto'
     box.current.style.height = `${box.current.scrollHeight + 2}px`
   }, [value])
-  return <textarea ref={box} id={id} rows={1} maxLength={3000} value={value} aria-invalid={invalid} onChange={(e) => onChange(e.target.value)} />
+  return <textarea ref={box} id={id} rows={1} maxLength={max} value={value} aria-invalid={invalid} onChange={(e) => onChange(e.target.value)} />
 }

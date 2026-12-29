@@ -3,16 +3,18 @@ import { loadHistory, parseSection, type HistoryEntry } from './api'
 import { defaults, describe, type Section } from './describe'
 import type { PanelApi } from './Panel'
 
-export const NAMES: Record<Section, string> = { occupancy: 'Dolu tarihler', villas: 'Villa bilgileri', contact: 'İletişim bilgileri', texts: 'Yazılar' }
-export const SECTIONS = Object.keys(NAMES) as Section[]
+/** A villa still being added has no history of its own. */
+export type Kept = Exclude<Section, 'draft'>
+export const NAMES: Record<Kept, string> = { collection: 'Villalar', occupancy: 'Dolu tarihler', villas: 'Villa bilgileri', contact: 'İletişim bilgileri', texts: 'Yazılar' }
+export const SECTIONS = Object.keys(NAMES) as Kept[]
 
 export interface Row {
-  section: Section
+  section: Kept
   entry: HistoryEntry
   changes: string[]
 }
 
-function rowsOf<S extends Section>(section: S, entries: HistoryEntry[]): Row[] {
+function rowsOf<S extends Kept>(section: S, entries: HistoryEntry[]): Row[] {
   return entries.flatMap((entry, i) => {
     const before = entries[i + 1]
     // The list ends at the 50 newest: without the one before it, the oldest can't be described.

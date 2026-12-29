@@ -8,6 +8,7 @@ import { Footer } from './components/Footer'
 import { useStackedSections } from './lib/useStackedSections'
 import { backdropFor } from './lib/backdrops'
 import { hasImageHero } from './lib/heroPages'
+import { useContent, useContentLoading } from './lib/liveContent'
 import { notFoundTitle, pageMeta } from './lib/pageMeta'
 import { ContactButton } from './components/ContactButton'
 import { Home } from './pages/Home'
@@ -59,15 +60,19 @@ function useRoute(): ReactNode {
 /** Keeps the browser tab and what search engines read in step with the page. */
 function usePageMeta(path: string) {
   const { t, lang } = useLang()
+  const { villas } = useContent()
+  const loading = useContentLoading()
   useEffect(() => {
-    const meta = pageMeta(path, lang, t)
+    const meta = pageMeta(path, lang, t, villas)
+    // Perhaps a villa added in the panel: the server has already put its title there.
+    if (!meta && loading && path.startsWith('/villalar/')) return
     document.title = meta?.title ?? (path.startsWith('/uye') ? `${t.nav.member} · BD Private Villa Club` : notFoundTitle)
     if (!meta) return
     document.querySelector('meta[name=description]')?.setAttribute('content', meta.description)
     // The 404 page has no canonical address; the built one is right on a first visit.
     const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')
     if (canonical) canonical.href = new URL(hrefTo(path), canonical.href).href
-  }, [path, lang, t])
+  }, [path, lang, t, villas, loading])
 }
 
 const AUTO_REVEAL = [
@@ -87,6 +92,7 @@ const AUTO_REVEAL = [
 
 export default function App() {
   const path = usePath()
+  const { villas } = useContent()
   const node = useRoute()
   usePageMeta(path)
   useStackedSections(path)
@@ -153,7 +159,7 @@ export default function App() {
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className={[path === '/' && 'is-home', hasImageHero(path) && 'has-hero'].filter(Boolean).join(' ')}>
+      <main id="main" tabIndex={-1} className={[path === '/' && 'is-home', hasImageHero(path, villas) && 'has-hero'].filter(Boolean).join(' ')}>
         {node}
       </main>
       <Footer />

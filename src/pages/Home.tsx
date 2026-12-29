@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { destinationSlides, kalkanView, sharedMedia } from '../data/media'
-import { destinations } from '../data/villas'
 import { useContent } from '../lib/liveContent'
 import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
@@ -17,7 +16,7 @@ import { IconArrow, IconCalendarLine, IconChat, IconGlobeLine, IconPin, IconSpar
 const PROMISE_ICONS = [IconCalendarLine, IconSparkleLine, IconWalletLine, IconChat, IconGlobeLine, IconTransferLine]
 
 export function Home() {
-  const { villas } = useContent()
+  const { villas, destinations } = useContent()
   const { t } = useLang()
   const heroRef = useRef<HTMLElement>(null)
 
@@ -182,7 +181,8 @@ export function Home() {
                   <IconPin width={18} height={18} />
                   <span className="dest-name">{t.destinations[d.id as keyof typeof t.destinations]}</span>
                   <span className={`badge ${d.active ? 'badge-gold' : 'badge-muted'}`}>
-                    {d.active ? t.home.visionNow : t.home.visionLater}
+                    {/* Only one place can be the first. */}
+                    {d.id === 'kalkan' && d.active ? t.home.visionNow : d.active ? t.villas.villaCount(villas.filter((v) => v.destinationId === d.id).length) : t.home.visionLater}
                   </span>
                 </li>
               ))}

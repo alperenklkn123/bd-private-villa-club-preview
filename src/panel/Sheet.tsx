@@ -10,12 +10,18 @@ interface Props {
   api?: PanelApi
   section?: Section
   onSave?: () => Promise<boolean>
+  /** For forms that keep their changes themselves until they are saved. */
+  dirty?: boolean
+  /** What is there now can't be saved. */
+  blocked?: boolean
+  /** Needs most of a phone's screen. */
+  tall?: boolean
 }
 
 /** The form for what was tapped: over the lower part of a phone, in the side column of a computer. */
-export function Sheet({ title, children, onClose, api, section, onSave }: Props) {
+export function Sheet({ title, children, onClose, api, section, onSave, blocked, tall, ...props }: Props) {
   const place = useRef<HTMLFormElement>(null)
-  const dirty = api && section ? api.isDirty(section) : false
+  const dirty = props.dirty ?? (api && section ? api.isDirty(section) : false)
 
   // A phone would throw its keyboard over the site at once, so only computers start in the first field.
   useEffect(() => {
@@ -43,16 +49,16 @@ export function Sheet({ title, children, onClose, api, section, onSave }: Props)
     onClose()
   }
   const save = async () => {
-    if (dirty && (await onSave?.())) onClose()
+    if (dirty && !blocked && (await onSave?.())) onClose()
   }
 
   return (
-    <form ref={place} className="sheet" aria-label={title} noValidate onSubmit={(e) => { e.preventDefault(); void save() }} onKeyDown={(e) => { if (e.key === 'Escape' && !dirty) cancel() }}>
+    <form ref={place} className={tall ? 'sheet is-tall' : 'sheet'} aria-label={title} noValidate onSubmit={(e) => { e.preventDefault(); void save() }} onKeyDown={(e) => { if (e.key === 'Escape' && !dirty) cancel() }}>
       <h2 tabIndex={-1}>{title}</h2>
       <div className="sheet-body">{children}</div>
       <div className="sheet-acts">
         <button type="button" className="btn btn-quiet" disabled={api?.busy} onClick={cancel}>{onSave ? 'Vazgeç' : 'Kapat'}</button>
-        {onSave && <button type="submit" className="btn btn-main" disabled={!dirty || api?.busy}>{api?.busy ? 'Kaydediliyor…' : 'Kaydet'}</button>}
+        {onSave && <button type="submit" className="btn btn-main" disabled={!dirty || blocked || api?.busy}>{api?.busy ? 'Kaydediliyor…' : 'Kaydet'}</button>}
       </div>
     </form>
   )

@@ -3373,3 +3373,8 @@ main > section.legal:not(.hero):not(.page-hero-media) {
   text-decoration: underline;
   white-space: nowrap;
 }
+
+/* A villa added in the panel, until its details arrive. */
+.villa-coming {
+  min-height: 100svh;
+}

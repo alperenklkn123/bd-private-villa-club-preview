@@ -11,8 +11,13 @@ const IconClock = (p: P) => (
   <svg {...line} {...p}><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4.4l3 1.8" /></svg>
 )
 
+const IconHouse = (p: P) => (
+  <svg {...line} {...p}><path d="M4 11.2 12 4.5l8 6.7M6 9.8V19.5h12V9.8M10 19.5v-5h4v5" /></svg>
+)
+
 export const SCREENS = [
   { to: '', title: 'Siteyi düzenle', Icon: IconPen },
+  { to: 'villalar', title: 'Villalar', Icon: IconHouse },
   { to: 'takvim', title: 'Dolu tarihler', Icon: IconCalendarLine },
   { to: 'gecmis', title: 'Geçmiş', Icon: IconClock },
 ] as const

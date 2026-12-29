@@ -1,25 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
-import { villas } from '../data/villas'
+import { shownVillas } from '../data/collection'
 import type { FromSite, Pick, ToSite } from '../edit/frame'
 import { ContactSheet } from './ContactSheet'
 import type { PanelApi } from './Panel'
 import { Sheet } from './Sheet'
 import { TextSheet } from './TextSheet'
+import { AboutSheet, MapSheet, PhotosSheet } from './VillaExtras'
 import { VillaSheet } from './VillaSheet'
 
-const PAGES = [
+const pagesOf = (ids: string[]) => [
   { path: '/', name: 'Ana sayfa' },
   { path: '/villalar', name: 'Villalarımız' },
-  ...villas.map((v) => ({ path: `/villalar/${v.id}`, name: `Villa ${v.id}` })),
+  ...ids.map((id) => ({ path: `/villalar/${id}`, name: `Villa ${id}` })),
   { path: '/paketler', name: 'Üyelik paketleri' },
   { path: '/nasil-calisir', name: 'Nasıl çalışır?' },
   { path: '/bilgi-talebi', name: 'Bilgi talebi' },
 ]
 
+const NOT_HERE = 'Burası şimdilik buradan değişmiyor.'
 const SAVE_FIRST = 'Önce “Kaydet” ya da “Vazgeç” deyin.'
 
 /** The site itself, on which everything is changed by tapping it (the other half: src/edit/frame.ts). */
-export function SiteScreen({ api, hidden }: { api: PanelApi; hidden: boolean }) {
+export function SiteScreen({ api, hidden, villaId }: { api: PanelApi; hidden: boolean; villaId?: string }) {
+  const PAGES = pagesOf(shownVillas(api.saved.villas.value, api.saved.collection.value).map((v) => v.id))
   const frame = useRef<HTMLIFrameElement>(null)
   const [ready, setReady] = useState(false)
   const [page, setPage] = useState('/')
@@ -44,7 +47,7 @@ export function SiteScreen({ api, hidden }: { api: PanelApi; hidden: boolean }) 
         setPage(e.data.path)
         setPick(null)
       } else if (e.data.bd === 'locked') setNudge(SAVE_FIRST)
-      else if (e.data.bd === 'nothing') setNudge('Burası şimdilik buradan değişmiyor.')
+      else if (e.data.bd === 'nothing') setNudge(NOT_HERE)
       else if (e.data.bd === 'pick') {
         setNudge(null)
         if (e.data.pick.kind === 'calendar') window.location.hash = `takvim/${e.data.pick.villaId}`
@@ -68,15 +71,20 @@ export function SiteScreen({ api, hidden }: { api: PanelApi; hidden: boolean }) 
     return () => window.clearTimeout(timer)
   }, [nudge])
 
-  const content = JSON.stringify({ occupancy: api.saved.occupancy.value, villas: api.draftOf('villas'), contact: api.draftOf('contact'), texts: api.draftOf('texts') })
+  const content = JSON.stringify({ occupancy: api.saved.occupancy.value, villas: api.draftOf('villas'), contact: api.draftOf('contact'), texts: api.draftOf('texts'), collection: api.draftOf('collection') })
   useEffect(() => {
     if (ready) tell({ bd: 'draft', content: JSON.parse(content) as Record<string, unknown> })
   }, [ready, content])
 
-  const locked = api.isDirty('texts') || api.isDirty('villas') || api.isDirty('contact')
+  const locked = api.isDirty('texts') || api.isDirty('villas') || api.isDirty('contact') || api.isDirty('collection')
   useEffect(() => {
     tell({ bd: 'lock', on: locked })
   }, [locked, ready])
+
+  // "Düzenle" in the list of villas.
+  useEffect(() => {
+    if (ready && villaId) tell({ bd: 'go', path: `/villalar/${villaId}` })
+  }, [ready, villaId])
 
   const close = () => {
     setPick(null)
@@ -104,11 +112,14 @@ export function SiteScreen({ api, hidden }: { api: PanelApi; hidden: boolean }) 
       <iframe ref={frame} name="bd-duzenle" title="Siteniz" src="/" />
       {pick?.kind === 'text' && <TextSheet key={pick.path} api={api} path={pick.path} onClose={close} />}
       {pick?.kind === 'villa' && <VillaSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
+      {pick?.kind === 'about' && <AboutSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
+      {pick?.kind === 'map' && <MapSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
+      {pick?.kind === 'photos' && <PhotosSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
       {pick?.kind === 'contact' && <ContactSheet api={api} onClose={close} />}
       {pick?.kind === 'photo' && (
         <Sheet title="Fotoğraf" onClose={close}>
           <img className="sheet-photo" src={pick.src} alt="" />
-          <p className="hint">Fotoğraf değiştirme sıradaki adımda buraya geliyor.</p>
+          <p className="hint">Bu fotoğraf şimdilik buradan değişmiyor. Villaların fotoğraflarını villanın kendi sayfasında değiştirebilirsiniz.</p>
         </Sheet>
       )}
       {nudge && <p className="nudge" role="alert">{nudge}</p>}

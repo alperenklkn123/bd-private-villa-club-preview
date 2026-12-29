@@ -44,27 +44,33 @@ function parseStay(v: unknown): Stay | null {
   return nights >= 1 && nights <= MAX_NIGHTS ? { start, end } : null
 }
 
+/** One villa's stays in order; null when any of them is doubtful or two overlap. */
+export function parseStays(list: unknown): Stay[] | null {
+  if (!Array.isArray(list)) return null
+  const stays: Stay[] = []
+  for (const item of list) {
+    const stay = parseStay(item)
+    if (!stay) return null
+    stays.push(stay)
+  }
+  stays.sort((a, b) => (a.start < b.start ? -1 : 1))
+  return stays.some((s, i) => i > 0 && s.start < stays[i - 1].end) ? null : stays
+}
+
 /**
  * Checks occupancy coming from the panel or the server. One doubtful stay
  * refuses everything: a calendar that is partly right is worse than none.
+ * Villas added in the panel (data/collection.ts) are only known by their number here.
  */
 export function parseOccupancy(v: unknown): Occupancy | null {
   if (typeof v !== 'object' || v === null || Array.isArray(v)) return null
   const given = v as Record<string, unknown>
-  if (Object.keys(given).some((id) => !villas.some((villa) => villa.id === id))) return null
+  if (!Object.keys(given).every((id) => /^[1-9]\d{2,3}$/.test(id))) return null
 
   const result: Occupancy = {}
-  for (const { id } of villas) {
-    const list = Object.hasOwn(given, id) ? given[id] : []
-    if (!Array.isArray(list)) return null
-    const stays: Stay[] = []
-    for (const item of list) {
-      const stay = parseStay(item)
-      if (!stay) return null
-      stays.push(stay)
-    }
-    stays.sort((a, b) => (a.start < b.start ? -1 : 1))
-    if (stays.some((s, i) => i > 0 && s.start < stays[i - 1].end)) return null
+  for (const id of new Set([...villas.map((v) => v.id), ...Object.keys(given)])) {
+    const stays = parseStays(Object.hasOwn(given, id) ? given[id] : [])
+    if (!stays) return null
     result[id] = stays
   }
   return result

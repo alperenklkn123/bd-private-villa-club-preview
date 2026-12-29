@@ -3,14 +3,16 @@
  * behind the login. The site's pages never pass through here, so they stay up
  * whatever happens to the panel or its database.
  */
+import { parseCollection, parseDraft } from '../src/data/collection.ts'
 import { parseContact } from '../src/data/contact.ts'
 import { parseOccupancy } from '../src/data/occupancy.ts'
 import { parseVillaFacts } from '../src/data/villas.ts'
 import { parseTexts } from '../src/i18n/texts.ts'
 import { adminEmail, type AccessEnv } from './access.ts'
+import { keepPhoto, type PhotosEnv } from './photos.ts'
 import { history, latest, revision, save, type Database } from './store.ts'
 
-export interface PanelEnv extends AccessEnv {
+export interface PanelEnv extends AccessEnv, PhotosEnv {
   /** Missing until the panel goes live. */
   DB?: Database
 }
@@ -23,6 +25,8 @@ const sections = new Map<string, (value: unknown) => unknown>([
   ['villas', parseVillaFacts],
   ['contact', parseContact],
   ['texts', parseTexts],
+  ['collection', parseCollection],
+  ['draft', parseDraft],
 ])
 
 const answer = (status: number, body: Record<string, unknown>) =>
@@ -40,12 +44,13 @@ async function withDatabase(env: PanelEnv, work: (db: Database) => Promise<Respo
   }
 }
 
-/** What visitors see: values only, not versions or who saved them. */
+/** What visitors see: values only, not versions or who saved them, and not a villa still being added. */
 export function publicContent(request: Request, env: PanelEnv): Promise<Response> | Response {
   if (request.method !== 'GET') return refuse(405, 'method')
-  return withDatabase(env, async (db) =>
-    answer(200, { content: Object.fromEntries(Object.entries(await latest(db)).map(([k, c]) => [k, c.value])) }),
-  )
+  return withDatabase(env, async (db) => {
+    const { draft: _, ...shown } = await latest(db)
+    return answer(200, { content: Object.fromEntries(Object.entries(shown).map(([k, c]) => [k, c.value])) })
+  })
 }
 
 type Body = { fields: Record<string, unknown> } | { refused: Response }
@@ -76,6 +81,11 @@ export async function panel(request: Request, env: PanelEnv): Promise<Response> 
   const [action, section, ...rest] = new URL(request.url).pathname.slice('/admin/api/'.length).split('/')
   const { method } = request
   if (action === 'me' && section === undefined) return method === 'GET' ? answer(200, { email: by }) : refuse(405, 'method')
+  if (action === 'photos' && section === undefined) {
+    if (method !== 'POST') return refuse(405, 'method')
+    const kept = await keepPhoto(request, env)
+    return 'id' in kept ? answer(200, { id: kept.id }) : refuse(kept.status, kept.error)
+  }
   if (action === 'content' && section === undefined) {
     if (method !== 'GET') return refuse(405, 'method')
     return withDatabase(env, async (db) => answer(200, { content: await latest(db) }))
