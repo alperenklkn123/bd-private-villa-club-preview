@@ -13,7 +13,7 @@ export type Pick =
   | { kind: 'villa' | 'calendar'; villaId: string }
   | { kind: 'contact' }
   | { kind: 'photo'; src: string }
-export type FromSite = { bd: 'ready' } | { bd: 'page'; path: string } | { bd: 'pick'; pick: Pick } | { bd: 'locked' }
+export type FromSite = { bd: 'ready' } | { bd: 'page'; path: string } | { bd: 'pick'; pick: Pick } | { bd: 'locked' } | { bd: 'nothing' }
 export type ToSite = { bd: 'draft'; content: Record<string, unknown> } | { bd: 'go'; path: string } | { bd: 'lock'; on: boolean } | { bd: 'done' }
 
 const PATHS = [...originals.keys()]
@@ -51,11 +51,15 @@ const STYLE = `
     outline: 1px dashed rgb(184 151 90 / .6); outline-offset: 4px; border-radius: 3px
   }
   @media (hover: hover) { [data-ed]:hover, .spec-row:hover, .feature-list:hover, .vcal:hover, .contact-list:hover { outline-style: solid !important } }
+  /* A tap goes to what is around them: the field's label, the map's card. */
+  main input, main textarea, main select, iframe { pointer-events: none !important }
   .bd-on { outline: 3px solid #b8975a !important; outline-offset: 5px !important }
 `
 
 /** Buttons that only move things on the page keep working. */
-const WORKING = '.menu-toggle, .rail-btn, .vg-nav button, .segmented button'
+const WORKING = '.menu-toggle, .rail-btn, .vg-nav button, .vcal-nav button'
+/** These also show something that would stay hidden otherwise, such as the answer to a question. */
+const SHOWS_MORE = '.faq button, .segmented button, button.dest-tab'
 
 const send = (message: FromSite) => window.parent.postMessage(message, window.location.origin)
 
@@ -106,16 +110,21 @@ export function startEditing() {
       if (c.type === 'characterData') untag(c.target)
       else c.addedNodes.forEach(untagAll)
     }
+    // Some lists rebuild an item when its title changes.
+    const path = chosen?.getAttribute('data-ed')
+    if (path && !chosen?.isConnected) choose(document.querySelector(`[data-ed="${path}"]`))
     tellPage()
   }).observe(document.body, { childList: true, characterData: true, subtree: true })
 
   window.addEventListener('click', (e) => {
     if ((e.target as Element).closest(WORKING)) return
-    e.preventDefault()
-    e.stopPropagation()
-    const found = find(e)
-    if (!found) return
+    if (locked || !(e.target as Element).closest(SHOWS_MORE)) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
     if (locked) return send({ bd: 'locked' })
+    const found = find(e)
+    if (!found) return send({ bd: 'nothing' })
     if ('go' in found) return navigate(found.go)
     choose(found.el)
     send({ bd: 'pick', pick: found.pick })

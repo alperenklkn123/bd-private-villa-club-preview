@@ -5,7 +5,7 @@ import { de } from './de'
 import { ru } from './ru'
 import { isLang, type Lang } from './lang'
 import { mapTexts } from './texts'
-import { useContent } from '../lib/liveContent'
+import { editing, useContent } from '../lib/liveContent'
 import { readStore, writeStore } from '../storage'
 
 export type { Lang }
@@ -22,6 +22,8 @@ const Ctx = createContext<LangState | null>(null)
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
+    // The panel changes the Turkish texts, whatever language this browser last read the site in.
+    if (editing) return 'tr'
     const saved = readStore<string>(KEY, 'tr')
     return isLang(saved) ? saved : 'tr'
   })

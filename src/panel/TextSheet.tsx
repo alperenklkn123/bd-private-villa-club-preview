@@ -53,6 +53,7 @@ export function TextSheet({ api, path, onClose }: { api: PanelApi; path: string;
             {empty.includes(f) && <p className="field-error">Burası boş kalamaz.</p>}
           </div>
         ))}
+        <p className="hint">Türkçe yazı değişir. Diğer diller şimdilik olduğu gibi kalır.</p>
         {changed && <button type="button" className="text-btn" onClick={reset}>İlk yazıya dön</button>}
       </div>
     </Sheet>

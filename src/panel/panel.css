@@ -329,6 +329,25 @@ h2 {
   text-underline-offset: 4px;
 }
 
+.sheet h2:focus {
+  outline: none;
+}
+
+/* A message must not cover the form's buttons. */
+.panel:has(.site:not([hidden]) .sheet) #dock {
+  inset: calc(63px + env(safe-area-inset-top)) 0 auto;
+}
+
+.stuck {
+  position: absolute;
+  inset: 30% 24px auto;
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
 .nudge {
   position: fixed;
   inset: calc(70px + env(safe-area-inset-top)) 14px auto;
@@ -932,7 +951,8 @@ h2 {
     max-width: 500px;
   }
 
-  #dock {
+  #dock,
+  .panel:has(.site:not([hidden]) .sheet) #dock {
     left: var(--side);
   }
 

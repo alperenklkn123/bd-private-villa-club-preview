@@ -17,6 +17,13 @@ export function Sheet({ title, children, onClose, api, section, onSave }: Props)
   const place = useRef<HTMLFormElement>(null)
   const dirty = api && section ? api.isDirty(section) : false
 
+  // A phone would throw its keyboard over the site at once, so only computers start in the first field.
+  useEffect(() => {
+    const first = place.current?.querySelector<HTMLElement>('textarea, input')
+    if (first && window.matchMedia('(hover: hover) and (min-width: 960px)').matches) first.focus()
+    else place.current?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+  }, [])
+
   // iPhones slide the keyboard over the page: stay on top of it.
   useEffect(() => {
     const view = window.visualViewport
@@ -41,7 +48,7 @@ export function Sheet({ title, children, onClose, api, section, onSave }: Props)
 
   return (
     <form ref={place} className="sheet" aria-label={title} noValidate onSubmit={(e) => { e.preventDefault(); void save() }} onKeyDown={(e) => { if (e.key === 'Escape' && !dirty) cancel() }}>
-      <h2>{title}</h2>
+      <h2 tabIndex={-1}>{title}</h2>
       <div className="sheet-body">{children}</div>
       <div className="sheet-acts">
         <button type="button" className="btn btn-quiet" disabled={api?.busy} onClick={cancel}>{onSave ? 'Vazgeç' : 'Kapat'}</button>

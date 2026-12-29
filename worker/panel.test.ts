@@ -172,6 +172,13 @@ test('villa and contact details are checked and tidied before they are saved', a
   assert.equal((await call('/admin/api/history/contact')).json.history[0].value.phone, '905321234567')
 })
 
+test('changed texts reach the site; script in one stays plain text', async () => {
+  const save = (base: number, value: unknown) => call('/admin/api/content/texts', { method: 'PUT', body: { base, value } })
+  assert.equal((await save(0, { tr: { 'home.heroSub': '' } })).json.error, 'value')
+  assert.equal((await save(0, { tr: { 'home.heroSub': '<b>Yeni</b>\nyazı' } })).status, 200)
+  assert.deepEqual((await call('/api/content', { jwt: null })).json.content.texts, { tr: { 'home.heroSub': '<b>Yeni</b> yazı' } })
+})
+
 test('wrong data and requests from elsewhere change nothing', async () => {
   const ok = week('101', '2027-06-19', '2027-06-26')
   assert.equal((await put(0, week('101', '2027-02-30', '2027-03-05'))).json.error, 'value')
