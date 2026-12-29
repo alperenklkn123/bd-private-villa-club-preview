@@ -3,7 +3,7 @@ import { loadHistory, parseSection, type HistoryEntry } from './api'
 import { defaults, describe, type Section } from './describe'
 import type { PanelApi } from './Panel'
 
-export const NAMES: Record<Section, string> = { occupancy: 'Doluluk', villas: 'Villa bilgileri', contact: 'İletişim bilgileri' }
+export const NAMES: Record<Section, string> = { occupancy: 'Dolu tarihler', villas: 'Villa bilgileri', contact: 'İletişim bilgileri', texts: 'Yazılar' }
 export const SECTIONS = Object.keys(NAMES) as Section[]
 
 export interface Row {

@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { contactDefaults, parseContact, type Contact } from '../data/contact'
 import { occupancy, parseOccupancy, type Occupancy, type Stay } from '../data/occupancy'
 import { parseVillaFacts, toVillas, villas, type Villa } from '../data/villas'
+import { parseTexts, type Texts } from '../i18n/texts'
 import { readStore, writeStore } from '../storage'
 
 /**
@@ -10,11 +11,16 @@ import { readStore, writeStore } from '../storage'
  * then shows what is in src/data.
  */
 const live = import.meta.env.VITE_PANEL === '1'
+/** Opened inside the panel's editor (src/panel/SiteScreen.tsx), which then says what to show. */
+export const editing = live && window.name === 'bd-duzenle' && window.parent !== window
 const LAST = 'bdvc-content'
 
 interface Content {
   villas: Villa[]
   contact: Contact
+  texts: Texts
+  /** Only while the panel edits the site: tags each text with its address (src/edit/frame.ts). */
+  mark?: (path: string, text: string) => string
 }
 interface State extends Content {
   stays: Occupancy | 'loading' | 'unavailable'
@@ -27,13 +33,14 @@ function readContent(v: unknown): Content {
   return {
     villas: facts ? toVillas(facts) : villas,
     contact: (given.contact === undefined ? null : parseContact(given.contact)) ?? contactDefaults,
+    texts: (given.texts === undefined ? null : parseTexts(given.texts)) ?? {},
   }
 }
 
 // Start with what this visitor saw last, so a changed phone number doesn't flip on screen.
 let state: State = live
   ? { ...readContent(readStore<unknown>(LAST, null)), stays: 'loading' }
-  : { villas, contact: contactDefaults, stays: occupancy }
+  : { villas, contact: contactDefaults, texts: {}, stays: occupancy }
 let started = false
 const listeners = new Set<() => void>()
 
@@ -45,7 +52,7 @@ async function load(): Promise<State> {
     if (!res.ok) return failed
     const { content } = (await res.json()) as { content?: Record<string, unknown> }
     if (!content) return failed
-    writeStore(LAST, { villas: content.villas, contact: content.contact })
+    writeStore(LAST, { villas: content.villas, contact: content.contact, texts: content.texts })
     // Nothing saved yet: what the code says still holds.
     const stays = content.occupancy === undefined ? occupancy : parseOccupancy(content.occupancy)
     return { ...readContent(content), stays: stays ?? 'unavailable' }
@@ -55,7 +62,7 @@ async function load(): Promise<State> {
 }
 
 export function loadContent() {
-  if (!live || started) return
+  if (!live || editing || started) return
   started = true
   void load().then((next) => {
     state = next
@@ -63,6 +70,12 @@ export function loadContent() {
     if (next.stays === 'unavailable') started = false
     listeners.forEach((l) => l())
   })
+}
+
+/** The panel's editor shows what is being typed, before it is saved. */
+export function showDraft(content: Record<string, unknown>, mark: Content['mark']) {
+  state = { ...readContent(content), stays: parseOccupancy(content.occupancy) ?? 'unavailable', mark }
+  listeners.forEach((l) => l())
 }
 
 const subscribe = (l: () => void) => {

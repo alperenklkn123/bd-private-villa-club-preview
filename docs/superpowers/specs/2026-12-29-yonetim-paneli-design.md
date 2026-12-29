@@ -37,6 +37,16 @@ Yönetici  ─> Cloudflare Access (e-postaya kod) ─> /admin ─> Worker imzay�
    kullanılmaz.
 6. **Sunucu her veriyi denetler.** Panelden gelene de güvenilmez.
 
+## Panelin görünümü
+Alperen formlu ve istatistikli iki tasarımı beğenmedi; 29 Aralık'ta şunu onayladı: **panelde
+sitenin kendisi durur, müşteri değiştireceği yere dokunur.** Menüde üç şey var: Siteyi düzenle,
+Dolu tarihler, Geçmiş.
+
+Site panelin içinde ayrı bir çerçevede açılır (`src/edit/frame.ts`). Her yazıya, sayfaya
+girmeden önce adresini taşıyan görünmez bir etiket eklenir; etiket hemen silinir, adres
+aklında kalır. Böylece sayfaların kodu düzenlemeden habersizdir ve yeni yazılar
+kendiliğinden düzenlenebilir olur. Bu kod ziyaretçiye hiç yüklenmez.
+
 ## Ortamlar
 | | Canlı | Deneme |
 |---|---|---|

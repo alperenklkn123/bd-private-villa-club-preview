@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { checkContact, contactDefaults, parseContact, phoneDisplay } from '../src/data/contact.ts'
+import { mapTexts, originals, parseTexts, tidy } from '../src/i18n/texts.ts'
 import { addStay, aroundDay, bookedNights, clearRange, movements, pickWeek, weekOf } from '../src/data/stays.ts'
 import { parseVillaFacts, toVillas, villaFacts } from '../src/data/villas.ts'
 import { defaults, describe, stayLabel } from '../src/panel/describe.ts'
@@ -114,4 +115,40 @@ test('arrivals and departures come in order, guests leave before others arrive',
   const all = { '101': [s(5, 12)], '102': [s(12, 19)] }
   const said = movements(all, '2027-06-06').map((m) => `${m.date.slice(8)} ${m.villaId} ${m.kind}`)
   assert.deepEqual(said, ['12 101 departure', '12 102 arrival', '19 102 departure'])
+})
+
+test('two people changing different texts: both stay, one put back stays back', () => {
+  const base = { tr: { a: 'eski', b: 'eski' } } as Record<string, Record<string, string>>
+  assert.deepEqual(merge(base, { tr: { a: 'eski', b: 'eski', c: 'yeni' } }, { tr: { a: 'başka', b: 'eski' } }), { tr: { a: 'başka', b: 'eski', c: 'yeni' } })
+  assert.deepEqual(merge(base, { tr: { b: 'eski' } }, { tr: { a: 'eski', b: 'başka' } }), { tr: { b: 'başka' } })
+  assert.deepEqual(merge({}, { tr: { a: 'yeni' } }, {}), { tr: { a: 'yeni' } })
+})
+
+test('texts: every plain text has an address, functions stay as they are', () => {
+  assert.equal(originals.get('home.heroSub'), 'Tatilinizi düşünmeyin. Sadece nereye gideceğinize karar verin.')
+  assert.equal(originals.get('how.faq.0.q'), 'Günlük villa kiralaması yapıyor musunuz?')
+  assert.equal(originals.has('common.weeks'), false)
+  assert.equal(originals.has('meta.locale'), false)
+  const fn = (n: number) => `${n}`
+  assert.deepEqual(mapTexts({ a: 'x', b: ['y', { c: 'z' }], fn }, (path) => path), { a: 'a', b: ['b.0', { c: 'b.1.c' }], fn })
+})
+
+test('texts: typed text is one tidy line and keeps the spaces between the parts of a title', () => {
+  assert.equal(tidy('home.heroLead.before', '  Eviniz.\n\nTatiliniz. '), 'Eviniz. Tatiliniz. ')
+  assert.equal(tidy('home.storyTitle.after', 'bir deneyim.'), ' bir deneyim.')
+  assert.equal(tidy('home.heroSub', ' \n\u200b '), '')
+})
+
+test('texts: damaged ones refuse everything, ones the site no longer has are dropped', () => {
+  assert.deepEqual(parseTexts({}), {})
+  assert.deepEqual(parseTexts({ tr: { 'home.heroSub': ' Yeni ', 'yok.boyle': 'x', constructor: 'x' } }), { tr: { 'home.heroSub': 'Yeni' } })
+  for (const bad of [null, [], 'x', { fr: {} }, { tr: null }, { tr: ['x'] }, { tr: { 'home.heroSub': '' } }, { tr: { 'home.heroSub': 5 } }, { tr: { 'home.heroSub': 'x'.repeat(3001) } }]) {
+    assert.equal(parseTexts(bad), null, JSON.stringify(bad)?.slice(0, 60))
+  }
+})
+
+test('history shows the old and the new text, also when it is put back', () => {
+  const changed = { tr: { 'common.back': 'Dön' } }
+  assert.deepEqual(describe('texts', {}, changed), ['“Geri” yerine “Dön”'])
+  assert.deepEqual(describe('texts', changed, {}), ['“Dön” yerine “Geri”'])
 })

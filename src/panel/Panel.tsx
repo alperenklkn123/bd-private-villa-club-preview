@@ -1,24 +1,22 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { IconArrow, IconClose } from '../components/Icons'
+import { IconClose } from '../components/Icons'
 import { loadContent, restoreVersion, saveSection, whoAmI, type Answer, type Reason, type Saved } from './api'
-import { ContactScreen } from './ContactScreen'
 import type { Content, Section } from './describe'
 import { Dock } from './Dock'
 import { HistoryScreen } from './HistoryScreen'
-import { HomeScreen } from './HomeScreen'
 import { merge, same } from './merge'
 import { Nav, SCREENS } from './Nav'
 import { OccupancyScreen } from './OccupancyScreen'
-import { VillasScreen } from './VillasScreen'
+import { SiteScreen } from './SiteScreen'
 
-/** The address after "#", e.g. "doluluk/101/2027-01-09". */
+/** The address after "#", e.g. "takvim/101/2027-01-09". */
 const subscribe = (cb: () => void) => {
   window.addEventListener('hashchange', cb)
   return () => window.removeEventListener('hashchange', cb)
 }
 const getRoute = () => window.location.hash.slice(1)
 
-/** An unknown address opens the summary. */
+/** An unknown address opens the site. */
 const screenOf = (name: string) => SCREENS.find((s) => s.to === name) ?? SCREENS[0]
 
 const REASONS: Record<Reason, string> = {
@@ -197,16 +195,11 @@ export function Panel() {
   }
 
   const villaId = args[0] !== undefined && Object.hasOwn(saved.villas.value, args[0]) ? args[0] : Object.keys(saved.villas.value)[0]
-  let page: ReactNode
-  if (screen === 'doluluk') page = <OccupancyScreen key={route} api={api} villaId={villaId} day={args[1]} />
-  else if (screen === 'villalar') page = <VillasScreen api={api} villaId={villaId} />
-  else if (screen === 'iletisim') page = <ContactScreen api={api} />
-  else if (screen === 'gecmis') page = <HistoryScreen api={api} />
-  else page = <HomeScreen api={api} />
 
   return (
-    <Shell email={email} nav={<Nav screen={screen} isDirty={api.isDirty} />}>
-      {page}
+    <Shell email={email} nav={<Nav screen={screen} />} site={<SiteScreen api={api} hidden={screen !== ''} />}>
+      {screen === 'takvim' && <OccupancyScreen key={route} api={api} villaId={villaId} day={args[1]} />}
+      {screen === 'gecmis' && <HistoryScreen api={api} />}
       {notice && (
         <Dock><div className={`notice is-${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>
           <p>{notice.text}</p>
@@ -223,35 +216,28 @@ export function Panel() {
 
 const trial = /^(deneme\.|localhost$|127\.)/.test(window.location.hostname)
 
-function Shell({ email, nav, children }: { email?: string | null; nav?: ReactNode; children: ReactNode }) {
+function Shell({ email, nav, site, children }: { email?: string | null; nav?: ReactNode; site?: ReactNode; children: ReactNode }) {
+  const account = email && (
+    <p className="account">
+      <span>{email}</span>
+      <a href="/cdn-cgi/access/logout">Çıkış yap</a>
+    </p>
+  )
   return (
     <div className="panel">
       <header className="side">
-        <a href="#" className="brand">
-          <img src="/brand/logo.png" alt="" width="40" height="40" />
-          <span>BD Private Villa Club <small>Yönetim paneli</small></span>
-        </a>
-        {nav}
-        <div className="side-foot">
-          <a href="/" target="_blank" rel="noopener">Siteyi aç <IconArrow width={16} height={16} /></a>
-          {email && (
-            <p className="account">
-              <span>{email}</span>
-              <a href="/cdn-cgi/access/logout">Çıkış yap</a>
-            </p>
-          )}
+        <div className="brand">
+          <img src="/brand/logo-ink.png" alt="" width="44" height="44" />
+          <span>BD Private Villa Club{trial && <small>Deneme sitesi. Gerçek site etkilenmez.</small>}</span>
         </div>
+        {nav}
+        {account}
       </header>
-      <div className="body">
-        {trial && <p className="trial">Deneme sitesindesiniz. Buradaki değişiklikler gerçek siteyi etkilemez.</p>}
-        <main className="page">{children}</main>
-        {email && (
-          <p className="account is-phone">
-            <span>{email}</span>
-            <a href="/cdn-cgi/access/logout">Çıkış yap</a>
-          </p>
-        )}
-      </div>
+      {site}
+      <main className="page">
+        {children}
+        {account}
+      </main>
       <div id="dock" />
     </div>
   )
