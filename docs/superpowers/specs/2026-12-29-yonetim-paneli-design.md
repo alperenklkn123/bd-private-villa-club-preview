@@ -39,13 +39,34 @@ Yönetici  ─> Cloudflare Access (e-postaya kod) ─> /admin ─> Worker imzay�
 
 ## Panelin görünümü
 Alperen formlu ve istatistikli iki tasarımı beğenmedi; 29 Aralık'ta şunu onayladı: **panelde
-sitenin kendisi durur, müşteri değiştireceği yere dokunur.** Menüde üç şey var: Siteyi düzenle,
-Dolu tarihler, Geçmiş.
+sitenin kendisi durur, müşteri değiştireceği yere dokunur.** Menüde dört şey var: Siteyi düzenle,
+Villalar, Dolu tarihler, Geçmiş.
 
 Site panelin içinde ayrı bir çerçevede açılır (`src/edit/frame.ts`). Her yazıya, sayfaya
 girmeden önce adresini taşıyan görünmez bir etiket eklenir; etiket hemen silinir, adres
 aklında kalır. Böylece sayfaların kodu düzenlemeden habersizdir ve yeni yazılar
 kendiliğinden düzenlenebilir olur. Bu kod ziyaretçiye hiç yüklenmez.
+
+## Yeni villa
+Alperen'in isteği: "Yeni villa ekle" denince panel **sırayla soru sorar**, ilk soru bölgedir.
+Sekiz soru: bölge, numara, fotoğraflar, büyüklük, özellikler, tanıtım yazısı, harita, dolu
+haftalar. Sonunda sayfanın kendisi önizlenir ve "Yayınla" denir.
+
+- **Taslak** her cevapta kendiliğinden saklanır, başka cihazda sürdürülebilir. Ziyaretçiye
+  açık adres taslağı hiçbir zaman vermez.
+- **Eksik villa yayınlanamaz**; aynı kuralları sunucu da denetler (`src/data/collection.ts`).
+- **Silme yoktur, gizleme vardır.** Gizlenen villanın her şeyi durur.
+- **Fotoğraflar** telefonda küçültülür (bu sırada konum bilgisi de silinir), R2'de iki boyda,
+  değişmeyen rastgele adlarla durur. Böylece eski bir hale dönünce fotoğrafı da döner.
+- **Beş villayı sayan yazılar** villa eklenince ya da ilk beşten biri gizlenince dört dilde sayısız
+  haline geçer. Müşterinin kendi yazdığı yazıya dokunulmaz.
+- **Diğer dillerde** eklenen villa için bilgilerinden kısa bir cümle yazılır; elle yazılan yeni bölge
+  adı olduğu gibi kalır. Otomatik çeviri ayrı aşamadır.
+- **Arama motorları:** `/villalar/*` ve `/sitemap.xml` Worker'dan geçer; böylece yeni villanın kendi
+  başlığı ve adresi olur, gizlenen villa 404 verir. Veritabanı çalışmazsa sabit dosya verilir.
+  Bu, "sayfalar sabit kalır" kuralının tek istisnasıdır: ücretsiz günlük istek sınırı aşılırsa bu
+  sayfalar açılmaz. Canlıya geçerken ücretli plan kararı buna göre verilmeli.
+- **Harita:** OpenStreetMap. Yer araması yalnızca düğmeye basınca yapılır.
 
 ## Ortamlar
 | | Canlı | Deneme |
@@ -53,6 +74,7 @@ kendiliğinden düzenlenebilir olur. Bu kod ziyaretçiye hiç yüklenmez.
 | Worker | `bd-private-villa-club` | `bd-private-villa-club-deneme` |
 | Adres | bdprivatevillaclub.com | deneme.bdprivatevillaclub.com, tamamı girişli, aramaya kapalı |
 | Veritabanı | `bd-villa` (canlıya geçişte açılır) | `bd-villa-deneme` |
+| Fotoğraflar (R2) | canlıya geçişte açılır | `bd-villa-deneme-foto` |
 | Form e-postası | info@ | gönderilmez |
 
 Repo herkese açık: e-posta adresi, gizli anahtar ve misafir bilgisi koda yazılmaz. İzinli
@@ -65,7 +87,7 @@ geçerken R2'ye haftalık dışa aktarma eklenir.
 ## Aşamalar (her biri ayrı PR, önce deneme ortamı)
 1. **Temel:** veritabanı, giriş denetimi, içerik adresi, doluluğun siteye bağlanması
 2. Panel: ana menü, doluluk, villa bilgileri, iletişim, geçmiş
-3. Fotoğraflar
-4. Yazılar, otomatik çeviri taslağı, önizleme. Villa tanıtım yazılarında oda, banyo ve kişi
-   sayısı da geçiyor: canlıya geçmeden panelden değiştirilebilir olmalı
-5. Yeni villa ve ülke, sonra canlıya geçiş
+3. Sitenin üstünde düzenleme: yazılar, villa bilgileri, iletişim
+4. Villa fotoğrafları, yeni villa ve yeni bölge
+5. Otomatik çeviri, diğer sayfaların fotoğrafları, paket adları
+6. Canlıya geçiş

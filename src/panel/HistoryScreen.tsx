@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { HistoryEntry } from './api'
-import { defaults, type Section } from './describe'
-import { NAMES, SECTIONS, useHistory, when } from './history'
+import { defaults } from './describe'
+import { NAMES, SECTIONS, useHistory, when, type Kept } from './history'
 import { same } from './merge'
 import type { PanelApi } from './Panel'
 
@@ -9,14 +9,14 @@ export function HistoryScreen({ api }: { api: PanelApi }) {
   const rows = useHistory(api)
   const [asking, setAsking] = useState<string | null>(null)
 
-  const back = async (section: Section, entry: HistoryEntry) => {
+  const back = async (section: Kept, entry: HistoryEntry) => {
     const ok = await api.restore(section, entry.version, `${NAMES[section]} ${when(entry.at)} haline döndü.`)
     if (ok) setAsking(null)
   }
 
   // The state before the first save is no record of its own.
   const changed = SECTIONS.filter((s) => api.saved[s].version > 0 && !same(api.saved[s].value, defaults[s]))
-  const toFirst = (section: Section) => api.commit(section, defaults[section], `${NAMES[section]} ilk haline döndü.`)
+  const toFirst = (section: Kept) => api.commit(section, defaults[section], `${NAMES[section]} ilk haline döndü.`)
 
   return (
     <>

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { beforeEach, test } from 'node:test'
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose'
+import { emptyCollection, newDraft } from '../src/data/collection.ts'
 import { contactDefaults } from '../src/data/contact.ts'
 import { parseOccupancy } from '../src/data/occupancy.ts'
 import { villaFacts } from '../src/data/villas.ts'
@@ -90,7 +91,7 @@ test('occupancy: good stays are kept, in order', () => {
 
 test('occupancy: anything doubtful is refused as a whole', () => {
   const bad: unknown[] = [
-    null, [], 'x', { '999': [] }, { '101': {} }, { '101': [null] },
+    null, [], 'x', { 'abc': [] }, { '99': [] }, { '101': {} }, { '101': [null] },
     week('101', '2027-02-30', '2027-03-05'),
     week('101', '2027-6-1', '2027-06-08'),
     week('101', '2027-06-08', '2027-06-01'),
@@ -177,6 +178,19 @@ test('changed texts reach the site; script in one stays plain text', async () =>
   assert.equal((await save(0, { tr: { 'home.heroSub': '' } })).json.error, 'value')
   assert.equal((await save(0, { tr: { 'home.heroSub': '<b>Yeni</b>\nyazı' } })).status, 200)
   assert.deepEqual((await call('/api/content', { jwt: null })).json.content.texts, { tr: { 'home.heroSub': '<b>Yeni</b> yazı' } })
+})
+
+test('a villa still being added is not told to visitors', async () => {
+  const villa = newDraft(emptyCollection)
+  assert.equal((await call('/admin/api/content/draft', { method: 'PUT', body: { base: 0, value: { villa } } })).status, 200)
+  assert.deepEqual((await call('/admin/api/content')).json.content.draft.value, { villa })
+  assert.deepEqual((await call('/api/content', { jwt: null })).json.content, {})
+})
+
+test('photos are taken only from someone signed in', async () => {
+  assert.equal((await call('/admin/api/photos', { method: 'POST', body: {}, jwt: null })).json.error, 'login')
+  assert.equal((await call('/admin/api/photos')).status, 405)
+  assert.equal((await call('/admin/api/photos', { method: 'POST', body: {} })).status, 503)
 })
 
 test('wrong data and requests from elsewhere change nothing', async () => {

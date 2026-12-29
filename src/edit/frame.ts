@@ -10,7 +10,7 @@ import { navigate } from '../router'
 
 export type Pick =
   | { kind: 'text'; path: string }
-  | { kind: 'villa' | 'calendar'; villaId: string }
+  | { kind: 'villa' | 'calendar' | 'about' | 'map' | 'photos'; villaId: string }
   | { kind: 'contact' }
   | { kind: 'photo'; src: string }
 export type FromSite = { bd: 'ready' } | { bd: 'page'; path: string } | { bd: 'pick'; pick: Pick } | { bd: 'locked' } | { bd: 'nothing' }
@@ -42,12 +42,12 @@ function untagAll(root: Node) {
 const STYLE = `
   #intro, .contact-fab { display: none !important }
   [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important }
-  [data-ed], .spec-row, .feature-list, .vcal, .contact-list, .club-rail-item, .media img, .media video { cursor: pointer }
+  [data-ed], .villa-about, .spec-row, .feature-list, .vcal, .contact-list, .club-rail-item, .media img, .media video { cursor: pointer }
   /* Sections sliding over each other would cover what is being changed. */
   main > section { position: relative !important; top: auto !important; transform: none !important }
   main > section::after { opacity: 0 !important }
   main [data-ed]:not([data-ed] *, .club-rail-item *, .vcal *, .spec-row *, .feature-list *), footer [data-ed]:not(.contact-list *),
-  main .spec-row, main .feature-list, main .vcal, footer .contact-list {
+  main .villa-about, main .spec-row, main .feature-list, main .vcal, footer .contact-list {
     outline: 1px dashed rgb(184 151 90 / .6); outline-offset: 4px; border-radius: 3px
   }
   @media (hover: hover) { [data-ed]:hover, .spec-row:hover, .feature-list:hover, .vcal:hover, .contact-list:hover { outline-style: solid !important } }
@@ -76,10 +76,18 @@ function find(e: MouseEvent): { el: Element; pick: Pick } | { go: string } | nul
   if (calendar && villaId) return { el: calendar, pick: { kind: 'calendar', villaId } }
   const facts = target.closest('.spec-row, .feature-list')
   if (facts && villaId) return { el: facts, pick: { kind: 'villa', villaId } }
+  // Villas added in the panel have a spot of their own, and a text that isn't one of the site's.
+  const isAdded = document.querySelector('.villa-about:not([data-ed])') !== null
+  const map = target.closest('.map-card')
+  if (map && !isAdded) return null
+  if (map && villaId) return { el: map, pick: { kind: 'map', villaId } }
   const text = target.closest('[data-ed]')
+  const about = target.closest('.villa-about')
+  if (about && isAdded && villaId) return { el: about, pick: { kind: 'about', villaId } }
   if (text) return { el: text, pick: { kind: 'text', path: text.getAttribute('data-ed') ?? '' } }
   // Photos often lie under a shade.
   const photo = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.matches('img, video'))
+  if (photo && villaId) return { el: photo, pick: { kind: 'photos', villaId } }
   if (photo) return { el: photo, pick: { kind: 'photo', src: (photo as HTMLImageElement).currentSrc } }
   return null
 }
@@ -91,6 +99,24 @@ function choose(el: Element | null) {
   chosen?.classList.remove('bd-on')
   chosen = el
   el?.classList.add('bd-on')
+}
+
+/** Only to look at: nothing can be tapped, links stay on the page. */
+export function startPreview() {
+  const style = document.createElement('style')
+  style.textContent = '#intro, .contact-fab { display: none !important }'
+  document.head.append(style)
+  window.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('a, form button')) return
+    e.preventDefault()
+    e.stopPropagation()
+  }, true)
+  window.addEventListener('message', (e: MessageEvent<ToSite>) => {
+    if (e.origin !== window.location.origin || e.source !== window.parent) return
+    if (e.data.bd === 'draft') showDraft(e.data.content, undefined)
+    else if (e.data.bd === 'go') navigate(e.data.path)
+  })
+  send({ bd: 'ready' })
 }
 
 export function startEditing() {

@@ -14,7 +14,35 @@ const lengthOf = (r: Stay) => (nights(r) % 7 === 0 && nights(r) > 7 ? `${nights(
 /** Nights already spent can't be changed. */
 const fromToday = (r: Stay, today: string): Stay => (r.start < today ? { ...r, start: today } : r)
 
-export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId: string; day?: string }) {
+export function OccupancyScreen({ api, ids, villaId, day }: { api: PanelApi; ids: string[]; villaId: string; day?: string }) {
+  const all = api.saved.occupancy.value
+  return (
+    <>
+      <h1>Dolu tarihler</h1>
+      <VillaTabs ids={ids} current={villaId} screen="takvim" />
+      <OccupancyEditor
+        villaId={villaId}
+        stays={all[villaId] ?? []}
+        day={day}
+        busy={api.busy}
+        onTouch={api.clearNotice}
+        save={(next, text) => api.commit('occupancy', { ...all, [villaId]: next }, text)}
+      />
+    </>
+  )
+}
+
+interface Props {
+  villaId: string
+  stays: Stay[]
+  day?: string
+  busy: boolean
+  onTouch: () => void
+  save: (next: Stay[], text: string) => Promise<boolean>
+}
+
+/** One villa's calendar, also asked for when a villa is added. */
+export function OccupancyEditor({ villaId, stays, day, busy, onTouch, save: keep }: Props) {
   const today = todayISO()
   const wanted = isDay(day) && day >= today ? day : null
   const [byDay, setByDay] = useState(false)
@@ -36,7 +64,6 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
   const month = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1 + offset, 1))
   const [year, index] = [month.getUTCFullYear(), month.getUTCMonth()]
 
-  const stays = api.saved.occupancy.value[villaId]
   const upcoming = stays.filter((s) => s.end > today)
 
   const weeks: Stay[] = []
@@ -47,11 +74,11 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
     setArrival(null)
   }
   const tapWeek = (week: Stay) => {
-    api.clearNotice()
+    onTouch()
     setPicked(pickWeek(picked, fromToday(week, today)))
   }
   const tapDay = (iso: string) => {
-    api.clearNotice()
+    onTouch()
     if (arrival && iso > arrival) {
       setPicked({ start: arrival, end: iso })
       setArrival(null)
@@ -61,7 +88,7 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
     }
   }
   const show = (s: Stay) => {
-    api.clearNotice()
+    onTouch()
     const r = fromToday(s, today)
     setArrival(null)
     setPicked(r)
@@ -73,12 +100,7 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
   const save = async (full: boolean) => {
     if (!picked) return
     const next = full ? addStay(stays, picked) : clearRange(stays, picked)
-    const ok = await api.commit(
-      'occupancy',
-      { ...api.saved.occupancy.value, [villaId]: next },
-      `Villa ${villaId}, ${stayLabel(picked)} ${full ? 'dolu' : 'boş'} yapıldı.`,
-    )
-    if (ok) clear()
+    if (await keep(next, `Villa ${villaId}, ${stayLabel(picked)} ${full ? 'dolu' : 'boş'} yapıldı.`)) clear()
   }
 
   const stateOf = (iso: string) => ({
@@ -94,9 +116,6 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
 
   return (
     <>
-      <h1>Dolu tarihler</h1>
-      <VillaTabs ids={Object.keys(api.saved.occupancy.value)} current={villaId} screen="takvim" />
-
       <div className="split">
         <section ref={cal} className="card cal" aria-label={`Villa ${villaId} takvimi`}>
           <div className="cal-head">
@@ -167,9 +186,9 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
             {picked ? <><strong>{stayLabel(picked)}</strong> <span>{lengthOf(picked)}</span></> : <><strong>Giriş {formatDate(arrival!, 'tr')}</strong> <span>Çıkış gününe dokunun</span></>}
           </p>
           <div className="bar-acts">
-            <button type="button" className="btn btn-quiet" onClick={clear} disabled={api.busy}>Vazgeç</button>
-            {picked && taken > 0 && <button type="button" className={`btn ${free === 0 ? 'btn-main' : 'btn-line'}`} disabled={api.busy} onClick={() => void save(false)}>Boş yap</button>}
-            {picked && free > 0 && <button type="button" className="btn btn-main" disabled={api.busy} onClick={() => void save(true)}>Dolu yap</button>}
+            <button type="button" className="btn btn-quiet" onClick={clear} disabled={busy}>Vazgeç</button>
+            {picked && taken > 0 && <button type="button" className={`btn ${free === 0 ? 'btn-main' : 'btn-line'}`} disabled={busy} onClick={() => void save(false)}>Boş yap</button>}
+            {picked && free > 0 && <button type="button" className="btn btn-main" disabled={busy} onClick={() => void save(true)}>Dolu yap</button>}
           </div>
         </div></Dock>
       )}

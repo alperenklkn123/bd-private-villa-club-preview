@@ -3,9 +3,8 @@ import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { useMember } from '../member/MemberContext'
 import { features as siteFeatures } from '../config'
-import { destinations } from '../data/villas'
-import { useContent } from '../lib/liveContent'
-import { villaCover, villaMedia } from '../data/media'
+import { useContent, useContentLoading } from '../lib/liveContent'
+import { photosOf } from '../data/media'
 import { Lightbox } from '../components/Lightbox'
 import { PageHero, Spec } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
@@ -28,15 +27,16 @@ export function VillaDetail({ id }: { id: string }) {
   const { signedIn } = useMember()
   const [lightbox, setLightbox] = useState<number | null>(null)
   const closeLb = useCallback(() => setLightbox(null), [])
-  const { villas } = useContent()
+  const { villas, destinations } = useContent()
   const villa = villas.find((v) => v.id === id)
-  if (!villa) return <NotFound />
+  const loading = useContentLoading()
+  if (!villa) return loading ? <div className="villa-coming" aria-busy="true" /> : <NotFound />
 
   const name = t.common.villaName(villa.id)
-  const media = (villaMedia[villa.id] ?? []).filter((item) => item.src)
-  const location = destinations.find((d) => d.id === villa.destinationId)?.location
+  const media = photosOf(villa)
+  const location = villa.at ?? destinations.find((d) => d.id === villa.destinationId)?.location
   const place = t.destinations[villa.destinationId as keyof typeof t.destinations] ?? villa.destinationId
-  const cover = villaCover(villa.id)
+  const cover = media[0]
   const others = villas.filter((v) => v.id !== villa.id).slice(0, 3)
   const features = [
     { on: villa.privatePool, icon: <IconPool />, label: t.villas.pool },
@@ -88,23 +88,26 @@ export function VillaDetail({ id }: { id: string }) {
               <h2 className="h-sub">
                 {t.villas.aboutTitle}
               </h2>
-              <p>{t.villas.about[villa.id]}</p>
+              <p className="villa-about">{t.villas.about[villa.id]}</p>
             </div>
 
-            <div className="detail-block">
-              <h2 className="h-sub">{t.villas.featuresTitle}</h2>
-              <ul className="feature-list">
-                {features.map((f) => (
-                  <li key={f.label}>{f.icon} <span>{f.label}</span></li>
-                ))}
-              </ul>
-            </div>
+            {features.length > 0 && (
+              <div className="detail-block">
+                <h2 className="h-sub">{t.villas.featuresTitle}</h2>
+                <ul className="feature-list">
+                  {features.map((f) => (
+                    <li key={f.label}>{f.icon} <span>{f.label}</span></li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <VillaCalendar key={villa.id} villaId={villa.id} />
 
             <div className="detail-block">
               <h2 className="h-sub">{t.villas.location}</h2>
-              <p>{t.villas.locationText}</p>
+              {/* The text describes Kalkan. */}
+              <p>{villa.destinationId === 'kalkan' ? t.villas.locationText : place}</p>
               {location && (
                 <figure className="map-card">
                   <div className="map-frame">

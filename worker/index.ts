@@ -1,11 +1,13 @@
 /**
  * The server code of the site. The enquiry form becomes an email to the club's own
- * mailbox and is not stored; the panel's content is in panel.ts. Every other
- * address is a static file.
+ * mailbox and is not stored; the panel's content is in panel.ts, its photos in photos.ts,
+ * the pages of villas added there in pages.ts. Every other address is a static file.
  */
 import { packages } from '../src/data/packages.ts'
 import { LANGS } from '../src/i18n/lang.ts'
+import { sitemap, villaPage, type PagesEnv } from './pages.ts'
 import { panel, publicContent, type PanelEnv } from './panel.ts'
+import { photo } from './photos.ts'
 
 const TO = 'info@bdprivatevillaclub.com'
 // Not a mailbox: replies go to the visitor (replyTo), bounces to Cloudflare.
@@ -15,7 +17,7 @@ const MAX_BODY = 10_000
 /** Faster than anyone types: a script. */
 const MIN_FILL_MS = 2_000
 
-export interface Env extends PanelEnv {
+export interface Env extends PanelEnv, PagesEnv {
   EMAIL: {
     send(message: {
       to: string
@@ -111,7 +113,10 @@ export default {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/inquiry') return inquiry(request, env)
     if (pathname === '/api/content') return publicContent(request, env)
+    if (pathname.startsWith('/api/foto/')) return photo(request, env)
     if (pathname.startsWith('/admin/api/')) return panel(request, env)
+    if (pathname.startsWith('/villalar/')) return villaPage(request, env)
+    if (pathname === '/sitemap.xml') return sitemap(request, env)
     return reply(404, 'not-found')
   },
 }

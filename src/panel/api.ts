@@ -1,3 +1,4 @@
+import { parseCollection, parseDraft } from '../data/collection.ts'
 import { parseContact } from '../data/contact.ts'
 import { parseOccupancy } from '../data/occupancy.ts'
 import { parseVillaFacts } from '../data/villas.ts'
@@ -25,23 +26,26 @@ const parsers: { [S in Section]: (v: unknown) => Content[S] | null } = {
   villas: parseVillaFacts,
   contact: parseContact,
   texts: parseTexts,
+  collection: parseCollection,
+  draft: parseDraft,
 }
 export const parseSection = <S extends Section>(section: S, v: unknown) => parsers[section](v)
 
 async function call(path: string, method = 'GET', body?: unknown): Promise<Answer<Record<string, unknown>>> {
+  const form = body instanceof FormData
   try {
     const res = await fetch(`/admin/api/${path}`, {
       method,
       // An expired login is answered with 401 instead of a login page on another address.
-      headers: { 'X-Requested-With': 'XMLHttpRequest', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: { 'X-Requested-With': 'XMLHttpRequest', ...(body === undefined || form ? {} : { 'Content-Type': 'application/json' }) },
+      body: body === undefined || form ? body : JSON.stringify(body),
       redirect: 'manual',
       cache: 'no-store',
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(form ? 90_000 : 15_000),
     })
     if (res.type === 'opaqueredirect' || res.status === 401 || res.status === 403) return { ok: false, reason: 'login' }
     if (res.status === 409) return { ok: false, reason: 'conflict' }
-    if (res.status === 400) return { ok: false, reason: 'value' }
+    if (res.status === 400 || res.status === 413) return { ok: false, reason: 'value' }
     if (!res.ok) return { ok: false, reason: 'down' }
     return { ok: true, data: (await res.json()) as Record<string, unknown> }
   } catch {
@@ -64,7 +68,11 @@ export async function loadContent(): Promise<Answer<Saved>> {
   const villas = readSection('villas', given)
   const contact = readSection('contact', given)
   const texts = readSection('texts', given)
-  return occupancy && villas && contact && texts ? { ok: true, data: { occupancy, villas, contact, texts } } : { ok: false, reason: 'down' }
+  const collection = readSection('collection', given)
+  const draft = readSection('draft', given)
+  return occupancy && villas && contact && texts && collection && draft
+    ? { ok: true, data: { occupancy, villas, contact, texts, collection, draft } }
+    : { ok: false, reason: 'down' }
 }
 
 export async function saveSection<S extends Section>(section: S, base: number, value: Content[S]): Promise<Answer<Saved[S]>> {
@@ -85,4 +93,13 @@ export async function loadHistory(section: Section): Promise<Answer<HistoryEntry
 export async function whoAmI(): Promise<string | null> {
   const res = await call('me')
   return res.ok ? String(res.data.email) : null
+}
+
+/** Both sizes of one photo; the answer is its id. */
+export async function uploadPhoto(big: Blob, small: Blob): Promise<Answer<string>> {
+  const form = new FormData()
+  form.set('big', big)
+  form.set('small', small)
+  const res = await call('photos', 'POST', form)
+  return res.ok ? { ok: true, data: String(res.data.id) } : res
 }

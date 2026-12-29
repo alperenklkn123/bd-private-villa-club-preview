@@ -276,6 +276,23 @@ export function villaCover(villaId: string): MediaItem | undefined {
   return media.find((item) => item.src) ?? media[0]
 }
 
+/** "06" for public/media/villas/<villa>/06.jpg, as the panel names the photos the site came with. */
+export const refOf = (item: MediaItem) => /\/(\d\d)\.jpg$/.exec(item.src ?? '')?.[1] ?? ''
+
+/** A villa's photos: the ones chosen in the panel, otherwise the ones above. The first is the cover. */
+export function photosOf({ id, photos }: { id: string; photos?: string[] }): MediaItem[] {
+  const own = (villaMedia[id] ?? []).filter((item) => item.src)
+  if (!photos) return own
+  const alt: Text = { tr: `Villa ${id}`, en: `Villa ${id}`, de: `Villa ${id}`, ru: `Вилла ${id}` }
+  const chosen = photos.flatMap((ref): MediaItem[] => {
+    if (ref.length === 2) return own.filter((item) => refOf(item) === ref)
+    return [{ ...preparedImg('', '', `/api/foto/${ref}.jpg`, alt), thumb: `/api/foto/${ref}-k.jpg` }]
+  })
+  return chosen.length ? chosen : own
+}
+
+export const coverOf = (villa: { id: string; photos?: string[] }): MediaItem | undefined => photosOf(villa)[0]
+
 export function readyCount(items: MediaItem[]) {
   return items.filter((m) => m.src).length
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { IconClose } from '../components/Icons'
+import { allVillas } from '../data/collection'
 import { loadContent, restoreVersion, saveSection, whoAmI, type Answer, type Reason, type Saved } from './api'
 import type { Content, Section } from './describe'
 import { Dock } from './Dock'
@@ -8,6 +9,7 @@ import { merge, same } from './merge'
 import { Nav, SCREENS } from './Nav'
 import { OccupancyScreen } from './OccupancyScreen'
 import { SiteScreen } from './SiteScreen'
+import { VillasScreen } from './VillasScreen'
 
 /** The address after "#", e.g. "takvim/101/2027-01-09". */
 const subscribe = (cb: () => void) => {
@@ -39,7 +41,7 @@ type Drafts = { [S in Section]?: { base: Saved[S]; value: Content[S] } }
 export interface PanelApi {
   saved: Saved
   busy: boolean
-  /** Saves at once; true when it worked. */
+  /** Saves at once; true when it worked. Without a text only a failure is mentioned. */
   commit: <S extends Section>(section: S, value: Content[S], text: string) => Promise<boolean>
   restore: (section: Section, version: number, text: string) => Promise<boolean>
   draftOf: <S extends Section>(section: S) => Content[S]
@@ -131,7 +133,7 @@ export function Panel() {
   }
 
   /** One save at a time; explains every failure. */
-  async function run<S extends Section>(section: S, work: () => Promise<Answer<Saved[S]>>, done: (next: Saved[S]) => Notice): Promise<boolean> {
+  async function run<S extends Section>(section: S, work: () => Promise<Answer<Saved[S]>>, done: (next: Saved[S]) => Notice | null): Promise<boolean> {
     if (working.current) return false
     working.current = true
     setBusy(true)
@@ -168,9 +170,9 @@ export function Panel() {
     busy,
     commit: (section, value, text) => {
       const base = drafts[section]?.base ?? saved[section]
-      return run(section, () => saveSection(section, base.version, value), (next) => ({
+      return run(section, () => saveSection(section, base.version, value), (next) => (text ? {
         kind: 'saved', text, undo: undoTo(section, base.value as Content[typeof section], next.version),
-      }))
+      } : null))
     },
     restore: (section, version, text) => {
       const before = saved[section]
@@ -194,11 +196,13 @@ export function Panel() {
     clearNotice: () => setNotice(null),
   }
 
-  const villaId = args[0] !== undefined && Object.hasOwn(saved.villas.value, args[0]) ? args[0] : Object.keys(saved.villas.value)[0]
+  const ids = allVillas(saved.villas.value, saved.collection.value).map((v) => v.id)
+  const villaId = ids.includes(args[0]) ? args[0] : ids[0]
 
   return (
-    <Shell email={email} nav={<Nav screen={screen} />} site={<SiteScreen api={api} hidden={screen !== ''} />}>
-      {screen === 'takvim' && <OccupancyScreen key={route} api={api} villaId={villaId} day={args[1]} />}
+    <Shell email={email} nav={<Nav screen={screen} />} site={<SiteScreen api={api} hidden={screen !== ''} villaId={screen === '' ? args[0] : undefined} />}>
+      {screen === 'villalar' && <VillasScreen api={api} args={args} />}
+      {screen === 'takvim' && <OccupancyScreen key={route} api={api} ids={ids} villaId={villaId} day={args[1]} />}
       {screen === 'gecmis' && <HistoryScreen api={api} />}
       {notice && (
         <Dock><div className={`notice is-${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>

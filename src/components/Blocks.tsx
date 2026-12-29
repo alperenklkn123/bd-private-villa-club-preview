@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { villaCover, type MediaItem } from '../data/media'
+import { coverOf, type MediaItem } from '../data/media'
 import { useHeroDepth } from '../lib/useHeroDepth'
 import type { Villa } from '../data/villas'
 import type { MembershipPackage } from '../data/packages'
@@ -97,7 +97,7 @@ export function VillaCard({ villa, index = 0, variant }: { villa: Villa; index?:
     const hasSpecs = villa.bedrooms != null || villa.bathrooms != null || villa.capacity != null
     return (
       <Link to={`/villalar/${villa.id}`} className="villa-card villa-card-overlay">
-        <MediaFrame item={villaCover(villa.id)} label={name} tone={index} quiet className="villa-card-media" />
+        <MediaFrame item={coverOf(villa)} label={name} tone={index} quiet className="villa-card-media" />
         <div className="villa-card-overlay-body">
           <h3 className="villa-card-name">{name}</h3>
           <p className="villa-card-place">{t.destinations[villa.destinationId as keyof typeof t.destinations] ?? t.destinations.kalkan}</p>
@@ -117,7 +117,7 @@ export function VillaCard({ villa, index = 0, variant }: { villa: Villa; index?:
   }
   return (
     <Link to={`/villalar/${villa.id}`} className="villa-card" data-reveal>
-      <MediaFrame item={villaCover(villa.id)} label={name} tone={index} className="ratio-4x5" />
+      <MediaFrame item={coverOf(villa)} label={name} tone={index} className="ratio-4x5" />
       <div className="villa-card-body">
         <p className="eyebrow eyebrow-sm">{t.destinations[villa.destinationId as keyof typeof t.destinations] ?? t.destinations.kalkan}</p>
         <h3 className="h-card">{name}</h3>
