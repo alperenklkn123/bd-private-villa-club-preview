@@ -94,8 +94,8 @@ export function OccupancyScreen({ api, villaId, day }: { api: PanelApi; villaId:
 
   return (
     <>
-      <h1>Doluluk</h1>
-      <VillaTabs ids={Object.keys(api.saved.occupancy.value)} current={villaId} screen="doluluk" />
+      <h1>Dolu tarihler</h1>
+      <VillaTabs ids={Object.keys(api.saved.occupancy.value)} current={villaId} screen="takvim" />
 
       <div className="split">
         <section ref={cal} className="card cal" aria-label={`Villa ${villaId} takvimi`}>

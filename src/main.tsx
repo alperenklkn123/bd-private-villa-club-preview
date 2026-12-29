@@ -6,9 +6,10 @@ import App from './App.tsx'
 import { LangProvider } from './i18n/LangContext'
 import { MemberProvider } from './member/MemberContext'
 import { liftIntro } from './lib/intro'
-import { loadContent } from './lib/liveContent'
+import { editing, loadContent } from './lib/liveContent'
 
-loadContent()
+if (import.meta.env.VITE_PANEL === '1' && editing) void import('./edit/frame').then((m) => m.startEditing())
+else loadContent()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

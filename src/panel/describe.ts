@@ -2,6 +2,7 @@ import { checkContact, contactDefaults, phoneDisplay, type Contact } from '../da
 import { occupancy, type Occupancy, type Stay } from '../data/occupancy.ts'
 import { clearRange } from '../data/stays.ts'
 import { villaFacts, type AllVillaFacts, type VillaFacts } from '../data/villas.ts'
+import { originals, type Texts } from '../i18n/texts.ts'
 import { formatDate } from '../dates.ts'
 
 /** The sections the panel edits, with what the site shows before anything is saved. */
@@ -9,9 +10,10 @@ export interface Content {
   occupancy: Occupancy
   villas: AllVillaFacts
   contact: Contact
+  texts: Texts
 }
 export type Section = keyof Content
-export const defaults: Content = { occupancy, villas: villaFacts, contact: contactDefaults }
+export const defaults: Content = { occupancy, villas: villaFacts, contact: contactDefaults, texts: {} }
 
 export const factLabels: Record<keyof VillaFacts, string> = {
   bedrooms: 'Yatak odası',
@@ -38,6 +40,8 @@ const without = (a: Stay[], b: Stay[]) => b.reduce(clearRange, a)
 
 const shown = (v: number | boolean) => (typeof v === 'number' ? String(v) : v ? 'var' : 'yok')
 
+const short = (text: string) => (text.length > 60 ? `${text.slice(0, 57).trimEnd()}…` : text)
+
 /** Says in plain sentences what a saved change did, for the history screen. */
 export function describe<S extends Section>(section: S, before: Content[S], after: Content[S]): string[] {
   if (section === 'occupancy') {
@@ -54,6 +58,13 @@ export function describe<S extends Section>(section: S, before: Content[S], afte
         .filter((k) => a[id]?.[k] !== b[id][k])
         .map((k) => `Villa ${id}: ${factLabels[k]} ${a[id] ? `${shown(a[id][k])} yerine ` : ''}${shown(b[id][k])}`),
     )
+  }
+  if (section === 'texts') {
+    const [a, b] = [(before as Texts).tr ?? {}, (after as Texts).tr ?? {}]
+    const now = (texts: Record<string, string>, path: string) => (texts[path] ?? originals.get(path) ?? '').trim()
+    return [...originals.keys()]
+      .filter((path) => now(a, path) !== now(b, path))
+      .map((path) => `“${short(now(a, path))}” yerine “${short(now(b, path))}”`)
   }
   const [a, b] = [checkContact(before).value, checkContact(after).value]
   const phone = (d: string) => (d ? phoneDisplay(d) : 'boş')

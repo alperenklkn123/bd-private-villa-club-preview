@@ -1,6 +1,7 @@
 import { parseContact } from '../data/contact.ts'
 import { parseOccupancy } from '../data/occupancy.ts'
 import { parseVillaFacts } from '../data/villas.ts'
+import { parseTexts } from '../i18n/texts.ts'
 import { defaults, type Content, type Section } from './describe.ts'
 
 /** Talks to worker/panel.ts. Every answer is either the data or a reason the panel can explain. */
@@ -23,6 +24,7 @@ const parsers: { [S in Section]: (v: unknown) => Content[S] | null } = {
   occupancy: parseOccupancy,
   villas: parseVillaFacts,
   contact: parseContact,
+  texts: parseTexts,
 }
 export const parseSection = <S extends Section>(section: S, v: unknown) => parsers[section](v)
 
@@ -61,7 +63,8 @@ export async function loadContent(): Promise<Answer<Saved>> {
   const occupancy = readSection('occupancy', given)
   const villas = readSection('villas', given)
   const contact = readSection('contact', given)
-  return occupancy && villas && contact ? { ok: true, data: { occupancy, villas, contact } } : { ok: false, reason: 'down' }
+  const texts = readSection('texts', given)
+  return occupancy && villas && contact && texts ? { ok: true, data: { occupancy, villas, contact, texts } } : { ok: false, reason: 'down' }
 }
 
 export async function saveSection<S extends Section>(section: S, base: number, value: Content[S]): Promise<Answer<Saved[S]>> {

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { checkContact, phoneDisplay, type Contact, type ContactField } from '../data/contact'
 import type { PanelApi } from './Panel'
-import { SaveBar } from './SaveBar'
+import { Sheet } from './Sheet'
 
 type TextField = Exclude<ContactField, 'address'>
 
@@ -15,7 +15,7 @@ const FIELDS: { key: TextField; label: string; hint?: string; type: string; mode
 /** Saved numbers are shown the way people write them. */
 const shown = (key: TextField, v: string) => ((key === 'phone' || key === 'whatsapp') && /^\d{10,}$/.test(v) ? phoneDisplay(v) : v)
 
-export function ContactScreen({ api }: { api: PanelApi }) {
+export function ContactSheet({ api, onClose }: { api: PanelApi; onClose: () => void }) {
   const draft = api.draftOf('contact')
   /** Shown exactly as typed until the field is left. */
   const [typing, setTyping] = useState<{ key: TextField; text: string } | null>(null)
@@ -29,24 +29,19 @@ export function ContactScreen({ api }: { api: PanelApi }) {
     // Tidy what was typed, e.g. "@name" or "0850…", once the field is done.
     if (k !== 'address' && !wrong.includes(k) && draft[k] !== value[k]) set({ [k]: value[k] })
   }
-  const save = () => {
+  const save = async () => {
     if (wrong.length) {
       setLeft([...wrong])
       document.getElementById(`f-${wrong[0]}`)?.focus()
-      return
+      return false
     }
-    void api.commit('contact', value, 'İletişim bilgileri kaydedildi. Sitede yenisi görünüyor.').then((ok) => {
-      if (!ok) return
-      setTyping(null)
-      setLeft([])
-    })
+    return api.commit('contact', value, 'İletişim bilgileri kaydedildi.')
   }
   const describedBy = (k: ContactField, hint?: string) => [isWrong(k) && `e-${k}`, hint && `h-${k}`].filter(Boolean).join(' ') || undefined
 
   return (
-    <>
-      <h1>İletişim</h1>
-      <form className="card fields" noValidate onSubmit={(e) => { e.preventDefault(); save() }}>
+    <Sheet title="İletişim bilgileri" api={api} section="contact" onSave={save} onClose={onClose}>
+      <div className="fields">
         {FIELDS.map((f) => (
           <div key={f.key} className="field">
             <label htmlFor={`f-${f.key}`}>{f.label}</label>
@@ -78,8 +73,7 @@ export function ContactScreen({ api }: { api: PanelApi }) {
           {isWrong('address') && <p className="field-error" id="e-address">Adresi yazın: en çok 5 satır, satır başına en çok 120 harf.</p>}
           <p className="hint" id="h-address">Sitede de bu satırlarla görünür. KVKK sayfasındaki adres de değişir.</p>
         </div>
-      </form>
-      <SaveBar api={api} section="contact" onSave={save} />
-    </>
+      </div>
+    </Sheet>
   )
 }

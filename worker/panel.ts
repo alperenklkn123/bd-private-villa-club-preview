@@ -6,6 +6,7 @@
 import { parseContact } from '../src/data/contact.ts'
 import { parseOccupancy } from '../src/data/occupancy.ts'
 import { parseVillaFacts } from '../src/data/villas.ts'
+import { parseTexts } from '../src/i18n/texts.ts'
 import { adminEmail, type AccessEnv } from './access.ts'
 import { history, latest, revision, save, type Database } from './store.ts'
 
@@ -21,6 +22,7 @@ const sections = new Map<string, (value: unknown) => unknown>([
   ['occupancy', parseOccupancy],
   ['villas', parseVillaFacts],
   ['contact', parseContact],
+  ['texts', parseTexts],
 ])
 
 const answer = (status: number, body: Record<string, unknown>) =>
