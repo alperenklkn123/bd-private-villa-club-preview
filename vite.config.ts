@@ -97,6 +97,6 @@ export default defineConfig({
   build: {
     assetsDir: 'static',
     // The club's panel, only where it is switched on.
-    rolldownOptions: { input: process.env.VITE_PANEL === '1' ? ['index.html', 'yonetim.html'] : 'index.html' },
+    rolldownOptions: { input: process.env.VITE_PANEL === '1' ? ['index.html', 'admin.html'] : 'index.html' },
   },
 })

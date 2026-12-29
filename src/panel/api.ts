@@ -28,7 +28,7 @@ export const parseSection = <S extends Section>(section: S, v: unknown) => parse
 
 async function call(path: string, method = 'GET', body?: unknown): Promise<Answer<Record<string, unknown>>> {
   try {
-    const res = await fetch(`/yonetim/api/${path}`, {
+    const res = await fetch(`/admin/api/${path}`, {
       method,
       // An expired login is answered with 401 instead of a login page on another address.
       headers: { 'X-Requested-With': 'XMLHttpRequest', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { checkContact, contactDefaults, parseContact, phoneDisplay } from '../src/data/contact.ts'
-import { addStay, bookedNights, clearRange, pickWeek, weekOf } from '../src/data/stays.ts'
+import { addStay, aroundDay, bookedNights, clearRange, movements, pickWeek, weekOf } from '../src/data/stays.ts'
 import { parseVillaFacts, toVillas, villaFacts } from '../src/data/villas.ts'
 import { defaults, describe, stayLabel } from '../src/panel/describe.ts'
 import { merge } from '../src/panel/merge.ts'
@@ -99,4 +99,19 @@ test('two people editing: both changes stay unless they are the same field', () 
   assert.deepEqual([both['101'].bathrooms, both['101'].jacuzzi, both['104'].bedrooms], [2, false, 4])
   assert.deepEqual(merge(['a'], ['a'], ['b']), ['b'])
   assert.deepEqual(merge(['a'], ['c'], ['b']), ['c'])
+})
+
+test('the villa today: the stay it is in and the next one', () => {
+  const stays = [s(12, 19), s(1, 5), s(5, 8)]
+  assert.deepEqual(aroundDay(stays, '2027-06-04'), { now: s(1, 5), next: s(5, 8) })
+  // On the day guests change, the villa belongs to those arriving.
+  assert.deepEqual(aroundDay(stays, '2027-06-05'), { now: s(5, 8), next: s(12, 19) })
+  assert.deepEqual(aroundDay(stays, '2027-06-08'), { now: null, next: s(12, 19) })
+  assert.deepEqual(aroundDay([], '2027-06-08'), { now: null, next: null })
+})
+
+test('arrivals and departures come in order, guests leave before others arrive', () => {
+  const all = { '101': [s(5, 12)], '102': [s(12, 19)] }
+  const said = movements(all, '2027-06-06').map((m) => `${m.date.slice(8)} ${m.villaId} ${m.kind}`)
+  assert.deepEqual(said, ['12 101 departure', '12 102 arrival', '19 102 departure'])
 })

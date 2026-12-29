@@ -71,7 +71,7 @@ export async function panel(request: Request, env: PanelEnv): Promise<Response> 
   const by = await adminEmail(request, env)
   if (!by) return refuse(403, 'login')
 
-  const [action, section, ...rest] = new URL(request.url).pathname.slice('/yonetim/api/'.length).split('/')
+  const [action, section, ...rest] = new URL(request.url).pathname.slice('/admin/api/'.length).split('/')
   const { method } = request
   if (action === 'me' && section === undefined) return method === 'GET' ? answer(200, { email: by }) : refuse(405, 'method')
   if (action === 'content' && section === undefined) {

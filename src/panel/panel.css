@@ -10,6 +10,9 @@
   --sea: #f3f5f5;
   --line: #d9dddd;
   --muted: #5d6364;
+  --page: #eef1f1;
+  --side: 248px;
+  --tabs: calc(62px + env(safe-area-inset-bottom));
   --danger: #9b3b30;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -28,7 +31,7 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--page);
   color: var(--ink);
   font: 400 16px/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -96,68 +99,319 @@ h2 {
   color: var(--muted);
 }
 
-/* ---------- Shell ---------- */
-.top {
+/* ---------- Shell: the menu is along the bottom on a phone, down the side on a computer ---------- */
+.side {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   min-height: 60px;
-  padding: env(safe-area-inset-top) max(20px, calc((100vw - 880px) / 2)) 0;
+  padding: env(safe-area-inset-top) 16px 0;
   background: var(--ink);
   color: #fff;
 }
 
-.top-brand,
-.top-back,
-.top-site {
+.brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 48px;
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
 }
 
-.top-site {
-  font-size: 14px;
+.brand small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
   color: #d9c49a;
-  text-decoration: underline;
+}
+
+.side-foot > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #d9c49a;
   text-underline-offset: 4px;
 }
 
+.side-foot svg,
+.villa-photo svg {
+  transform: rotate(-45deg);
+}
+
+.side .account {
+  display: none;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 11;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: var(--tabs);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--ink);
+}
+
+.nav a {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b4babb;
+  text-decoration: none;
+}
+
+.nav a[aria-current] {
+  color: #fff;
+  box-shadow: inset 0 3px 0 var(--gold);
+}
+
+.nav a:focus-visible,
+.brand:focus-visible {
+  outline-offset: -3px;
+}
+
+.nav-dot {
+  position: absolute;
+  top: 9px;
+  right: calc(50% - 18px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e0806f;
+}
+
 .trial {
-  padding: 8px max(20px, calc((100vw - 880px) / 2));
+  padding: 8px 16px;
   background: var(--gold-soft);
   color: var(--gold-ink);
   font-size: 14px;
 }
 
 .page {
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 24px 20px 220px;
+  max-width: 1160px;
+  padding: 22px 16px 24px;
 }
 
-.foot {
+.panel {
+  padding-bottom: calc(var(--tabs) + 150px);
+}
+
+.account {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 16px;
-  max-width: 920px;
-  margin: -196px auto 0;
-  padding: 0 20px calc(24px + env(safe-area-inset-bottom));
   font-size: 14px;
   color: var(--muted);
 }
 
-.foot span {
+.account.is-phone {
+  padding: 0 16px;
+}
+
+.account span {
   overflow-wrap: anywhere;
 }
 
-.foot a {
+.account a {
   padding: 10px 0;
   margin: -10px 0;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.title p {
+  color: var(--muted);
+}
+
+.card {
+  min-width: 0;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.page > .card,
+.pair {
+  margin-top: 16px;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.card-head p,
+.card-head a {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.card-head strong {
+  color: var(--ink);
+}
+
+.card-head a {
+  padding: 10px 0;
+  margin: -10px 0;
+  text-underline-offset: 4px;
+}
+
+.pair,
+.split {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+}
+
+.empty {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Today: five front doors ---------- */
+.doors {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.door {
+  display: grid;
+  grid-template-columns: 84px auto 1fr;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 64px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-decoration: none;
+}
+
+.door img {
+  grid-row: span 2;
+  width: 84px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.door-no {
+  grid-row: span 2;
+  font: 600 30px/1 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+
+.door-state {
+  align-self: end;
+  justify-self: end;
+  margin-right: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.door-next {
+  align-self: start;
+  justify-self: end;
+  margin-right: 14px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.door.is-full {
+  border-color: var(--booked);
+  background: var(--booked);
+  color: #fff;
+}
+
+.door.is-full .door-next {
+  color: #cfd4d5;
+}
+
+/* ---------- Short lists on the summary ---------- */
+.lines {
+  margin-top: 8px;
+}
+
+.lines > li {
+  border-top: 1px solid var(--line);
+}
+
+.lines > li:first-child {
+  border-top: 0;
+}
+
+.lines a {
+  display: grid;
+  grid-template-columns: 104px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.lines time {
+  color: var(--muted);
+}
+
+.move {
+  padding: 3px 10px;
+  border: 1px solid var(--booked);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.move.is-arrival {
+  background: var(--booked);
+  color: #fff;
+}
+
+.lines.is-text > li {
+  padding: 11px 0;
+}
+
+.lines strong,
+.lines small {
+  display: block;
+}
+
+.lines strong {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lines small {
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .blocked {
@@ -226,7 +480,12 @@ h2 {
 /* ---------- Season planner ---------- */
 .season {
   --cell: 46px;
-  margin: 18px -20px 0;
+  padding-inline: 0;
+}
+
+.season .card-head {
+  padding: 0 16px;
+  margin-bottom: 10px;
 }
 
 .season-scroll {
@@ -286,7 +545,7 @@ h2 {
   display: grid;
   place-items: center start;
   height: 52px;
-  padding-left: 20px;
+  padding-left: 16px;
   font: 600 27px/1 var(--serif);
   font-variant-numeric: lining-nums; /* old-style 1s read as the letter I */
   text-decoration: none;
@@ -344,7 +603,7 @@ h2 {
 }
 
 .season > .season-key {
-  padding: 12px 20px 0;
+  padding: 12px 16px 0;
 }
 
 .season-key span {
@@ -368,57 +627,16 @@ h2 {
   background: var(--booked);
 }
 
-/* ---------- Menu ---------- */
-.menu {
-  margin-top: 32px;
-  border-top: 1px solid var(--line);
-}
-
-.menu a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 76px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.menu strong,
-.menu small,
-.menu em {
-  display: block;
-}
-
-.menu strong {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.menu small,
-.menu em {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.menu em {
-  font-style: normal;
-  font-weight: 600;
-  color: var(--danger);
-}
-
-.menu svg {
-  flex: none;
-}
-
 /* ---------- Villa tabs: door numbers ---------- */
 .tabs {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  margin: 16px 0 24px;
-  border-bottom: 1px solid var(--line);
+  margin: 14px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
 }
 
 .tabs a {
@@ -449,10 +667,6 @@ h2 {
 }
 
 /* ---------- Calendar: one row is one booking week ---------- */
-.cal {
-  max-width: 480px;
-}
-
 .cal-head {
   display: flex;
   align-items: center;
@@ -567,11 +781,6 @@ h2 {
   color: var(--gold-ink);
 }
 
-.booked {
-  max-width: 480px;
-  margin-top: 36px;
-}
-
 .booked ul {
   margin-top: 10px;
   border-top: 1px solid var(--line);
@@ -601,12 +810,11 @@ h2 {
 
 /* ---------- Villa details ---------- */
 .rows {
-  max-width: 560px;
-  border-top: 1px solid var(--line);
+  margin-top: 6px;
 }
 
 .rows + h2 {
-  margin: 32px 0 12px;
+  margin-top: 28px;
 }
 
 .rows > li,
@@ -618,8 +826,8 @@ h2 {
   min-height: 64px;
 }
 
-.rows > li {
-  border-bottom: 1px solid var(--line);
+.rows > li + li {
+  border-top: 1px solid var(--line);
 }
 
 .toggle {
@@ -674,12 +882,42 @@ h2 {
   transform: translateX(22px);
 }
 
+.villa-photo {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.villa-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.villa-photo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+}
+
+.villa-photo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
 /* ---------- Contact ---------- */
 .fields {
   display: grid;
   gap: 24px;
-  max-width: 560px;
-  margin-top: 22px;
+  max-width: 640px;
 }
 
 .field label {
@@ -718,8 +956,11 @@ h2 {
 
 /* ---------- History ---------- */
 .log {
-  max-width: 620px;
-  margin-top: 18px;
+  max-width: 760px;
+  padding-block: 0;
+}
+
+.log > li + li {
   border-top: 1px solid var(--line);
 }
 
@@ -728,7 +969,6 @@ h2 {
   gap: 6px;
   justify-items: start;
   padding: 18px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .log-when {
@@ -758,7 +998,7 @@ h2 {
   display: grid;
   gap: 10px;
   justify-items: start;
-  margin-top: 32px;
+  max-width: 760px;
 }
 
 .first-state .hint {
@@ -768,7 +1008,7 @@ h2 {
 /* ---------- Bottom of the screen ---------- */
 #dock {
   position: fixed;
-  inset: auto 0 0;
+  inset: auto 0 var(--tabs);
   z-index: 10;
   display: flex;
   flex-direction: column-reverse;
@@ -779,13 +1019,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 10px 14px;
-  padding: 14px max(20px, calc((100vw - 880px) / 2));
-}
-
-/* The lowest one keeps clear of the phone's home bar */
-#dock > .bar,
-#dock > .notice:only-child {
-  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  padding: 14px 16px;
 }
 
 .bar {
@@ -852,30 +1086,196 @@ h2 {
   color: #fff;
 }
 
-@media (min-width: 760px) {
-  .page {
-    padding-top: 36px;
+@media (min-width: 640px) {
+  .doors {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
   }
 
-  .season {
-    margin-inline: 0;
+  .door {
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+    padding-bottom: 12px;
   }
 
-  .season tbody th a {
-    padding-left: 0;
+  .door img {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 10px;
   }
 
-  .season > .season-key {
-    padding-inline: 0;
+  .door-no {
+    grid-row: auto;
+    padding-left: 12px;
+  }
+
+  .door-state {
+    align-self: center;
+    margin-right: 12px;
+  }
+
+  .door-next {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-left: 12px;
   }
 
   .season-key span {
-    flex-basis: auto;
     margin-left: 10px;
   }
 
+  .season > .season-key span {
+    flex-basis: auto;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --tabs: 0px;
+  }
+
+  .panel {
+    padding: 0 0 130px var(--side);
+  }
+
+  .side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 11;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 22px;
+    width: var(--side);
+    padding: 20px 0;
+    overflow-y: auto;
+  }
+
+  .brand {
+    padding: 0 20px;
+  }
+
+  .nav {
+    position: static;
+    display: block;
+    height: auto;
+  }
+
+  .nav a {
+    grid-template-columns: 22px 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+
+  .nav a:hover {
+    color: #fff;
+  }
+
+  .nav a[aria-current] {
+    background: #303235;
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+
+  .nav-dot {
+    top: calc(50% - 4px);
+    right: 20px;
+  }
+
+  .side-foot {
+    margin-top: auto;
+    padding: 0 20px;
+  }
+
+  .side .account {
+    display: block;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #43464a;
+    color: #b4babb;
+  }
+
+  .side .account span {
+    display: block;
+  }
+
+  .side .account a {
+    display: inline-block;
+    margin: 0;
+    color: #fff;
+  }
+
+  .account.is-phone {
+    display: none;
+  }
+
+  .trial {
+    padding-inline: 32px;
+  }
+
+  .page {
+    padding: 28px 32px;
+  }
+
+  .card {
+    padding: 20px 22px;
+  }
+
+  .card.season {
+    padding-inline: 0;
+  }
+
+  .season .card-head,
+  .season > .season-key {
+    padding-inline: 22px;
+  }
+
+  .season tbody th a {
+    padding-left: 22px;
+  }
+
+  .season th:first-child {
+    width: 84px;
+    min-width: 84px;
+  }
+
+  .card.log {
+    padding-block: 0;
+  }
+
+  .card.villa-photo {
+    padding: 0;
+  }
+
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  }
+
+  .split.is-villa {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  }
+
   .tabs {
-    max-width: 480px;
+    max-width: 500px;
+  }
+
+  #dock {
+    left: var(--side);
+  }
+
+  .bar,
+  .notice {
+    padding-inline: 32px;
   }
 }
 

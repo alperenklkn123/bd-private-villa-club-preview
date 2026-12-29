@@ -58,3 +58,31 @@ export function pickWeek(picked: Stay | null, week: Stay): Stay | null {
   if (week.end === picked.start) return { start: week.start, end: picked.end }
   return week
 }
+
+/** The stay a villa has on a day, and the first one after it. */
+export function aroundDay(stays: Stay[], iso: string): { now: Stay | null; next: Stay | null } {
+  const sorted = [...stays].sort(byStart)
+  return {
+    now: sorted.find((s) => s.start <= iso && iso < s.end) ?? null,
+    next: sorted.find((s) => s.start > iso) ?? null,
+  }
+}
+
+export interface Movement {
+  date: string
+  villaId: string
+  kind: 'arrival' | 'departure'
+}
+
+/** Arrivals and departures from a day on, soonest first; on the same day guests leave before others come. */
+export function movements(all: Record<string, Stay[]>, from: string): Movement[] {
+  return Object.entries(all)
+    .flatMap(([villaId, stays]) =>
+      stays.flatMap((s): Movement[] => [
+        { date: s.start, villaId, kind: 'arrival' },
+        { date: s.end, villaId, kind: 'departure' },
+      ]),
+    )
+    .filter((m) => m.date >= from)
+    .sort((a, b) => a.date.localeCompare(b.date) || b.kind.localeCompare(a.kind) || a.villaId.localeCompare(b.villaId))
+}
