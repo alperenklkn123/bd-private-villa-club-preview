@@ -1,12 +1,11 @@
 import { useCallback, useState } from 'react'
-import { MAX_ABOUT, MIN_PHOTOS, oneLine, type AddedVilla } from '../data/collection'
+import { MIN_PHOTOS } from '../data/collection'
 import { photosOf, refOf } from '../data/media'
-import { destinations } from '../data/villas'
+import { destinations, type Point } from '../data/villas'
 import { MapPick } from './MapPick'
 import type { PanelApi } from './Panel'
 import { PhotoGrid } from './PhotoGrid'
 import { Sheet } from './Sheet'
-import { Growing } from './TextSheet'
 
 interface Props {
   api: PanelApi
@@ -37,40 +36,25 @@ export function PhotosSheet({ api, villaId, onClose }: Props) {
   )
 }
 
-function useAdded(api: PanelApi, villaId: string) {
-  const c = api.draftOf('collection')
-  return {
-    villa: c.villas[villaId],
-    edit: (patch: Partial<AddedVilla>) => api.edit('collection', { ...c, villas: { ...c.villas, [villaId]: { ...c.villas[villaId], ...patch } } }),
-  }
-}
-
-/** The text about a villa added in the panel; the first villas have theirs among the site's texts. */
-export function AboutSheet({ api, villaId, onClose }: Props) {
-  const { villa, edit } = useAdded(api, villaId)
-  const [typed, setTyped] = useState(villa.about)
-  const empty = !oneLine(typed)
-  return (
-    <Sheet title="Villa hakkında" api={api} section="collection" blocked={empty} onSave={() => api.commit('collection', api.draftOf('collection'), 'Yazı kaydedildi.')} onClose={onClose}>
-      <div className="fields">
-        <div className="field">
-          <label htmlFor="about" className="sr-only">Villa hakkında</label>
-          <Growing id="about" value={typed} invalid={empty} max={MAX_ABOUT} onChange={(v) => { setTyped(v); if (oneLine(v)) edit({ about: oneLine(v) }) }} />
-          {empty && <p className="field-error">Burası boş kalamaz.</p>}
-        </div>
-        <p className="hint">Türkçe yazı değişir. Diğer dillerde villanın bilgilerinden kısa bir cümle görünür.</p>
-      </div>
-    </Sheet>
-  )
-}
-
+/** The spot on the map: villas added in the panel have their own, the first ones share Kalkan's until they get one. */
 export function MapSheet({ api, villaId, onClose }: Props) {
-  const { villa, edit } = useAdded(api, villaId)
+  const c = api.draftOf('collection')
+  const added = c.villas[villaId]
   const [far, setFar] = useState(false)
-  const [start] = useState(villa.at ?? destinations[0].location!)
+  const [start] = useState(added?.at ?? c.spots[villaId] ?? destinations[0].location!)
+  const put = (at: Point) => api.edit('collection', added
+    ? { ...c, villas: { ...c.villas, [villaId]: { ...added, at } } }
+    : { ...c, spots: { ...c.spots, [villaId]: at } })
+  const save = (next = c) => api.commit('collection', next, 'Konum kaydedildi.')
+  const toFirst = async () => {
+    const spots = { ...c.spots }
+    delete spots[villaId]
+    if (await save({ ...c, spots })) onClose()
+  }
   return (
-    <Sheet title={`Villa ${villaId} konumu`} api={api} section="collection" blocked={far} onSave={() => api.commit('collection', api.draftOf('collection'), 'Konum kaydedildi.')} onClose={onClose} tall>
-      <MapPick start={start} zoom={16} onPick={(at) => { setFar(!at); if (at) edit({ at }) }} />
+    <Sheet title={`Villa ${villaId} konumu`} api={api} section="collection" blocked={far} onSave={() => save()} onClose={onClose} tall>
+      <MapPick start={start} zoom={16} onPick={(at) => { setFar(!at); if (at) put(at) }} />
+      {api.saved.collection.value.spots[villaId] && <button type="button" className="text-btn" disabled={api.busy} onClick={() => void toFirst()}>İlk konuma dön</button>}
     </Sheet>
   )
 }

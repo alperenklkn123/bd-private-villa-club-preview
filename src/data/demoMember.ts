@@ -1,4 +1,3 @@
-import type { PackageId } from './packages'
 
 /**
  * DEMO ÜYE VERİSİ — tamamen örnektir. Gerçek kişi, hesap veya rezervasyon değildir.
@@ -14,7 +13,7 @@ export const NIGHTS_PER_WEEK = 7
 
 export const demoMember = {
   memberNo: 'DEMO-0001',
-  packageId: 'gold' as PackageId,
+  packageId: 'gold' as string,
   termStartYear: 2026,
   termEndYear: 2030,
   /** Paneldeki aktif kullanım yılı (örnek). */

@@ -1,5 +1,5 @@
-import type { Dict } from './tr'
-import { en } from './en'
+import type { Dict } from './tr.ts'
+import { en } from './en.ts'
 
 /** Russian plural: 1 неделя, 2–4 недели, 5–20 недель, 21 неделя… */
 const plural = (n: number, one: string, few: string, many: string) => {

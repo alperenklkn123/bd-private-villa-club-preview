@@ -4,7 +4,7 @@ import { useLang } from '../i18n/LangContext'
 import { coverOf, type MediaItem } from '../data/media'
 import { useHeroDepth } from '../lib/useHeroDepth'
 import type { Villa } from '../data/villas'
-import type { MembershipPackage } from '../data/packages'
+import { lookOf, type MembershipPackage } from '../data/packages'
 import { MediaFrame } from './MediaFrame'
 import { IconArrow, IconBath, IconBed, IconCheck, IconGuests } from './Icons'
 
@@ -139,14 +139,14 @@ export function VillaCard({ villa, index = 0, variant }: { villa: Villa; index?:
 export function PackageCard({ pkg, detailed }: { pkg: MembershipPackage; detailed?: boolean }) {
   const { t } = useLang()
   return (
-    <article className={`pkg-card pkg-${pkg.id}`} data-reveal>
+    <article className={`pkg-card pkg-${lookOf(pkg.id)}`} data-pkg={pkg.id} data-reveal>
       <div className="pkg-top">
         <p className="pkg-tier">{pkg.name}</p>
         <p className="pkg-weeks">
           <span className="pkg-num">{pkg.weeksPerYear}</span>
           <span className="pkg-unit">{t.common.weeksPerYearUnit(pkg.weeksPerYear)}</span>
         </p>
-        <p className="pkg-tagline">{t.packages.tagline[pkg.id]}</p>
+        {t.packages.tagline[pkg.id] && <p className="pkg-tagline">{t.packages.tagline[pkg.id]}</p>}
       </div>
       <ul className="pkg-list">
         <li><IconCheck width={16} height={16} /> {t.packages.nightsLabel}: {t.common.nights(pkg.weeksPerYear * 7)}</li>
@@ -157,7 +157,7 @@ export function PackageCard({ pkg, detailed }: { pkg: MembershipPackage; detaile
         )}
       </ul>
       <p className="pkg-price">{t.common.priceCta}</p>
-      <Link to={`/bilgi-talebi?paket=${pkg.id}`} className={`btn btn-block ${pkg.id === 'silver' ? 'btn-dark' : 'btn-gold'}`}>
+      <Link to={`/bilgi-talebi?paket=${pkg.id}`} className={`btn btn-block ${lookOf(pkg.id) === 'silver' ? 'btn-dark' : 'btn-gold'}`}>
         {t.packages.choose(pkg.name)}
       </Link>
     </article>

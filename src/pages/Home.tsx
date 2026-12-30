@@ -1,9 +1,8 @@
 import { useRef } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { destinationSlides, kalkanView, sharedMedia } from '../data/media'
+import { pictured, sharedMedia, slidesFor, viewSlide } from '../data/media'
 import { useContent } from '../lib/liveContent'
-import { packages } from '../data/packages'
 import { MediaFrame } from '../components/MediaFrame'
 import { PackageCard } from '../components/Blocks'
 import { VillaRail } from '../components/VillaRail'
@@ -12,11 +11,11 @@ import { glideTo } from '../lib/glide'
 import { useHeroDepth } from '../lib/useHeroDepth'
 import { IconArrow, IconCalendarLine, IconChat, IconGlobeLine, IconPin, IconSparkleLine, IconTransferLine, IconWalletLine } from '../components/Icons'
 
-/** One per membership benefit, in the order of t.home.pillars. */
+/** One per membership benefit, in the order t.home.pillars has in the code. */
 const PROMISE_ICONS = [IconCalendarLine, IconSparkleLine, IconWalletLine, IconChat, IconGlobeLine, IconTransferLine]
 
 export function Home() {
-  const { villas, destinations } = useContent()
+  const { villas, destinations, packages, pictures } = useContent()
   const { t } = useLang()
   const heroRef = useRef<HTMLElement>(null)
 
@@ -25,7 +24,7 @@ export function Home() {
   return (
     <>
       <section className="hero hero-club hero-premium" ref={heroRef}>
-        <MediaFrame item={sharedMedia.heroVideo} className="hero-media hero-media-video" quiet eager />
+        <MediaFrame item={pictured('home.hero', pictures, sharedMedia.heroVideo)} className="hero-media hero-media-video" quiet eager />
         <div className="hero-veil" />
         <div className="hero-center">
           <p className="hero-eyebrow">{t.home.heroEyebrow}</p>
@@ -69,7 +68,7 @@ export function Home() {
             <Link to="/nasil-calisir" className="btn btn-pill btn-ink">{t.home.storyCta}</Link>
           </div>
           <figure className="story-arch" data-reveal="image">
-            <DestinationShow slides={destinationSlides} className="story-arch-media" />
+            <DestinationShow slides={slidesFor(destinations, villas, pictures)} className="story-arch-media" />
             <figcaption className="story-card">
               {t.home.storyFacts.map((f) => (
                 <span key={f.label} className="story-fact">
@@ -90,9 +89,9 @@ export function Home() {
           </div>
           <div className="promise-grid">
             {t.home.pillars.map((p, i) => {
-              const Icon = PROMISE_ICONS[i % PROMISE_ICONS.length]
+              const Icon = PROMISE_ICONS[(p.at ?? i) % PROMISE_ICONS.length]
               return (
-                <div key={p.title} className="promise-item" data-reveal>
+                <div key={p.at ?? i} className="promise-item" data-reveal>
                   <Icon width={34} height={34} className="promise-icon" />
                   <h3 className="promise-item-title">{p.title}</h3>
                   <p>{p.text}</p>
@@ -159,7 +158,7 @@ export function Home() {
           </div>
           <ol className="home-steps-list">
             {t.how.steps.map((s, i) => (
-              <li key={s.title} className="home-step" data-reveal>
+              <li key={s.at ?? i} className="home-step" data-reveal>
                 <span className="home-step-num">0{i + 1}</span>
                 <h3 className="home-step-title">{s.title}</h3>
                 <p>{s.text}</p>
@@ -190,7 +189,7 @@ export function Home() {
             <p className="fine-print">{t.home.visionNote}</p>
           </div>
           <div className="story-collage" data-reveal="image">
-            <DestinationShow slides={[kalkanView]} lazy className="collage-main" />
+            <DestinationShow slides={[viewSlide(pictures)]} lazy className="collage-main" />
           </div>
         </div>
       </section>

@@ -1,8 +1,11 @@
 import { parseCollection, parseDraft } from '../data/collection.ts'
 import { parseContact } from '../data/contact.ts'
+import { parseLists } from '../data/lists.ts'
 import { parseOccupancy } from '../data/occupancy.ts'
+import { parsePackages } from '../data/packages.ts'
+import { parsePictures } from '../data/pictures.ts'
 import { parseVillaFacts } from '../data/villas.ts'
-import { parseTexts } from '../i18n/texts.ts'
+import { parseTexts, type Texts } from '../i18n/texts.ts'
 import { defaults, type Content, type Section } from './describe.ts'
 
 /** Talks to worker/panel.ts. Every answer is either the data or a reason the panel can explain. */
@@ -27,12 +30,16 @@ const parsers: { [S in Section]: (v: unknown) => Content[S] | null } = {
   contact: parseContact,
   texts: parseTexts,
   collection: parseCollection,
+  lists: parseLists,
+  packages: parsePackages,
+  pictures: parsePictures,
   draft: parseDraft,
 }
 export const parseSection = <S extends Section>(section: S, v: unknown) => parsers[section](v)
 
-async function call(path: string, method = 'GET', body?: unknown): Promise<Answer<Record<string, unknown>>> {
-  const form = body instanceof FormData
+async function call(path: string, method = 'GET', body?: unknown, patience = 15_000): Promise<Answer<Record<string, unknown>>> {
+  // These name their own kind to the server.
+  const form = body instanceof FormData || body instanceof Blob
   try {
     const res = await fetch(`/admin/api/${path}`, {
       method,
@@ -41,7 +48,7 @@ async function call(path: string, method = 'GET', body?: unknown): Promise<Answe
       body: body === undefined || form ? body : JSON.stringify(body),
       redirect: 'manual',
       cache: 'no-store',
-      signal: AbortSignal.timeout(form ? 90_000 : 15_000),
+      signal: AbortSignal.timeout(patience),
     })
     if (res.type === 'opaqueredirect' || res.status === 401 || res.status === 403) return { ok: false, reason: 'login' }
     if (res.status === 409) return { ok: false, reason: 'conflict' }
@@ -64,15 +71,8 @@ export async function loadContent(): Promise<Answer<Saved>> {
   const res = await call('content')
   if (!res.ok) return res
   const given = res.data.content as Record<string, unknown>
-  const occupancy = readSection('occupancy', given)
-  const villas = readSection('villas', given)
-  const contact = readSection('contact', given)
-  const texts = readSection('texts', given)
-  const collection = readSection('collection', given)
-  const draft = readSection('draft', given)
-  return occupancy && villas && contact && texts && collection && draft
-    ? { ok: true, data: { occupancy, villas, contact, texts, collection, draft } }
-    : { ok: false, reason: 'down' }
+  const all = (Object.keys(parsers) as Section[]).map((s) => [s, readSection(s, given)] as const)
+  return all.every(([, v]) => v) ? { ok: true, data: Object.fromEntries(all) as Saved } : { ok: false, reason: 'down' }
 }
 
 export async function saveSection<S extends Section>(section: S, base: number, value: Content[S]): Promise<Answer<Saved[S]>> {
@@ -100,6 +100,24 @@ export async function uploadPhoto(big: Blob, small: Blob): Promise<Answer<string
   const form = new FormData()
   form.set('big', big)
   form.set('small', small)
-  const res = await call('photos', 'POST', form)
+  const res = await call('photos', 'POST', form, 90_000)
   return res.ok ? { ok: true, data: String(res.data.id) } : res
 }
+
+export async function uploadVideo(file: File): Promise<Answer<string>> {
+  // iPhones call the same kind of file "quicktime".
+  const res = await call('videos', 'POST', new Blob([file], { type: 'video/mp4' }), 600_000)
+  return res.ok ? { ok: true, data: String(res.data.id) } : res
+}
+
+/** Turkish texts by address; the answer has what could be translated. */
+export async function translateTexts(texts: Record<string, string>): Promise<Answer<Texts>> {
+  const res = await call('translate', 'POST', { texts }, 90_000)
+  if (!res.ok) return res
+  const clean = parseTexts(res.data.texts)
+  return clean ? { ok: true, data: clean } : { ok: false, reason: 'down' }
+}
+
+/** Everything as it is saved, the way the site reads it. */
+export const savedContent = (saved: Saved): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(saved).filter(([s]) => s !== 'draft').map(([s, v]) => [s, v.value]))

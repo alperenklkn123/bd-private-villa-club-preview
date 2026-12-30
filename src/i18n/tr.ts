@@ -1,3 +1,6 @@
+/** An item of a list the club can change; `at` is its place in this file, whatever the order on the site. */
+type Item<T> = T & { at?: number }
+
 export const tr = {
   meta: {
     locale: 'tr',
@@ -88,7 +91,7 @@ export const tr = {
       { title: 'Üye desteği', text: 'Rezervasyon ve üye destek hizmetleri.' },
       { title: 'Yeni destinasyonlar', text: 'Yeni tesisler açıldıkça, sözleşme kapsamındaki uluslararası destinasyonlara erişim imkânı.' },
       { title: 'Üyelik devri', text: 'Kulüp onayıyla üyeliği başka bir kişiye devredebilme imkânı.' },
-    ],
+    ] as Item<{ title: string; text: string }>[],
     villasEyebrow: 'Koleksiyon',
     villasTitle: 'Kalkan’da beş özel villa',
     villasText: 'Kulübün ilk koleksiyonu Kalkan’daki 101–105 numaralı villalardan oluşur.',
@@ -201,7 +204,7 @@ export const tr = {
       silver: 'Her yıl bir haftalık özel villa tatili.',
       gold: 'Yılda iki hafta; yaz ve farklı bir dönem için.',
       premium: 'Yılda üç hafta; kulübün en kapsamlı üyeliği.',
-    },
+    } as Record<string, string>,
     plansTitle: 'Ödeme seçenekleri',
     plansIntro:
       'Üyelik, giriş/ön ödeme ile başlar. Kalan tutar peşin ya da taksitle ödenebilir.',
@@ -251,7 +254,7 @@ export const tr = {
       { title: 'Başlangıç ödemesi', text: 'Başlangıç ödemenizi gerçekleştirin.' },
       { title: 'Taksit planı', text: 'Kalan üyelik bedelini sözleşmedeki taksit planına göre ödeyin.' },
       { title: 'Yıllık tatil', text: 'Aidat ve rezervasyon koşullarını yerine getirerek yıllık tatil hakkınızı kullanın.' },
-    ],
+    ] as Item<{ title: string; text: string }>[],
     rightsTitle: 'Beş yıllık haklarınız',
     rightsText:
       'Paketinize göre her kullanım yılında 1, 2 veya 3 hafta (7, 14 veya 21 gece) hakkınız olur. Haklar yıllık olarak tanımlanır.',
@@ -308,7 +311,7 @@ export const tr = {
           'Talep üzerine transfer ve özel hizmet organizasyonu',
         ],
       },
-    ],
+    ] as Item<{ q: string; a: string | string[] }>[],
   },
   inquiry: {
     eyebrow: 'Bilgi Talebi',

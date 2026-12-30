@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { hrefTo, Link, useQuery } from '../router'
-import { packages, type PackageId } from '../data/packages'
 import { PageHero } from '../components/Blocks'
-import { villaCover } from '../data/media'
+import { pictured, villaCover } from '../data/media'
 import { IconCheck, IconInstagram, IconMail, IconPhone } from '../components/Icons'
 import { ContactDetails } from '../components/ContactDetails'
 import { instagramLink, phoneDisplay, phoneLink } from '../data/contact'
@@ -17,18 +16,18 @@ type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>
  * switched off in config.ts, the page offers phone and Instagram contact instead.
  */
 export function Inquiry() {
-  const { contact } = useContent()
+  const { contact, packages, pictures } = useContent()
   const { t, lang } = useLang()
   const query = useQuery()
   const preset = query.get('paket')
   const villa = query.get('villa')
-  const initialPkg = packages.some((p) => p.id === preset) ? (preset as PackageId) : ''
+  const initialPkg = packages.some((p) => p.id === preset) ? (preset as string) : ''
 
   const [form, setForm] = useState({
     name: '',
     phone: '',
     email: '',
-    pkg: initialPkg as PackageId | '',
+    pkg: initialPkg,
     message: villa ? `Villa ${villa}` : '',
     consent: false,
   })
@@ -91,7 +90,7 @@ export function Inquiry() {
 
   return (
     <>
-      <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={features.inquiryForm ? t.inquiry.introForm : t.inquiry.intro} media={villaCover('101')} short />
+      <PageHero eyebrow={t.inquiry.eyebrow} title={t.inquiry.title} text={features.inquiryForm ? t.inquiry.introForm : t.inquiry.intro} media={pictured('page.bilgi-talebi', pictures, villaCover('101'))} short />
       <section className="section section-tight">
         <div className="container inquiry-layout">
           {!features.inquiryForm ? (
@@ -147,7 +146,7 @@ export function Inquiry() {
                 <legend className="field-label">{t.inquiry.pkg}</legend>
                 <div className="choice-row">
                   {packages.map((p) => (
-                    <label key={p.id} className={`choice pkg-accent-${p.id} ${form.pkg === p.id ? 'checked' : ''}`}>
+                    <label key={p.id} className={`choice pkg-accent-${p.id} ${form.pkg === p.id ? 'checked' : ''}`} data-pkg={p.id}>
                       <input type="radio" name="pkg" value={p.id} checked={form.pkg === p.id} onChange={() => set('pkg', p.id)} />
                       <span>{p.name}</span>
                       <small>{t.common.perYear(p.weeksPerYear)}</small>

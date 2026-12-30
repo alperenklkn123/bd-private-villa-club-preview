@@ -4,6 +4,7 @@ import {
 } from '../data/collection'
 import { destinations, toVillas, type Point } from '../data/villas'
 import { aboutFromFacts } from '../i18n/collectionTexts'
+import { savedContent } from './api'
 import { placeNames } from './describe'
 import { MapPick } from './MapPick'
 import { same } from './merge'
@@ -11,7 +12,7 @@ import { OccupancyEditor } from './OccupancyScreen'
 import type { PanelApi } from './Panel'
 import { PhotoGrid } from './PhotoGrid'
 import { Preview } from './Preview'
-import { Growing } from './TextSheet'
+import { Growing } from './Growing'
 import { VillaCounts, VillaSwitches } from './VillaFields'
 
 const STEPS = [
@@ -75,7 +76,7 @@ export function NewVilla({ api, step }: { api: PanelApi; step?: string }) {
   const [said, setSaid] = useState<string | null>(null)
   const [waiting, setWaiting] = useState(0)
   const [finished, setFinished] = useState(false)
-  const names = placeNames(c)
+  const names = placeNames(c, api.saved.texts.value)
 
   const open = STEPS.filter((s) => !d.done.includes(s.id) || problem(s.id, d, c, 0))
   const now = step === LAST ? LAST : (STEPS.find((s) => s.id === step)?.id ?? open[0]?.id ?? LAST)
@@ -236,7 +237,7 @@ export function NewVilla({ api, step }: { api: PanelApi; step?: string }) {
     body = (
       <>
         <p className="hint">Sayfanın tamamını kaydırıp bakın. Bir yanlış varsa “Geri” ile düzeltin. “Yayınla” demeden kimse görmez.</p>
-        <Preview path={`/villalar/${d.id}`} content={{ occupancy: { ...api.saved.occupancy.value, [d.id]: d.stays }, villas: api.saved.villas.value, contact: api.saved.contact.value, texts: api.saved.texts.value, collection: withDraft(c, d) }} />
+        <Preview path={`/villalar/${d.id}`} content={{ ...savedContent(api.saved), occupancy: { ...api.saved.occupancy.value, [d.id]: d.stays }, collection: withDraft(c, d) }} />
       </>
     )
   }

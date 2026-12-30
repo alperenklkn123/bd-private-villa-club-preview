@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import {
   allVillas, emptyCollection, isAltered, isTaken, newDraft, parseCollection, parseDraft, placeNamed, shownPlaces, shownVillas, withDraft, type Collection, type Draft,
 } from '../src/data/collection.ts'
+import { packages } from '../src/data/packages.ts'
 import { villaFacts } from '../src/data/villas.ts'
 import { aboutFromFacts, anyNumber } from '../src/i18n/collectionTexts.ts'
 import { LANGS } from '../src/i18n/lang.ts'
@@ -84,7 +85,7 @@ test('texts that count the five villas change by themselves, in every language',
     assert.deepEqual(Object.keys(anyNumber[lang]), Object.keys(anyNumber.tr))
     for (const path of Object.keys(anyNumber[lang])) assert.equal(originals.has(path), true, path)
   }
-  const look = (collection: Collection, texts = {}) => dress(tr, 'tr', { collection, altered: isAltered(collection), villas: shownVillas(villaFacts, collection), texts })
+  const look = (collection: Collection, texts = {}) => dress(tr, 'tr', { collection, altered: isAltered(collection), villas: shownVillas(villaFacts, collection), texts, lists: {}, packages })
   assert.equal(look(emptyCollection), tr)
   assert.equal(look(one).home.villasTitle, 'Kulübün özel villaları')
   assert.equal(look(one, { tr: { 'home.villasTitle': 'Altı villa' } }).home.villasTitle, 'Altı villa')

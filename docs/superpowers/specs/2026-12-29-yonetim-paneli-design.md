@@ -61,12 +61,31 @@ haftalar. Sonunda sayfanın kendisi önizlenir ve "Yayınla" denir.
 - **Beş villayı sayan yazılar** villa eklenince ya da ilk beşten biri gizlenince dört dilde sayısız
   haline geçer. Müşterinin kendi yazdığı yazıya dokunulmaz.
 - **Diğer dillerde** eklenen villa için bilgilerinden kısa bir cümle yazılır; elle yazılan yeni bölge
-  adı olduğu gibi kalır. Otomatik çeviri ayrı aşamadır.
+  adı çevrilir.
 - **Arama motorları:** `/villalar/*` ve `/sitemap.xml` Worker'dan geçer; böylece yeni villanın kendi
   başlığı ve adresi olur, gizlenen villa 404 verir. Veritabanı çalışmazsa sabit dosya verilir.
   Bu, "sayfalar sabit kalır" kuralının tek istisnasıdır: ücretsiz günlük istek sınırı aşılırsa bu
   sayfalar açılmaz. Canlıya geçerken ücretli plan kararı buna göre verilmeli.
 - **Harita:** OpenStreetMap. Yer araması yalnızca düğmeye basınca yapılır.
+
+## Sitedeki geri kalan her şey
+Alperen'in isteği (30 Aralık): "her şeyi ekle yönetim paneline".
+
+- **Listeler** (sorular, üyelik adımları, avantajlar, kulüp maddeleri): madde eklenir, kaldırılır, sırası
+  değişir (`src/data/lists.ts`). Koddaki maddeler numarasıyla, eklenenler `n1, n2…` ile anılır. Eklenen
+  madde başka bir dilde ancak çevirisi varsa görünür.
+- **Paketler:** ad, hafta, yıl, öncelik, sıra; en az bir, en çok dört paket. Paketleri tekrar eden
+  cümleler otomatik değişmez, panel onları listeler. Ücret alanı bilerek yoktur (müşteri kararı).
+- **Sayfa fotoğrafları ve açılış videosu:** yalnızca H.264 MP4, en çok 60 MB. Her telefonda açılmayan
+  biçimler yüklenmeden reddedilir. Video parça parça verilir (Range), iPhone böyle ister.
+- **Planlanan bölgeler:** eklenir, gizlenir, adı ve fotoğrafı değişir.
+- **Harita:** ilk beş villanın yeri de tek tek değiştirilebilir.
+- **Diğer diller:** Türkçesi değişen yazı kayıttan sonra Workers AI ile çevrilir (`worker/translate.ts`).
+  Elle yazılan çeviriye dokunulmaz. Çeviri gelene kadar o dilde koddaki yazı durur; başarısız olursa
+  panel söyler ve yeniden denenebilir. Ücretsiz günlük sınır aşılırsa ertesi gün yeniden çalışır.
+
+**Bilerek düzenlenemeyenler:** KVKK metni, renkler ve sayfa düzeni, sayfaların bulanık arka planları,
+açılıştaki logo animasyonu.
 
 ## Ortamlar
 | | Canlı | Deneme |
@@ -89,5 +108,5 @@ geçerken R2'ye haftalık dışa aktarma eklenir.
 2. Panel: ana menü, doluluk, villa bilgileri, iletişim, geçmiş
 3. Sitenin üstünde düzenleme: yazılar, villa bilgileri, iletişim
 4. Villa fotoğrafları, yeni villa ve yeni bölge
-5. Otomatik çeviri, diğer sayfaların fotoğrafları, paket adları
+5. Otomatik çeviri, sayfa fotoğrafları ve video, paketler, listeler, planlanan bölgeler
 6. Canlıya geçiş

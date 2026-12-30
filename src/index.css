@@ -1283,6 +1283,16 @@ main.is-home {
     grid-template-columns: repeat(3, 1fr);
     align-items: stretch;
   }
+
+  /* The club can have one to four packages. */
+  .pkg-grid:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pkg-grid:not(:has(> :nth-child(3))) {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+    justify-content: center;
+  }
 }
 
 .pkg-card {

@@ -50,6 +50,8 @@
       "r2_buckets": [
         { "binding": "PHOTOS", "bucket_name": "bd-villa-deneme-foto" }
       ],
+      // Translates texts changed in the panel (worker/translate.ts); free up to a daily limit.
+      "ai": { "binding": "AI" },
       "ratelimits": [
         { "name": "FORM_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
       ],

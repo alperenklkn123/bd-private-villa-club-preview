@@ -20,9 +20,13 @@ export interface Collection {
   photos: Record<string, string[]>
   /** Kept with everything they have, but not on the site. */
   hidden: string[]
+  /** The first villas' own spots on the map; without one they share Kalkan's. */
+  spots: Record<string, Point>
+  /** Whether a place without villas is listed as planned: on for the ones in `destinations`, off for added ones. */
+  soon: Record<string, boolean>
 }
 
-export const emptyCollection: Collection = { places: {}, villas: {}, photos: {}, hidden: [] }
+export const emptyCollection: Collection = { places: {}, villas: {}, photos: {}, hidden: [], spots: {}, soon: {} }
 
 export const MIN_PHOTOS = 3
 export const MAX_PHOTOS = 60
@@ -54,9 +58,9 @@ function parsePhotos(id: string, v: unknown): string[] | null {
 /** Checks the whole collection; a villa that isn't complete refuses everything, so none can appear half-finished. */
 export function parseCollection(v: unknown): Collection | null {
   if (!isObject(v)) return null
-  const { places = {}, villas = {}, photos = {}, hidden = [] } = v
-  if (!isObject(places) || !isObject(villas) || !isObject(photos) || !Array.isArray(hidden)) return null
-  const result: Collection = { places: {}, villas: {}, photos: {}, hidden: [] }
+  const { places = {}, villas = {}, photos = {}, hidden = [], spots = {}, soon = {} } = v
+  if (!isObject(places) || !isObject(villas) || !isObject(photos) || !Array.isArray(hidden) || !isObject(spots) || !isObject(soon)) return null
+  const result: Collection = { places: {}, villas: {}, photos: {}, hidden: [], spots: {}, soon: {} }
 
   for (const [id, name] of Object.entries(places)) {
     const clean = typeof name === 'string' ? oneLine(name) : ''
@@ -85,6 +89,16 @@ export function parseCollection(v: unknown): Collection | null {
 
   if (!hidden.every(isVilla)) return null
   result.hidden = [...new Set(hidden as string[])].sort()
+
+  for (const [id, given] of Object.entries(spots)) {
+    const at = isOwn(id) ? parsePoint(given) : null
+    if (!at) return null
+    result.spots[id] = at
+  }
+  for (const [id, on] of Object.entries(soon)) {
+    if (!isPlace(id) || typeof on !== 'boolean') return null
+    result.soon[id] = on
+  }
   return result
 }
 
@@ -93,20 +107,23 @@ export function allVillas(facts: AllVillaFacts, c: Collection): Villa[] {
   const added = toVillas(Object.fromEntries(Object.entries(c.villas).map(([id, v]) => [id, v.facts])))
     .map((v) => ({ ...v, destinationId: c.villas[v.id].place, at: c.villas[v.id].at ?? undefined }))
   return [...toVillas(facts), ...added]
-    .map((v) => (c.photos[v.id] ? { ...v, photos: c.photos[v.id] } : v))
+    .map((v) => ({ ...v, ...(c.photos[v.id] ? { photos: c.photos[v.id] } : {}), ...(c.spots[v.id] ? { at: c.spots[v.id] } : {}) }))
     .sort((a, b) => Number(a.id) - Number(b.id))
 }
 
 /** The villas on the site. */
 export const shownVillas = (facts: AllVillaFacts, c: Collection) => allVillas(facts, c).filter((v) => !c.hidden.includes(v.id))
 
-/** Places with villas come first; a place the club added is listed only while it has one. */
+/** Listed without a villa, as planned. */
+export const isSoon = (c: Collection, place: string) => c.soon[place] ?? !Object.hasOwn(c.places, place)
+
+/** Places with villas come first, then the planned ones. */
 export function shownPlaces(c: Collection, shown: Villa[]): Destination[] {
   const has = (id: string) => shown.some((v) => v.destinationId === id)
   const all = [
     ...destinations.map((d) => ({ ...d, active: has(d.id) })),
-    ...Object.keys(c.places).filter(has).map((id) => ({ id, active: true })),
-  ]
+    ...Object.keys(c.places).map((id) => ({ id, active: has(id) })),
+  ].filter((d) => d.active || isSoon(c, d.id))
   return [...all.filter((d) => d.active), ...all.filter((d) => !d.active)]
 }
 
@@ -167,16 +184,17 @@ export function placeNamed(name: string, names: Record<string, string>): string 
   return Object.keys(names).find((id) => fold(names[id]) === fold(name) || fold(names[id].split(',')[0]) === fold(name))
 }
 
+/** The id for a place still to be added. */
+export function freePlace(c: Collection): string {
+  let n = 1
+  while (c.places[`yer-${n}`]) n++
+  return `yer-${n}`
+}
+
 /** The collection with the finished villa in it. */
 export function withDraft(c: Collection, d: Draft): Collection {
-  let { place } = d
-  const places = { ...c.places }
-  if (!place) {
-    let n = 1
-    while (places[`yer-${n}`]) n++
-    place = `yer-${n}`
-    places[place] = oneLine(d.newPlace)
-  }
+  const place = d.place || freePlace(c)
+  const places = d.place ? c.places : { ...c.places, [place]: oneLine(d.newPlace) }
   return {
     ...c,
     places,

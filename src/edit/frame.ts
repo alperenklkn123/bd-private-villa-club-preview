@@ -4,24 +4,30 @@ import { navigate } from '../router'
 
 /**
  * The site inside the panel: tapping something tells the panel what it is instead of
- * following links. Pages don't know about this. Each text arrives with an invisible
+ * following links. Pages only name their photos and packages (data-pic, data-pkg). Each text arrives with an invisible
  * tag naming its address; the tag is taken off here as soon as the text is on the page.
  */
 
 export type Pick =
   | { kind: 'text'; path: string }
-  | { kind: 'villa' | 'calendar' | 'about' | 'map' | 'photos'; villaId: string }
+  | { kind: 'villa' | 'calendar' | 'map' | 'photos'; villaId: string }
+  | { kind: 'package'; id: string }
+  /** A page's own photo, see data/pictures.ts. */
+  | { kind: 'picture'; slot: string }
   | { kind: 'contact' }
   | { kind: 'photo'; src: string }
 export type FromSite = { bd: 'ready' } | { bd: 'page'; path: string } | { bd: 'pick'; pick: Pick } | { bd: 'locked' } | { bd: 'nothing' }
 export type ToSite = { bd: 'draft'; content: Record<string, unknown> } | { bd: 'go'; path: string } | { bd: 'lock'; on: boolean } | { bd: 'done' }
 
+/** Grows with the texts the club adds. */
 const PATHS = [...originals.keys()]
+const places = new Map(PATHS.map((path, i) => [path, i]))
 const DIGITS = '\u200c\u200d\u2060\u2062'
 const TAG = new RegExp(`\u2063([${DIGITS}]+)\u2063`, 'g')
 const mark = (path: string, text: string) => {
-  const at = PATHS.indexOf(path)
-  if (at < 0 || !text) return text
+  if (!text) return text
+  const at = places.get(path) ?? PATHS.push(path) - 1
+  places.set(path, at)
   return `${text}\u2063${[...at.toString(4)].map((d) => DIGITS[Number(d)]).join('')}\u2063`
 }
 
@@ -42,12 +48,12 @@ function untagAll(root: Node) {
 const STYLE = `
   #intro, .contact-fab { display: none !important }
   [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important }
-  [data-ed], .villa-about, .spec-row, .feature-list, .vcal, .contact-list, .club-rail-item, .media img, .media video { cursor: pointer }
+  [data-ed], [data-pkg], .map-card, .spec-row, .feature-list, .vcal, .contact-list, .club-rail-item, .media img, .media video { cursor: pointer }
   /* Sections sliding over each other would cover what is being changed. */
   main > section { position: relative !important; top: auto !important; transform: none !important }
   main > section::after { opacity: 0 !important }
-  main [data-ed]:not([data-ed] *, .club-rail-item *, .vcal *, .spec-row *, .feature-list *), footer [data-ed]:not(.contact-list *),
-  main .villa-about, main .spec-row, main .feature-list, main .vcal, footer .contact-list {
+  main [data-ed]:not([data-ed] *, .pkg-card *, .club-rail-item *, .vcal *, .spec-row *, .feature-list *), footer [data-ed]:not(.contact-list *),
+  main .pkg-card, main .map-card, main .spec-row, main .feature-list, main .vcal, footer .contact-list {
     outline: 1px dashed rgb(184 151 90 / .6); outline-offset: 4px; border-radius: 3px
   }
   @media (hover: hover) { [data-ed]:hover, .spec-row:hover, .feature-list:hover, .vcal:hover, .contact-list:hover { outline-style: solid !important } }
@@ -76,17 +82,17 @@ function find(e: MouseEvent): { el: Element; pick: Pick } | { go: string } | nul
   if (calendar && villaId) return { el: calendar, pick: { kind: 'calendar', villaId } }
   const facts = target.closest('.spec-row, .feature-list')
   if (facts && villaId) return { el: facts, pick: { kind: 'villa', villaId } }
-  // Villas added in the panel have a spot of their own, and a text that isn't one of the site's.
-  const isAdded = document.querySelector('.villa-about:not([data-ed])') !== null
   const map = target.closest('.map-card')
-  if (map && !isAdded) return null
   if (map && villaId) return { el: map, pick: { kind: 'map', villaId } }
   const text = target.closest('[data-ed]')
-  const about = target.closest('.villa-about')
-  if (about && isAdded && villaId) return { el: about, pick: { kind: 'about', villaId } }
+  const pkg = target.closest('[data-pkg]')
+  // On a card everything belongs to the package; in the table the words are the same for all.
+  if (pkg && (!text || pkg.matches('.pkg-card'))) return { el: pkg, pick: { kind: 'package', id: pkg.getAttribute('data-pkg') ?? '' } }
   if (text) return { el: text, pick: { kind: 'text', path: text.getAttribute('data-ed') ?? '' } }
   // Photos often lie under a shade.
-  const photo = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.matches('img, video'))
+  const photo = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.matches('img:not([aria-hidden]), video'))
+  const slot = photo?.getAttribute('data-pic')
+  if (photo && slot) return { el: photo.closest('.dest-show') ?? photo, pick: { kind: 'picture', slot } }
   if (photo && villaId) return { el: photo, pick: { kind: 'photos', villaId } }
   if (photo) return { el: photo, pick: { kind: 'photo', src: (photo as HTMLImageElement).currentSrc } }
   return null

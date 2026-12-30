@@ -3,6 +3,7 @@
  * search engines. Whatever goes wrong here, the visitor gets the built file.
  */
 import { emptyCollection, parseCollection, shownVillas } from '../src/data/collection.ts'
+import { packages } from '../src/data/packages.ts'
 import { parseVillaFacts, villaFacts, villas as firstVillas, type Villa } from '../src/data/villas.ts'
 import { dress, parseTexts } from '../src/i18n/texts.ts'
 import { tr } from '../src/i18n/tr.ts'
@@ -22,7 +23,7 @@ async function readSite(db: Database) {
   const facts = (now.villas && parseVillaFacts(now.villas.value)) ?? villaFacts
   const texts = (now.texts && parseTexts(now.texts.value)) ?? {}
   const villas = shownVillas(facts, collection)
-  return { villas, t: dress(tr, 'tr', { collection, altered: true, villas, texts }) }
+  return { villas, t: dress(tr, 'tr', { collection, altered: true, villas, texts, lists: {}, packages }) }
 }
 
 /** A built file with other content: its own length and fingerprint no longer hold. */

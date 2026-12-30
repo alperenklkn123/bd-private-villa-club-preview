@@ -8,7 +8,7 @@ interface Props {
   onClose: () => void
   /** Without these there is nothing to save, only to close. */
   api?: PanelApi
-  section?: Section
+  section?: Section | Section[]
   onSave?: () => Promise<boolean>
   /** For forms that keep their changes themselves until they are saved. */
   dirty?: boolean
@@ -21,7 +21,8 @@ interface Props {
 /** The form for what was tapped: over the lower part of a phone, in the side column of a computer. */
 export function Sheet({ title, children, onClose, api, section, onSave, blocked, tall, ...props }: Props) {
   const place = useRef<HTMLFormElement>(null)
-  const dirty = props.dirty ?? (api && section ? api.isDirty(section) : false)
+  const sections = section === undefined ? [] : [section].flat()
+  const dirty = props.dirty ?? sections.some((s) => api?.isDirty(s))
 
   // A phone would throw its keyboard over the site at once, so only computers start in the first field.
   useEffect(() => {
@@ -45,7 +46,7 @@ export function Sheet({ title, children, onClose, api, section, onSave, blocked,
   }, [])
 
   const cancel = () => {
-    if (api && section) api.discard(section)
+    for (const s of sections) api?.discard(s)
     onClose()
   }
   const save = async () => {

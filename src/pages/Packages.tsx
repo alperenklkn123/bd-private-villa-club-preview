@@ -1,31 +1,34 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
-import { packages, paymentPlans, type PackageId, type PaymentPlanId } from '../data/packages'
+import { paymentPlans, type MembershipPackage, type PaymentPlanId } from '../data/packages'
+import { useContent } from '../lib/liveContent'
 import { PackageCard, PageHero, SectionHead } from '../components/Blocks'
 import { IconCheck } from '../components/Icons'
-import { villaCover } from '../data/media'
+import { pictured, villaCover } from '../data/media'
 
 export function Packages() {
   const { t } = useLang()
   const [plan, setPlan] = useState<PaymentPlanId>('upfront')
-  const [mobilePkg, setMobilePkg] = useState<PackageId>('gold')
+  const { packages, pictures } = useContent()
+  const [chosenPkg, setMobilePkg] = useState('gold')
+  const mobilePkg = packages.some((p) => p.id === chosenPkg) ? chosenPkg : packages[0].id
 
-  type Row = { label: string; cell: (p: (typeof packages)[number]) => ReactNode }
+  type Row = { label: string; cell: (p: MembershipPackage) => ReactNode }
   const rows: Row[] = [
     { label: t.packages.rows.perYear, cell: (p) => t.common.weeksNights(p.weeksPerYear) },
     { label: t.packages.rows.total, cell: (p) => t.common.weeks(p.weeksPerYear * p.termYears) },
     { label: t.packages.rows.term, cell: (p) => t.common.years(p.termYears) },
     { label: t.packages.rows.plans, cell: () => <IconCheck width={18} height={18} aria-label={t.packages.available} /> },
     { label: t.packages.rows.villas, cell: () => <IconCheck width={18} height={18} aria-label={t.packages.available} /> },
-    { label: t.packages.rows.priority, cell: (p) => (p.id === 'premium' ? t.common.priority : <span className="tbd">{t.common.byAvailability}</span>) },
+    { label: t.packages.rows.priority, cell: (p) => (p.priority ? t.common.priority : <span className="tbd">{t.common.byAvailability}</span>) },
     { label: t.packages.rows.dues, cell: () => t.packages.duesSame },
     { label: t.packages.rows.future, cell: () => <span className="tbd">{t.common.tbd}</span> },
   ]
 
   return (
     <>
-      <PageHero eyebrow={t.packages.eyebrow} title={t.packages.title} text={t.packages.intro} media={villaCover('103')} />
+      <PageHero eyebrow={t.packages.eyebrow} title={t.packages.title} text={t.packages.intro} media={pictured('page.paketler', pictures, villaCover('103'))} />
 
       <section className="section section-tight">
         <div className="container pkg-grid">
@@ -76,7 +79,7 @@ export function Packages() {
                 <tr>
                   <th scope="col"><span className="sr-only">{t.packages.compareTitle}</span></th>
                   {packages.map((p) => (
-                    <th key={p.id} scope="col" className={`col-${p.id}`}>{p.name}</th>
+                    <th key={p.id} scope="col" className={`col-${p.id}`} data-pkg={p.id}>{p.name}</th>
                   ))}
                 </tr>
               </thead>
@@ -85,7 +88,7 @@ export function Packages() {
                   <tr key={r.label}>
                     <th scope="row">{r.label}</th>
                     {packages.map((p) => (
-                      <td key={p.id} className={`col-${p.id}`}>{r.cell(p)}</td>
+                      <td key={p.id} className={`col-${p.id}`} data-pkg={p.id}>{r.cell(p)}</td>
                     ))}
                   </tr>
                 ))}
@@ -109,7 +112,7 @@ export function Packages() {
                 </button>
               ))}
             </div>
-            <dl className={`mobile-compare-list pkg-accent-${mobilePkg}`}>
+            <dl className={`mobile-compare-list pkg-accent-${mobilePkg}`} data-pkg={mobilePkg}>
               {rows.map((r) => (
                 <div key={r.label}>
                   <dt>{r.label}</dt>
