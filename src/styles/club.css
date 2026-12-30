@@ -2298,7 +2298,8 @@ main > .home-packages {
    (covers are wide exterior shots); the tall 5-column desktop rail keeps
    its shape and frames the villa through each cover's focus point.
    ====================================================================== */
-.media img[data-focus] {
+.media img[data-focus],
+.media video[data-focus] {
   object-position: var(--focus-x) 50%;
 }
 

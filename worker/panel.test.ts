@@ -220,3 +220,24 @@ test('a broken or missing database is reported, never shown as "all free"', asyn
     console.error = error
   }
 })
+
+test('an enquiry names the package as it is on the site now, also without the database', async () => {
+  const sent: string[] = []
+  env.EMAIL = { send: async (m) => { sent.push(m.text); return { messageId: '1' } } }
+  const saved = await call('/admin/api/content/packages', { method: 'PUT', body: { base: 0, value: [{ id: 'paket-1', name: 'Platin', weeksPerYear: 5, termYears: 5, priority: false }] } })
+  assert.equal(saved.status, 200)
+  const ask = (pkg: string) => call('/api/inquiry', { method: 'POST', jwt: null, body: { name: 'Ayşe', phone: '+90 555 000 00 00', email: 'a@example.com', pkg, message: '', consent: true, lang: 'tr', took: 9000, trap: '' } })
+  await ask('paket-1')
+  env.DB = { prepare() { throw new Error('kapalı') } }
+  assert.equal((await ask('gold')).status, 200)
+  assert.deepEqual(sent.map((t) => /Paket: (.*)/.exec(t)?.[1]), ['Platin', 'Gold'])
+})
+
+test('translations and videos are only for someone signed in', async () => {
+  for (const path of ['translate', 'videos']) {
+    const closed = await call(`/admin/api/${path}`, { method: 'POST', body: {}, jwt: null })
+    assert.deepEqual([closed.status, closed.json.error], [403, 'login'])
+    assert.equal((await call(`/admin/api/${path}`)).status, 405)
+  }
+  assert.equal((await call('/admin/api/translate', { method: 'POST', body: { texts: { 'home.heroSub': 'x' } }, origin: 'https://baska.test' })).status, 403)
+})

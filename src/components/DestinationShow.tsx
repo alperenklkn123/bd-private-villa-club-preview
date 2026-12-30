@@ -22,7 +22,7 @@ interface Props {
  */
 export function DestinationShow({ slides, className = '', interval = 3000, lazy }: Props) {
   const { t, lang } = useLang()
-  const { villas } = useContent()
+  const { villas, slide } = useContent()
   const [index, setIndex] = useState(0)
   const [prev, setPrev] = useState<number | null>(null)
 
@@ -38,7 +38,10 @@ export function DestinationShow({ slides, className = '', interval = 3000, lazy 
     return () => window.clearInterval(id)
   }, [slides.length, interval])
 
-  const current = slides[index]
+  // The club may have taken a place off meanwhile.
+  const held = slide ? slides.findIndex((s) => s.slot === slide) : -1
+  const at = held < 0 ? index % slides.length : held
+  const current = slides[at]
   const name = (id: string) => t.destinations[id as keyof typeof t.destinations] ?? id
   const hasVillas = villas.some((v) => v.destinationId === current.destinationId)
 
@@ -48,16 +51,17 @@ export function DestinationShow({ slides, className = '', interval = 3000, lazy 
         <img
           key={s.destinationId}
           src={s.src}
-          alt={i === index ? s.alt[lang] : ''}
-          aria-hidden={i === index ? undefined : true}
-          className={i === index ? 'is-on' : i === prev ? 'is-prev' : undefined}
+          alt={i === at ? s.alt?.[lang] ?? name(s.destinationId) : ''}
+          aria-hidden={i === at ? undefined : true}
+          className={i === at ? 'is-on' : i === prev ? 'is-prev' : undefined}
+          data-pic={s.slot}
           data-focus={s.focus ? '' : undefined}
           style={s.focus ? ({ '--focus-x': s.focus } as CSSProperties) : undefined}
           loading={i === 0 && !lazy ? 'eager' : 'lazy'}
           decoding="async"
         />
       ))}
-      <p key={index} className="dest-show-tag" aria-live="polite">
+      <p key={at} className="dest-show-tag" aria-live="polite">
         <IconPin width={12} height={12} />
         <span>{name(current.destinationId)}</span>
         {!hasVillas && <span className="dest-show-soon">· {t.villas.soon}</span>}

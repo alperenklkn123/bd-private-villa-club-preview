@@ -4,6 +4,26 @@ import { factLabels } from './describe'
 const COUNTS = ['bedrooms', 'bathrooms', 'guestsMin', 'guestsMax'] as const
 const SWITCHES = ['privatePool', 'heatedPool', 'jacuzzi', 'bbq', 'seaView'] as const
 
+interface StepperProps {
+  label: string
+  value: number
+  limits: readonly [number, number]
+  onChange: (n: number) => void
+}
+
+export function Stepper({ label, value, limits: [min, max], onChange }: StepperProps) {
+  return (
+    <li role="group" aria-label={label}>
+      <span>{label}</span>
+      <span className="stepper">
+        <button type="button" className="round" disabled={value <= min} onClick={() => onChange(value - 1)} aria-label="Azalt">−</button>
+        <output aria-live="polite">{value}</output>
+        <button type="button" className="round" disabled={value >= max} onClick={() => onChange(value + 1)} aria-label="Artır">+</button>
+      </span>
+    </li>
+  )
+}
+
 interface Props {
   facts: VillaFacts
   change: (next: VillaFacts) => void
@@ -21,19 +41,7 @@ export function VillaCounts({ facts, change }: Props) {
   }
   return (
     <ul className="rows">
-      {COUNTS.map((k) => {
-        const [min, max] = FACT_LIMITS[k]
-        return (
-          <li key={k} role="group" aria-label={factLabels[k]}>
-            <span>{factLabels[k]}</span>
-            <span className="stepper">
-              <button type="button" className="round" disabled={facts[k] <= min} onClick={() => set(k, facts[k] - 1)} aria-label="Azalt">−</button>
-              <output aria-live="polite">{facts[k]}</output>
-              <button type="button" className="round" disabled={facts[k] >= max} onClick={() => set(k, facts[k] + 1)} aria-label="Artır">+</button>
-            </span>
-          </li>
-        )
-      })}
+      {COUNTS.map((k) => <Stepper key={k} label={factLabels[k]} value={facts[k]} limits={FACT_LIMITS[k]} onChange={(n) => set(k, n)} />)}
     </ul>
   )
 }

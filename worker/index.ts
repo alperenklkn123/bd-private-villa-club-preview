@@ -3,11 +3,12 @@
  * mailbox and is not stored; the panel's content is in panel.ts, its photos in photos.ts,
  * the pages of villas added there in pages.ts. Every other address is a static file.
  */
-import { packages } from '../src/data/packages.ts'
+import { packages, parsePackages, type MembershipPackage } from '../src/data/packages.ts'
 import { LANGS } from '../src/i18n/lang.ts'
 import { sitemap, villaPage, type PagesEnv } from './pages.ts'
 import { panel, publicContent, type PanelEnv } from './panel.ts'
-import { photo } from './photos.ts'
+import { photo, video } from './photos.ts'
+import { latest } from './store.ts'
 
 const TO = 'info@bdprivatevillaclub.com'
 // Not a mailbox: replies go to the visitor (replyTo), bounces to Cloudflare.
@@ -41,6 +42,17 @@ const line = (v: unknown, max: number) =>
 const multiline = (v: unknown, max: number) =>
   typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[^\P{Cc}\n]/gu, '').trim().slice(0, max) : ''
 
+/** The packages as they are on the site now. An enquiry must arrive even when the database doesn't answer. */
+async function currentPackages(env: Env): Promise<MembershipPackage[]> {
+  if (!env.DB) return packages
+  try {
+    const { packages: saved } = await latest(env.DB)
+    return (saved && parsePackages(saved.value)) ?? packages
+  } catch {
+    return packages
+  }
+}
+
 async function inquiry(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return reply(405, 'method')
   // Only our own pages may post here.
@@ -72,7 +84,7 @@ async function inquiry(request: Request, env: Env): Promise<Response> {
   if (!name || phone.replace(/\D/g, '').length < 7 || !/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(email) || body.consent !== true) {
     return reply(400, 'fields')
   }
-  const pkg = packages.find((p) => p.id === body.pkg)?.name ?? 'Henüz karar vermedi'
+  const pkg = (await currentPackages(env)).find((p) => p.id === body.pkg)?.name ?? 'Henüz karar vermedi'
   const lang = LANGS.find((l) => l.lang === body.lang)?.name ?? 'Türkçe'
   const at = new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'long', timeStyle: 'short' })
 
@@ -114,6 +126,7 @@ export default {
     if (pathname === '/api/inquiry') return inquiry(request, env)
     if (pathname === '/api/content') return publicContent(request, env)
     if (pathname.startsWith('/api/foto/')) return photo(request, env)
+    if (pathname.startsWith('/api/video/')) return video(request, env)
     if (pathname.startsWith('/admin/api/')) return panel(request, env)
     if (pathname.startsWith('/villalar/')) return villaPage(request, env)
     if (pathname === '/sitemap.xml') return sitemap(request, env)

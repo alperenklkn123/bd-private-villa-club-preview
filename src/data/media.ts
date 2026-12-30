@@ -8,6 +8,8 @@
  */
 
 import type { Lang } from '../i18n/lang'
+import type { Pictures } from './pictures'
+import type { Destination, Villa } from './villas'
 
 /** Her sitenin dilinde bir metin. */
 type Text = Record<Lang, string>
@@ -29,6 +31,8 @@ export interface MediaItem {
   /** Kırpılınca villanın kadrajda kalacağı yatay nokta, ör. '60%'. */
   focus?: string
   alt?: Text
+  /** Its name in data/pictures.ts, when the club can replace it in its panel. */
+  slot?: string
 }
 
 /**
@@ -293,6 +297,14 @@ export function photosOf({ id, photos }: { id: string; photos?: string[] }): Med
 
 export const coverOf = (villa: { id: string; photos?: string[] }): MediaItem | undefined => photosOf(villa)[0]
 
+/** A photo or video of a page: the one chosen in the panel, otherwise the site's own. */
+export function pictured(slot: string, pictures: Pictures, own?: MediaItem): MediaItem | undefined {
+  const p = pictures[slot]
+  if (!p) return own && { ...own, slot }
+  const photo = `/api/foto/${p.photo}.jpg`
+  return { kind: p.video ? 'video' : 'image', fileName: '', driveId: '', src: p.video ? `/api/video/${p.video}.mp4` : photo, poster: photo, focus: `${p.x}%`, slot }
+}
+
 export function readyCount(items: MediaItem[]) {
   return items.filter((m) => m.src).length
 }
@@ -307,7 +319,9 @@ export interface DestinationSlide {
   destinationId: string
   src: string
   focus?: string
-  alt: Text
+  /** Without one: the place's name. */
+  alt?: Text
+  slot?: string
 }
 
 const dest = (destinationId: string, file: string, alt: Text, focus?: string): DestinationSlide => ({
@@ -364,3 +378,20 @@ export const destinationSlides: DestinationSlide[] = [
     ru: 'Дубай Марина вечером',
   }),
 ]
+
+const slideOf = (slot: string, pictures: Pictures, own: DestinationSlide): DestinationSlide => {
+  const p = pictures[slot]
+  return p ? { destinationId: own.destinationId, src: `/api/foto/${p.photo}.jpg`, focus: `${p.x}%`, slot } : { ...own, slot }
+}
+
+export const viewSlide = (pictures: Pictures) => slideOf('home.view', pictures, kalkanView)
+
+/** One photo for each place on the site; a place the club added shows a villa of its own until it gets one. */
+export function slidesFor(places: Destination[], villas: Villa[], pictures: Pictures): DestinationSlide[] {
+  return places.flatMap(({ id }) => {
+    const slot = `place.${id}`
+    const villa = villas.find((v) => v.destinationId === id)
+    const own = destinationSlides.find((s) => s.destinationId === id) ?? { destinationId: id, src: (villa && coverOf(villa)?.src) ?? '' }
+    return own.src || pictures[slot] ? [slideOf(slot, pictures, own)] : []
+  })
+}

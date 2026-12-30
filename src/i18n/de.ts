@@ -1,5 +1,5 @@
-import type { Dict } from './tr'
-import { en } from './en'
+import type { Dict } from './tr.ts'
+import { en } from './en.ts'
 
 const weeks = (n: number) => `${n} ${n === 1 ? 'Woche' : 'Wochen'}`
 

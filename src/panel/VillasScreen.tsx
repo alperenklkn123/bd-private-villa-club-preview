@@ -1,4 +1,5 @@
-import { allVillas } from '../data/collection'
+import { useState } from 'react'
+import { allVillas, freePlace, isSoon, MAX_PLACE, oneLine, placeNamed, shownPlaces, type Collection } from '../data/collection'
 import { coverOf } from '../data/media'
 import { placeNames } from './describe'
 import { NewVilla } from './NewVilla'
@@ -9,7 +10,7 @@ export function VillasScreen({ api, args: [part, arg] }: { api: PanelApi; args: 
   if (part === 'yeni') return <NewVilla api={api} step={arg} />
 
   const c = api.saved.collection.value
-  const names = placeNames(c)
+  const names = placeNames(c, api.saved.texts.value)
   const villas = allVillas(api.saved.villas.value, c)
   const shown = villas.filter((v) => !c.hidden.includes(v.id))
   const places = [...new Set(villas.map((v) => v.destinationId))]
@@ -69,6 +70,55 @@ export function VillasScreen({ api, args: [part, arg] }: { api: PanelApi; args: 
           </ul>
         </section>
       ))}
+      <PlannedPlaces api={api} c={c} names={names} without={Object.keys(names).filter((id) => !places.includes(id))} />
     </>
+  )
+}
+
+interface PlacesProps {
+  api: PanelApi
+  c: Collection
+  names: Record<string, string>
+  /** Places that have no villa. */
+  without: string[]
+}
+
+function PlannedPlaces({ api, c, names, without }: PlacesProps) {
+  const [name, setName] = useState('')
+  const clean = oneLine(name)
+  const taken = clean ? placeNamed(clean, names) : undefined
+  const listed = shownPlaces(c, allVillas(api.saved.villas.value, c)).length
+
+  const show = (id: string, on: boolean) =>
+    void api.commit('collection', { ...c, soon: { ...c.soon, [id]: on } }, `${names[id]} planlanan bölgelerde ${on ? 'görünüyor' : 'artık görünmüyor'}.`)
+  const add = async () => {
+    if (!clean || taken) return
+    const id = freePlace(c)
+    if (await api.commit('collection', { ...c, places: { ...c.places, [id]: clean }, soon: { ...c.soon, [id]: true } }, `${clean} planlanan bölgelere eklendi.`)) setName('')
+  }
+
+  return (
+    <section className="card planned" aria-labelledby="planned">
+      <h2 id="planned">Planlanan bölgeler</h2>
+      <p className="hint">Henüz villası olmayan bölgeler. Sitede “planlanıyor” diye görünür. Adını sitede üzerine dokunarak değiştirebilirsiniz.</p>
+      <ul className="rows">
+        {without.map((id) => (
+          <li key={id}>
+            <label className="toggle">
+              <span>{names[id]}</span>
+              <input type="checkbox" role="switch" checked={isSoon(c, id)} disabled={api.busy || (isSoon(c, id) && listed < 2)} onChange={(e) => show(id, e.target.checked)} />
+            </label>
+          </li>
+        ))}
+      </ul>
+      <form className="add-place" noValidate onSubmit={(e) => { e.preventDefault(); void add() }}>
+        <div className="field">
+          <label htmlFor="new-place">Yeni bölge</label>
+          <input id="new-place" value={name} maxLength={MAX_PLACE} autoComplete="off" placeholder="Örnek: Bodrum, Türkiye" onChange={(e) => setName(e.target.value)} />
+        </div>
+        <button type="submit" className="btn btn-line" disabled={!clean || !!taken || api.busy}>Bölgeyi ekle</button>
+        {taken && <p className="field-error">{names[taken]} listede var.</p>}
+      </form>
+    </section>
   )
 }

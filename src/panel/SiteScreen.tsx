@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { shownVillas } from '../data/collection'
+import type { ListId } from '../data/lists'
 import type { FromSite, Pick, ToSite } from '../edit/frame'
+import { savedContent } from './api'
 import { ContactSheet } from './ContactSheet'
+import type { Section } from './describe'
+import { ListSheet } from './ListSheet'
+import { MentionsSheet, PackageSheet } from './PackageSheet'
 import type { PanelApi } from './Panel'
+import { PictureSheet } from './PictureSheet'
 import { Sheet } from './Sheet'
 import { TextSheet } from './TextSheet'
-import { AboutSheet, MapSheet, PhotosSheet } from './VillaExtras'
+import { MapSheet, PhotosSheet } from './VillaExtras'
 import { VillaSheet } from './VillaSheet'
 
 const pagesOf = (ids: string[]) => [
@@ -18,6 +24,9 @@ const pagesOf = (ids: string[]) => [
 ]
 
 const NOT_HERE = 'Burası şimdilik buradan değişmiyor.'
+const HERE = ['villas', 'contact', 'texts', 'collection', 'lists', 'packages', 'pictures'] as const satisfies readonly Section[]
+/** Forms reached from another form instead of from the site. */
+type Open = Pick | { kind: 'list'; list: ListId } | { kind: 'mentions' }
 const SAVE_FIRST = 'Önce “Kaydet” ya da “Vazgeç” deyin.'
 
 /** The site itself, on which everything is changed by tapping it (the other half: src/edit/frame.ts). */
@@ -26,7 +35,9 @@ export function SiteScreen({ api, hidden, villaId }: { api: PanelApi; hidden: bo
   const frame = useRef<HTMLIFrameElement>(null)
   const [ready, setReady] = useState(false)
   const [page, setPage] = useState('/')
-  const [pick, setPick] = useState<Pick | null>(null)
+  const [pick, setPick] = useState<Open | null>(null)
+  /** Going through the texts that mention the packages: closing one leads back to the list. */
+  const [checking, setChecking] = useState(false)
   const [nudge, setNudge] = useState<string | null>(null)
   const [stuck, setStuck] = useState(false)
 
@@ -45,11 +56,13 @@ export function SiteScreen({ api, hidden, villaId }: { api: PanelApi; hidden: bo
       if (e.data.bd === 'ready') setReady(true)
       else if (e.data.bd === 'page') {
         setPage(e.data.path)
-        setPick(null)
+        // The list of mentions leads to texts on other pages.
+        setPick((p) => (p?.kind === 'mentions' ? p : null))
       } else if (e.data.bd === 'locked') setNudge(SAVE_FIRST)
       else if (e.data.bd === 'nothing') setNudge(NOT_HERE)
       else if (e.data.bd === 'pick') {
         setNudge(null)
+        setChecking(false)
         if (e.data.pick.kind === 'calendar') window.location.hash = `takvim/${e.data.pick.villaId}`
         else setPick(e.data.pick)
       }
@@ -71,12 +84,13 @@ export function SiteScreen({ api, hidden, villaId }: { api: PanelApi; hidden: bo
     return () => window.clearTimeout(timer)
   }, [nudge])
 
-  const content = JSON.stringify({ occupancy: api.saved.occupancy.value, villas: api.draftOf('villas'), contact: api.draftOf('contact'), texts: api.draftOf('texts'), collection: api.draftOf('collection') })
+  const slide = pick?.kind === 'picture' ? pick.slot : undefined
+  const content = JSON.stringify({ ...savedContent(api.saved), ...Object.fromEntries(HERE.map((s) => [s, api.draftOf(s)])), slide })
   useEffect(() => {
     if (ready) tell({ bd: 'draft', content: JSON.parse(content) as Record<string, unknown> })
   }, [ready, content])
 
-  const locked = api.isDirty('texts') || api.isDirty('villas') || api.isDirty('contact') || api.isDirty('collection')
+  const locked = HERE.some((s) => api.isDirty(s))
   useEffect(() => {
     tell({ bd: 'lock', on: locked })
   }, [locked, ready])
@@ -87,7 +101,8 @@ export function SiteScreen({ api, hidden, villaId }: { api: PanelApi; hidden: bo
   }, [ready, villaId])
 
   const close = () => {
-    setPick(null)
+    setPick(checking && pick?.kind !== 'mentions' ? { kind: 'mentions' } : null)
+    if (pick?.kind === 'mentions') setChecking(false)
     setNudge(null)
     tell({ bd: 'done' })
   }
@@ -110,16 +125,19 @@ export function SiteScreen({ api, hidden, villaId }: { api: PanelApi; hidden: bo
         ))}
       </nav>
       <iframe ref={frame} name="bd-duzenle" title="Siteniz" src="/" />
-      {pick?.kind === 'text' && <TextSheet key={pick.path} api={api} path={pick.path} onClose={close} />}
+      {pick?.kind === 'text' && <TextSheet key={pick.path} api={api} path={pick.path} onClose={close} onList={(list) => setPick({ kind: 'list', list })} />}
+      {pick?.kind === 'list' && <ListSheet key={pick.list} api={api} list={pick.list} onClose={close} />}
+      {pick?.kind === 'package' && <PackageSheet key={pick.id} api={api} id={pick.id} onClose={close} onOpen={(id) => setPick({ kind: 'package', id })} onMentions={() => { setChecking(true); setPick({ kind: 'mentions' }) }} />}
+      {pick?.kind === 'mentions' && <MentionsSheet api={api} onClose={close} onOpen={(path) => setPick({ kind: 'text', path })} />}
+      {pick?.kind === 'picture' && <PictureSheet key={pick.slot} api={api} slot={pick.slot} onClose={close} onOpen={(slot) => setPick({ kind: 'picture', slot })} />}
       {pick?.kind === 'villa' && <VillaSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
-      {pick?.kind === 'about' && <AboutSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
       {pick?.kind === 'map' && <MapSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
       {pick?.kind === 'photos' && <PhotosSheet key={pick.villaId} api={api} villaId={pick.villaId} onClose={close} />}
       {pick?.kind === 'contact' && <ContactSheet api={api} onClose={close} />}
       {pick?.kind === 'photo' && (
         <Sheet title="Fotoğraf" onClose={close}>
           <img className="sheet-photo" src={pick.src} alt="" />
-          <p className="hint">Bu fotoğraf şimdilik buradan değişmiyor. Villaların fotoğraflarını villanın kendi sayfasında değiştirebilirsiniz.</p>
+          <p className="hint">Bu fotoğraf bir villanın kapağı. Villanın kendi sayfasında, fotoğraflarına dokunarak değiştirebilirsiniz.</p>
         </Sheet>
       )}
       {nudge && <p className="nudge" role="alert">{nudge}</p>}

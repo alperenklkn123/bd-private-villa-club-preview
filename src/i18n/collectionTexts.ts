@@ -32,6 +32,15 @@ export const anyNumber: Record<Lang, Record<string, string>> = {
   },
 }
 
+/** The same for "over five years", once a package runs for another number of years. */
+export const anyTerm: Record<Lang, Record<string, string>> = {
+  tr: { 'packages.totalLabel': 'Üyelik boyunca toplam', 'packages.rows.total': 'Üyelik boyunca toplam' },
+  en: { 'packages.totalLabel': 'Total over the membership', 'packages.rows.total': 'Total over the membership' },
+  de: { 'packages.totalLabel': 'Gesamt über die Mitgliedschaft', 'packages.rows.total': 'Gesamt über die Mitgliedschaft' },
+  ru: { 'packages.totalLabel': 'Всего за срок членства', 'packages.rows.total': 'Всего за срок членства' },
+}
+export const isOtherTerm = (packages: { termYears: number }[]) => packages.some((p) => p.termYears !== 5)
+
 const TR_FEATURES = [
   ['privatePool', 'özel havuz'], ['heatedPool', 'ısıtmalı havuz'], ['jacuzzi', 'jakuzi'], ['bbq', 'barbekü alanı'], ['seaView', 'deniz manzarası'],
 ] as const

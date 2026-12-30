@@ -37,6 +37,9 @@ export function MediaFrame({ item, label, className = '', quiet, tone = 0, eager
             playsInline
             preload={eager ? 'auto' : 'metadata'}
             aria-label={alt}
+            data-pic={item.slot}
+            data-focus={item.focus ? '' : undefined}
+            style={item.focus ? ({ '--focus-x': item.focus } as CSSProperties) : undefined}
           />
         </div>
       )
@@ -46,6 +49,7 @@ export function MediaFrame({ item, label, className = '', quiet, tone = 0, eager
         <img
           src={(small && item.thumb) || item.src}
           alt={alt}
+          data-pic={item.slot}
           data-focus={item.focus ? '' : undefined}
           style={item.focus ? ({ '--focus-x': item.focus } as CSSProperties) : undefined}
           loading={eager ? 'eager' : 'lazy'}

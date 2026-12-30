@@ -5,14 +5,18 @@
  */
 import { parseCollection, parseDraft } from '../src/data/collection.ts'
 import { parseContact } from '../src/data/contact.ts'
+import { parseLists } from '../src/data/lists.ts'
 import { parseOccupancy } from '../src/data/occupancy.ts'
+import { parsePackages } from '../src/data/packages.ts'
+import { parsePictures } from '../src/data/pictures.ts'
 import { parseVillaFacts } from '../src/data/villas.ts'
 import { parseTexts } from '../src/i18n/texts.ts'
 import { adminEmail, type AccessEnv } from './access.ts'
-import { keepPhoto, type PhotosEnv } from './photos.ts'
+import { keepPhoto, keepVideo, type PhotosEnv } from './photos.ts'
 import { history, latest, revision, save, type Database } from './store.ts'
+import { translate, type TranslateEnv } from './translate.ts'
 
-export interface PanelEnv extends AccessEnv, PhotosEnv {
+export interface PanelEnv extends AccessEnv, PhotosEnv, TranslateEnv {
   /** Missing until the panel goes live. */
   DB?: Database
 }
@@ -26,6 +30,9 @@ const sections = new Map<string, (value: unknown) => unknown>([
   ['contact', parseContact],
   ['texts', parseTexts],
   ['collection', parseCollection],
+  ['lists', parseLists],
+  ['packages', parsePackages],
+  ['pictures', parsePictures],
   ['draft', parseDraft],
 ])
 
@@ -81,10 +88,17 @@ export async function panel(request: Request, env: PanelEnv): Promise<Response> 
   const [action, section, ...rest] = new URL(request.url).pathname.slice('/admin/api/'.length).split('/')
   const { method } = request
   if (action === 'me' && section === undefined) return method === 'GET' ? answer(200, { email: by }) : refuse(405, 'method')
-  if (action === 'photos' && section === undefined) {
+  if ((action === 'photos' || action === 'videos') && section === undefined) {
     if (method !== 'POST') return refuse(405, 'method')
-    const kept = await keepPhoto(request, env)
+    const kept = await (action === 'photos' ? keepPhoto : keepVideo)(request, env)
     return 'id' in kept ? answer(200, { id: kept.id }) : refuse(kept.status, kept.error)
+  }
+  if (action === 'translate' && section === undefined) {
+    if (method !== 'POST') return refuse(405, 'method')
+    const body = await readBody(request)
+    if ('refused' in body) return body.refused
+    const done = await translate(body.fields.texts, env)
+    return 'texts' in done ? answer(200, { texts: done.texts }) : refuse(done.status, done.error)
   }
   if (action === 'content' && section === undefined) {
     if (method !== 'GET') return refuse(405, 'method')

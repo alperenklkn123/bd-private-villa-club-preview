@@ -1,7 +1,7 @@
 import { useLang } from '../i18n/LangContext'
 import { Link, navigate, useQuery } from '../router'
 import { useContent } from '../lib/liveContent'
-import { villaCover } from '../data/media'
+import { pictured, villaCover } from '../data/media'
 import { PageHero, VillaCard } from '../components/Blocks'
 import { IconGlobeLine, IconPin } from '../components/Icons'
 
@@ -11,7 +11,7 @@ import { IconGlobeLine, IconPin } from '../components/Icons'
  * Adding villas elsewhere only needs their destinationId in data/villas.ts.
  */
 export function Villas() {
-  const { villas, destinations } = useContent()
+  const { villas, destinations, pictures } = useContent()
   const { t } = useLang()
   const query = useQuery()
   const countOf = (id: string) => villas.filter((v) => v.destinationId === id).length
@@ -23,7 +23,7 @@ export function Villas() {
 
   return (
     <>
-      <PageHero eyebrow={t.villas.eyebrow} title={t.villas.title} text={t.villas.intro} media={villaCover('105')} />
+      <PageHero eyebrow={t.villas.eyebrow} title={t.villas.title} text={t.villas.intro} media={pictured('page.villalar', pictures, villaCover('105'))} />
       <section className="villas-mosaic-section">
         <div className="container">
           <div className="dest-tabs-head">

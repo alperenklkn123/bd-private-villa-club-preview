@@ -5,7 +5,7 @@ import type { PanelApi } from './Panel'
 
 /** A villa still being added has no history of its own. */
 export type Kept = Exclude<Section, 'draft'>
-export const NAMES: Record<Kept, string> = { collection: 'Villalar', occupancy: 'Dolu tarihler', villas: 'Villa bilgileri', contact: 'İletişim bilgileri', texts: 'Yazılar' }
+export const NAMES: Record<Kept, string> = { collection: 'Villalar', occupancy: 'Dolu tarihler', villas: 'Villa bilgileri', contact: 'İletişim bilgileri', texts: 'Yazılar', lists: 'Listeler', packages: 'Üyelik paketleri', pictures: 'Sayfa fotoğrafları' }
 export const SECTIONS = Object.keys(NAMES) as Kept[]
 
 export interface Row {

@@ -9,6 +9,7 @@ import { merge, same } from './merge'
 import { Nav, SCREENS } from './Nav'
 import { OccupancyScreen } from './OccupancyScreen'
 import { SiteScreen } from './SiteScreen'
+import { useTranslation } from './useTranslation'
 import { VillasScreen } from './VillasScreen'
 
 /** The address after "#", e.g. "takvim/101/2027-01-09". */
@@ -61,6 +62,8 @@ export function Panel() {
   const [busy, setBusy] = useState(false)
   const [email, setEmail] = useState<string | null>(null)
   const working = useRef(false)
+  /** Versions of the texts that only added translations: "Geri al" still means the save before them. */
+  const followed = useRef(new Map<number, number>())
 
   const refresh = useCallback(async () => {
     const res = await loadContent()
@@ -95,6 +98,25 @@ export function Panel() {
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
   }, [unsaved])
+
+  const translation = useTranslation({
+    saved,
+    alone: async (work) => {
+      while (working.current) await new Promise((done) => window.setTimeout(done, 100))
+      working.current = true
+      setBusy(true)
+      await work()
+      working.current = false
+      setBusy(false)
+    },
+    accept: (next, from) => {
+      followed.current.set(from, next.version)
+      setSaved((s) => s && { ...s, texts: next })
+      // A text being typed right now goes on from here.
+      setDrafts((d) => (d.texts ? { ...d, texts: { base: next, value: merge(d.texts.base.value, d.texts.value, next.value) } } : d))
+    },
+  })
+  const { state: translating } = translation
 
   const route = [screen, ...args].join('/')
   useEffect(() => {
@@ -138,6 +160,7 @@ export function Panel() {
     working.current = true
     setBusy(true)
     setNotice(null)
+    translation.settle()
     const res = await work()
     if (res.ok) {
       accept(section, res.data)
@@ -162,7 +185,9 @@ export function Panel() {
   }
 
   const undoTo = <S extends Section>(section: S, before: Content[S], version: number) => () => {
-    void run(section, () => saveSection(section, version, before), () => ({ kind: 'saved', text: 'Geri alındı. Site eski haline döndü.' }))
+    let now = version
+    if (section === 'texts') while (followed.current.has(now)) now = followed.current.get(now)!
+    void run(section, () => saveSection(section, now, before), () => ({ kind: 'saved', text: 'Geri alındı. Site eski haline döndü.' }))
   }
 
   const api: PanelApi = {
@@ -206,10 +231,25 @@ export function Panel() {
       {screen === 'gecmis' && <HistoryScreen api={api} />}
       {notice && (
         <Dock><div className={`notice is-${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>
-          <p>{notice.text}</p>
+          <p>
+            {notice.text}
+            {notice.kind === 'saved' && translating === 'working' && <small>Diğer dillere çevriliyor…</small>}
+            {notice.kind === 'saved' && translating === 'done' && <small>Diğer diller de güncel.</small>}
+            {notice.kind === 'saved' && translating === 'failed' && <small>Diğer dillere çevrilemedi.</small>}
+          </p>
           {notice.undo && <button type="button" className="notice-act" disabled={busy} onClick={notice.undo}>Geri al</button>}
+          {notice.kind === 'saved' && translating === 'failed' && <button type="button" className="notice-act" disabled={busy} onClick={translation.retry}>Yeniden dene</button>}
           {notice.login && <a className="notice-act" href="/admin" target="_blank" rel="noopener">Yeniden gir</a>}
           <button type="button" className="notice-close" onClick={() => setNotice(null)} aria-label="Bildirimi kapat">
+            <IconClose width={18} height={18} />
+          </button>
+        </div></Dock>
+      )}
+      {!notice && translating === 'failed' && (
+        <Dock><div className="notice is-error" role="alert">
+          <p>Bazı yazılar İngilizce, Almanca ve Rusçaya çevrilemedi. Türkçesi sitede.</p>
+          <button type="button" className="notice-act" disabled={busy} onClick={translation.retry}>Yeniden dene</button>
+          <button type="button" className="notice-close" onClick={translation.dismiss} aria-label="Bildirimi kapat">
             <IconClose width={18} height={18} />
           </button>
         </div></Dock>

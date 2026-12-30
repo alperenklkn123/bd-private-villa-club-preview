@@ -2,18 +2,19 @@ import { useState } from 'react'
 import { Link } from '../router'
 import { useLang } from '../i18n/LangContext'
 import { features } from '../config'
-import { packages } from '../data/packages'
+import { useContent } from '../lib/liveContent'
 import { PageHero, SectionHead } from '../components/Blocks'
 import { IconCalendar, IconInfo, IconPin } from '../components/Icons'
-import { villaCover } from '../data/media'
+import { pictured, villaCover } from '../data/media'
 
 export function HowItWorks() {
   const { t } = useLang()
+  const { packages, pictures } = useContent()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
     <>
-      <PageHero eyebrow={t.how.eyebrow} title={t.how.title} text={t.how.intro} media={villaCover('102')} />
+      <PageHero eyebrow={t.how.eyebrow} title={t.how.title} text={t.how.intro} media={pictured('page.nasil-calisir', pictures, villaCover('102'))} />
 
       <section className="section section-tight about-club">
         <div className="container about-club-inner">
@@ -25,7 +26,7 @@ export function HowItWorks() {
           </div>
           <div className="about-club-text">
             {t.how.about.map((para) => (
-              <p key={para.slice(0, 24)}>{para}</p>
+              <p key={para}>{para}</p>
             ))}
           </div>
         </div>
@@ -36,7 +37,7 @@ export function HowItWorks() {
           <SectionHead title={t.how.stepsTitle} />
           <ol className="steps steps-timeline">
             {t.how.steps.map((s, i) => (
-              <li key={s.title} className="step">
+              <li key={s.at ?? i} className="step">
                 <span className="step-num">{i + 1}</span>
                 <div>
                   <h2 className="h-card">{s.title}</h2>
@@ -54,7 +55,7 @@ export function HowItWorks() {
             <SectionHead title={t.how.rightsTitle} text={t.how.rightsText} />
             <div className="rights-years">
               {packages.map((p) => (
-                <div key={p.id} className={`rights-row pkg-accent-${p.id}`}>
+                <div key={p.id} className={`rights-row pkg-accent-${p.id}`} data-pkg={p.id}>
                   <span className="rights-name">{p.name}</span>
                   <span className="rights-dots" aria-label={t.common.weeks(p.weeksPerYear * p.termYears)}>
                     {Array.from({ length: p.termYears }, (_, y) => (
@@ -98,7 +99,7 @@ export function HowItWorks() {
             {t.how.faq.map((f, i) => {
               const open = openFaq === i
               return (
-                <div key={f.q} className={`faq-item ${open ? 'open' : ''}`}>
+                <div key={f.at ?? i} className={`faq-item ${open ? 'open' : ''}`}>
                   <h3>
                     <button
                       type="button"
